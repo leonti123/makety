@@ -165,7 +165,8 @@ p{margin:0 0 .8em}
 .add:active{transform:scale(.92)}
 .digit-ph{display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#fff,var(--sky) 60%,var(--sky2))}
 .foil-ph svg{width:82%;height:auto}
-.digit-ph span{font-family:var(--hd);font-weight:800;font-size:120px;line-height:1;background:linear-gradient(160deg,#F7D4C8 0%,#E9A58F 35%,#B8664F 55%,#F3C2B1 75%,#D58A73 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 10px rgba(122,31,107,.25));letter-spacing:-6px}
+.digit-ph span:not(.tag){font-family:var(--hd);font-weight:800;font-size:120px;line-height:1;background:linear-gradient(160deg,#F7D4C8 0%,#E9A58F 35%,#B8664F 55%,#F3C2B1 75%,#D58A73 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 10px rgba(122,31,107,.25));letter-spacing:-6px}
+.show-more [hidden]{display:none}
 .show-more{display:flex;justify-content:center;margin-top:28px}
 @media (max-width:720px){.card-b{padding:11px 12px 13px}.card-b h3{font-size:15px}.card-b ul{font-size:13px}.card-b ul li:nth-child(n+3){display:none}.tag{font-size:21px;top:8px;right:8px}.flag{font-size:11.5px;left:8px;bottom:8px}.card-f .more{font-size:13px;padding:8px 6px}}
 /* dialog */
