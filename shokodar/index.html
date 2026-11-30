@@ -90,7 +90,7 @@
     <div class="sh"><h2>Разверните три конфеты</h2><p>Выберите, кому подарок и сколько готовы потратить. В каждой конфете окажется работа из мастерской.</p></div>
     <div class="pod-p">
       <div class="pod-c"><h3>Кому</h3><div class="seg" id="who"></div></div>
-      <div class="pod-c"><h3>Бюджет до <output id="budV"></output></h3><input type="range" id="bud" min="500" max="8000" step="250" value="3000" aria-label="Бюджет"><div class="scale"><span>500 ₽</span><span>8 000 ₽</span></div></div>
+      <div class="pod-c"><h3>Бюджет до <output id="budV"></output></h3><input type="range" id="bud" min="500" max="15000" step="250" value="3000" aria-label="Бюджет"><div class="scale"><span>500 ₽</span><span id="budgetMax">15 000 ₽</span></div></div>
       <button class="btn" id="spin" type="button">Развернуть конфеты</button>
     </div>
     <div class="candies" id="candies" aria-live="polite"></div>
@@ -142,7 +142,7 @@
       <li><b>Заберите или получите</b><span>Самовывоз в Мытищах, курьер или доставка в ваш город.</span></li>
     </ol>
     <div class="dlv">
-      <article><h3>Самовывоз</h3><p>Мытищи, Перловка, 3-я Крестьянская улица. Время и дату согласуем, это бесплатно.</p></article>
+      <article><h3>Самовывоз</h3><p>Мытищи, Перловка, 3-я Крестьянская улица. Бесплатно, с 9:00 до 21:00 по предварительной договорённости.</p></article>
       <article><h3>Курьер</h3><p>По Мытищам, Королёву, Москве и области. Стоимость скажу по вашему адресу, её оплачиваете вы.</p></article>
       <article><h3>По России</h3><p>СДЭК, Озон, Яндекс, Boxberry или Почта России. Посылку уже отправляла даже в Барнаул, доехала целой.</p></article>
       <article><h3>Оплата</h3><p>30% при заказе, остальное перед получением. Если подарок едет почтой, оплата полностью до отправки.</p></article>
@@ -213,7 +213,7 @@
     </form>
     <div class="cont" id="kontakty">
       <h2>Мастерская ШокоДар</h2>
-      <p>Мытищи, 3-я Крестьянская улица (Перловка). Приезжайте по договорённости.</p>
+      <p>Мытищи, 3-я Крестьянская улица (Перловка). Самовывоз с 9:00 до 21:00 по предварительной договорённости.</p>
       <div class="links">
         <a href="tel:+79164611470"><svg><use href="#i-tel"/></svg>8 916 461-14-70</a>
         <a href="https://vk.me/buketkonfet_vkusno" target="_blank" rel="noopener"><svg><use href="#i-vk"/></svg>ВКонтакте</a>
@@ -230,7 +230,7 @@
 
 <a class="bar" id="bar" href="#zayavka" hidden></a>
 
-<dialog id="dlg" aria-labelledby="dName"><button class="dlg-x" type="button" aria-label="Закрыть">×</button><div class="dlg-b"><div class="dlg-p"><img id="dImg" src="" alt=""><div class="dth" id="dTh"></div></div><div class="dlg-t"><p class="dcat" id="dCat"></p><h3 id="dName"></h3><strong id="dPrice"></strong><p id="dNote"></p><ul><li>Конфеты, цвет и размер можно поменять</li><li>Фото готового подарка до отправки</li><li>Обычный срок 2–5 дней</li></ul><button class="btn" type="button" id="dAdd">Добавить в заявку</button><a class="btn ghost" id="dVk" href="https://vk.me/buketkonfet_vkusno" target="_blank" rel="noopener">Спросить в ВК</a></div></div></dialog>
+<dialog id="dlg" aria-labelledby="dName"><button class="dlg-x" type="button" aria-label="Закрыть">×</button><div class="dlg-b"><div class="dlg-p"><img id="dImg" src="" alt=""><div class="dth" id="dTh"></div></div><div class="dlg-t"><p class="dcat" id="dCat"></p><h3 id="dName"></h3><strong id="dPrice"></strong><p id="dNote"></p><button class="btn" type="button" id="dAdd">Добавить в заявку</button><a class="btn ghost" id="dVk" href="https://vk.me/buketkonfet_vkusno" target="_blank" rel="noopener">Спросить в ВК</a></div></div></dialog>
 
 <script src="data.js?v=2"></script>
 <script src="app.js?v=2"></script>

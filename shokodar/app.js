@@ -53,6 +53,8 @@ const COL = [["#c4163f", "#e24a6b"], ["#e79a12", "#ffc23d"], ["#5f8a2b", "#8fb54
 let who = "w", seen = [];
 WHO.forEach(([k, t], i) => { const b = el("button", "", t); b.type = "button"; b.setAttribute("aria-pressed", !i); b.onclick = () => { who = k; seen = []; [...$("#who").children].forEach(z => z.setAttribute("aria-pressed", z === b)); spin(); }; $("#who").append(b); });
 const bud = $("#bud");
+bud.max = Math.ceil(Math.max(...ITEMS.map(item => item.p)) / Number(bud.step)) * Number(bud.step);
+$("#budgetMax").textContent = rub(Number(bud.max));
 function budV() { $("#budV").textContent = rub(+bud.value); bud.style.setProperty("--p", (bud.value - bud.min) / (bud.max - bud.min) * 100 + "%"); }
 bud.oninput = () => { budV(); seen = []; }; budV();
 COL.forEach(([a, b]) => { const c = el("div", "cdy", `<div class="in"></div><div class="wr" style="--c1:${a};--c2:${b}">${["h1", "h2"].map(h => `<div class="half ${h}"><span class="t l"></span><span class="t r"></span><span class="b"></span></div>`).join("")}<span class="q">?</span></div>`); $("#candies").append(c); });
