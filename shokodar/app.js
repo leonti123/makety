@@ -43,7 +43,7 @@ function card(x) {
 }
 
 /* new year */
-$("#ngbig").onclick = () => open(by[4]);
+$("#ngbig").onclick = () => open(by[5]);
 [6, 190, 105, 10, 211, 221, 58, 0].forEach(n => $("#ngrow").append(card(by[n])));
 document.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => goCat(b.dataset.cat));
 
