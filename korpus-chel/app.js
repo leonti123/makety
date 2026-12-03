@@ -3,7 +3,7 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const rub = n => n.toLocaleString("ru-RU").replace(/ /g, " ") + " ₽";
 const ALL = {};
 Object.entries(FLAVORS).forEach(([k, g]) => g.items.forEach(it => ALL[it.id] = {...it, size: k}));
-ALL.kartoshka = {...KARTOSHKA, size: "kart"};
+potatoes.forEach(item => { ALL[item.id] = {...item, size: "kart"}; });
 const sizeName = {xl: "XL", mini: "mini", pp: "без сахара", kart: ""};
 const label = it => it.name + (sizeName[it.size] ? ", " + sizeName[it.size] : "");
 const kbjuTxt = k => k ? `${Math.round(k[0])} ккал, Б ${String(k[1]).replace(".", ",")}, Ж ${String(k[2]).replace(".", ",")}, У ${String(k[3]).replace(".", ",")}` : "";
@@ -58,12 +58,12 @@ function showTab(k) {
   $("#tabNote").textContent = FLAVORS[k].note;
   const its = FLAVORS[k].items;
   $("#grid").classList.toggle("g5", its.length === 9);
-  $("#grid").innerHTML = its.map(card).join("") + (its.length === 9 ? `<div class="ask"><h3>Нужен другой вкус?</h3><p>Под заказ собираю вкусы вне прайса: вишня, лимон, мандарин, арахис. Напишите, что любит именинник.</p><a class="btn btn-mango" href="https://wa.me/79226339596" target="_blank" rel="noopener">Спросить в WhatsApp</a></div>` : "");
+  $("#grid").innerHTML = its.map(card).join("") + (its.length === 9 ? `<div class="ask"><h3>Нужен другой вкус?</h3><p>Напишите, какие вкусы вам нравятся, и я помогу собрать коробку.</p><a class="btn btn-mango" href="https://vk.ru/im/convo/-241721143" target="_blank" rel="noopener">Спросить ВКонтакте</a></div>` : "");
   syncButtons();
 }
 $$(".tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
 showTab("xl");
-$("#kartList").innerHTML = KARTOSHKA.flavors.map(f => `<li>${f}</li>`).join("");
+
 $$("[data-tabgo]").forEach(a => a.addEventListener("click", () => showTab(a.dataset.tabgo)));
 
 /* ---------- диалоги ---------- */

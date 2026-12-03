@@ -407,3 +407,5 @@ h1{font-size:clamp(40px,5.6vw,72px);line-height:1;letter-spacing:-.015em;max-wid
   .kbju th,.kbju td{padding:8px 8px}
   .bar{left:12px;right:12px;transform:none;justify-content:space-between;font-size:14px}
 }
+
+.potato-options{display:grid;gap:.5rem}.potato-options>div{display:flex;align-items:center;justify-content:space-between;gap:1rem}.kart+.kart{margin-top:1rem}
