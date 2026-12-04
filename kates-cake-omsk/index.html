@@ -10,16 +10,16 @@
 <link rel="preload" href="fonts/rubik-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero-rasp.jpg">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-<div class="mock">Это макет сайта для группы «ТОРТ на ЗАКАЗ. СВАДЕБНЫЙ Торт. Омск». Фото и тексты из группы ВКонтакте, цены примерные.</div>
+<div class="mock">Это макет сайта для группы «ТОРТ на ЗАКАЗ. СВАДЕБНЫЙ Торт. Омск». </div>
 
 <header class="top">
   <div class="wrap top__in">
     <a class="brand" href="#" aria-label="Kate's cake, на главную">
       <img src="img/logo-cake.png" alt="" width="44" height="44">
-      <span class="brand__name">Kate's cake</span>
+      <span class="wordmark"><img src="img/brand-name.png" alt="Kate's cake"><small>домашняя кондитерская</small></span>
     </a>
     <nav class="nav" aria-label="Разделы">
       <a href="#catalog">Каталог</a>
@@ -39,7 +39,7 @@
 <section class="hero">
   <div class="wrap hero__in">
     <div class="hero__text">
-      <p class="hero__kicker"><span class="script">Kate's cake</span> домашняя кондитерская в Омске</p>
+      <p class="hero__kicker"><span class="wordmark"><img src="img/brand-name.png" alt="Kate's cake"><small>домашняя кондитерская</small></span></p>
       <h1>Торты на заказ: на свадьбу, день рождения и&nbsp;просто так</h1>
       <p class="hero__lead">Меня зовут Екатерина. Пеку каждый торт под ваш повод: начинку выбираем вместе, декор и&nbsp;надпись придумываем под человека, а&nbsp;к&nbsp;нужному часу торт ждёт вас на&nbsp;Светловской или едет к&nbsp;вам.</p>
       <div class="hero__cta">
@@ -49,26 +49,19 @@
       <ul class="chips">
         <li><b>5,0 ★</b> оценка в ВКонтакте</li>
         <li><b>300+</b> тортов в группе</li>
-        <li><b>до 13 кг</b> свадебные торты</li>
+        <li><b>от 2 кг</b> свадебные торты</li>
         <li><b>0 ₽</b> доставка от 6 000 ₽</li>
       </ul>
     </div>
 
-    <div class="stack" aria-label="Три яруса: свадебные торты, торты на праздник, десерты">
-      <svg class="cherries" viewBox="0 0 90 60" aria-hidden="true"><path d="M30 40 C34 18 44 8 58 4 M60 40 C60 24 62 14 58 4" stroke="#3b2320" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="28" cy="44" r="13" fill="#b3122e"/><circle cx="62" cy="44" r="13" fill="#b3122e"/><circle cx="23" cy="39" r="4" fill="#fff" opacity=".55"/><circle cx="57" cy="39" r="4" fill="#fff" opacity=".55"/></svg>
-      <a class="tier tier--1" href="#catalog" data-tab="wedding"><span class="tier__ph"><img src="img/hero-wed.jpg" alt="Свадебный торт с кольцами и инициалами пары" style="object-position:50% 40%"></span><svg class="drip" data-n="5" aria-hidden="true"></svg><span class="tier__tag">Свадебные</span></a>
-      <a class="tier tier--2" href="#catalog" data-tab="cakes"><span class="tier__ph"><img src="img/hero-drip.jpg" alt="Торт с шоколадными подтёками и ягодами" style="object-position:50% 46%"></span><svg class="drip" data-n="7" aria-hidden="true"></svg><span class="tier__tag">На праздник</span></a>
-      <a class="tier tier--3" href="#catalog" data-tab="desserts"><span class="tier__ph"><img src="img/hero-rasp.jpg" alt="Прямоугольный торт с малиной" style="object-position:50% 52%"></span><svg class="drip" data-n="9" aria-hidden="true"></svg><span class="tier__tag">Бенто и десерты</span></a>
-      <div class="plate"><span class="script">Kate's cake</span><small>домашняя кондитерская</small></div>
-      <p class="stack__note script">самый популярный — «Черничное наслаждение»</p>
-    </div>
+    <img class="hero__photo" src="img/hero-wed.jpg" alt="Свадебный торт с кольцами и инициалами пары">
   </div>
 </section>
 
 <section class="choco" aria-label="Почему Kate's cake">
   <div class="wrap choco__in">
     <div class="ben"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="6" width="26" height="30" rx="3" fill="#f6d3e0"/><path d="M12 14h16M12 20h16M12 26h10" stroke="#3b2320" stroke-width="2.4" stroke-linecap="round"/><circle cx="29" cy="31" r="6" fill="#d42a6b"/><path d="M26.5 31l2 2 3.5-4" stroke="#fff" stroke-width="2" fill="none"/></svg><p><b>Диплом кондитера</b>и 12 курсов Love Cake: от бенто до свадебных тортов</p></div>
-    <div class="ben"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 24c0-8 5-14 12-14s12 6 12 14z" fill="#fff4e8"/><path d="M6 24h28v6a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#f6d3e0"/><circle cx="20" cy="9" r="4" fill="#b3122e"/></svg><p><b>Кремы на сливках</b>маскарпоне и творожном сыре, начинки с ягодным конфи</p></div>
+    <div class="ben"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 24c0-8 5-14 12-14s12 6 12 14z" fill="#fff4e8"/><path d="M6 24h28v6a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#f6d3e0"/><circle cx="20" cy="9" r="4" fill="#b3122e"/></svg><p><b>Индивидуальный подход к каждому заказу</b>подберём начинку и декор под ваш праздник</p></div>
     <div class="ben"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="#8dbb5a"/><path d="M20 12v9l6 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><p><b>Отвечаю за 15 минут</b>в сообщениях группы или по телефону</p></div>
     <div class="ben"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="13" width="20" height="14" rx="2" fill="#f6d3e0"/><path d="M24 17h7l5 5v5H24z" fill="#d42a6b"/><circle cx="11" cy="29" r="3.5" fill="#fff"/><circle cx="29" cy="29" r="3.5" fill="#fff"/></svg><p><b>Доставка к нужному часу</b>по Омску бесплатно от 6 000 ₽</p></div>
   </div>
@@ -95,7 +88,7 @@
   <div class="wrap">
     <div class="head">
       <h2>Вкусовой компас</h2>
-      <p>Начинок у меня шестнадцать. Передвиньте вишенку туда, где ваш вкус: посвежее или послаще, полегче или пошоколаднее.</p>
+      <p>На выбор 22 начинки. Передвиньте вишенку туда, где ваш вкус: посвежее или послаще, полегче или пошоколаднее.</p>
     </div>
     <div class="compass">
       <div class="pad" id="pad">
@@ -121,7 +114,7 @@
     <div class="mousse">
       <div class="mousse__tx">
         <h3>Муссовые бенто в разрезе</h3>
-        <p>Отдельная история: мусс, конфи и хрустящий слой, муссовый бенто около 2 200 ₽. Пять вкусов, вот четыре из них.</p>
+        <p>Мусс, конфи и хрустящий слой. На фото четыре из пяти вкусов.</p><p>Фото от моей любимой школы «Love cake».</p>
       </div>
       <div class="mousse__row">
         <img src="img/mousse-1.jpg" alt="Муссовый бенто Шоколад, малина, маракуйя в разрезе" loading="lazy">
@@ -145,7 +138,7 @@
       <h2>Свадебный торт под вашу пару</h2>
       <p>Свадебные торты — то, с чего начиналась группа. Делаю ярусные и прямоугольные, в стиле Ламбет и «итальянский пирог», торт с капкейками в одном декоре. Начинки на ярусах можно сделать разными.</p>
       <ul class="wed__facts">
-        <li><b>7, 10 и 13 кг</b><span>такие торты уже уезжали на свадьбы</span></li>
+        <li><b>от 2 кг</b><span>минимальный вес свадебного торта</span></li>
         <li><b>2–3 начинки</b><span>в одном торте, на разных ярусах</span></li>
         <li><b>150–200 г</b><span>торта на гостя, посчитаем вместе</span></li>
       </ul>
@@ -246,6 +239,7 @@
 <section class="sec sec--faq" id="faq">
   <div class="wrap faq">
     <h2>Частые вопросы</h2>
+    <details><summary>Какой минимальный вес торта?</summary><p>Самый маленький торт — бенто весом 450–500 г. Свадебные торты делаю от 2 кг.</p></details>
     <details><summary>Сколько торта нужно на гостей?</summary><p>Обычно 150–200 г на взрослого, на детей поменьше. Если на столе будут другие сладости, хватит и 150 г. Назовите число гостей, и я посчитаю вес.</p></details>
     <details><summary>Можно две начинки в одном торте?</summary><p>Да, в ярусном торте каждый ярус может быть со своей начинкой. Например, на свадьбе нижний ярус «Малина-Мята», верхний «Малиновый пломбир».</p></details>
     <details><summary>Делаете фото и надписи на торте?</summary><p>Да: пищевая печать с вашей фотографией, полароиды, надписи кремом от руки. Пришлите фото и текст, когда будем обсуждать декор.</p></details>
@@ -263,6 +257,7 @@
       <p>Оставьте телефон и пару слов о празднике. Я перезвоню или напишу, как вам удобнее, обычно в течение 15 минут.</p>
       <div class="order__contacts">
         <a href="tel:+79136719752"><b>8 913 671-97-52</b><span>мобильный</span></a>
+        <a href="https://wa.me/79136719752" target="_blank" rel="noopener"><b>Написать в WhatsApp</b><span>8 913 671-97-52</span></a>
         <a href="tel:+73812909423"><b>8 (3812) 909-423</b><span>городской</span></a>
         <a href="https://vk.ru/im?sel=-222374340" target="_blank" rel="noopener"><b>Написать ВКонтакте</b><span>сообщения группы</span></a>
       </div>
@@ -296,7 +291,7 @@
 <footer class="foot">
   <div class="wrap foot__in">
     <img src="img/logo-white.png" alt="Kate's cake, домашняя кондитерская" width="160" height="141" loading="lazy">
-    <div><b>Kate's cake</b><p>Домашняя кондитерская, Омск, ул. Светловская, 2</p></div>
+    <div><p>Омск, ул. Светловская, 2</p></div>
     <div><a href="tel:+79136719752">8 913 671-97-52</a><a href="tel:+73812909423">8 (3812) 909-423</a></div>
     <div><a href="https://vk.ru/club222374340" target="_blank" rel="noopener">Группа ВКонтакте</a><a href="#order">Оставить заявку</a></div>
   </div>
@@ -319,6 +314,6 @@
 </dialog>
 <dialog class="lb" id="lb"><button class="dlg__x" aria-label="Закрыть">×</button><img id="lbImg" src="" alt=""></dialog>
 
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

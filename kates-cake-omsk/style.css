@@ -322,7 +322,7 @@ h3{font-size:22px;font-weight:700}
 .cherry svg{width:100%;height:100%}
 .fill{background:#fff;border-radius:28px;box-shadow:var(--sh);overflow:hidden;display:grid;grid-template-rows:240px 1fr}
 .fill__ph{overflow:hidden;background:var(--blush)}
-.fill__ph img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.fill__ph img{width:100%;height:100%;object-fit:contain;object-position:center}
 .fill__tx{padding:22px 26px 26px}
 .fill__badge{display:inline-block;margin:0 0 8px;background:var(--pist);color:var(--choc);font-weight:800;font-size:13px;padding:4px 11px;border-radius:999px}
 .fill__badge:empty{display:none}
@@ -574,3 +574,13 @@ h3{font-size:22px;font-weight:700}
   .sec--catalog{padding-top:84px}
   .sec--order{padding-top:90px}
 }
+
+.wordmark{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
+.wordmark img{width:128px;height:auto}
+.wordmark small{font:12px/1.1 Arial,sans-serif;color:var(--choc)}
+.hero__kicker .wordmark img{width:205px}
+.hero__kicker small{font-size:18px}
+.hero__photo{width:100%;max-height:510px;object-fit:contain;border-radius:22px}
+.fill:has(.fill__ph[hidden]){grid-template-rows:1fr;align-items:center}
+.mousse__tx p+p{margin-top:12px}
+@media(max-width:640px){.hero__photo{max-height:340px}.brand .wordmark img{width:108px}.wordmark small{font-size:10px}.hero__kicker small{font-size:16px}}
