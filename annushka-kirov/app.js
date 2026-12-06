@@ -131,7 +131,7 @@ form.addEventListener("submit", async e => {
   if (!form.reportValidity()) return;
   const comment = f.comment.value.trim().replace(/\s*\n\s*/g, "; ");
   const details = ["Макет annushka-kirov", "что: " + f.what.value, "начинка: " + f.fill.value, "вес: " + f.weight.value,
-    f.when.value && "дата: " + f.when.value.split("-").reverse().join("."), "получение: " + f.get.value, "связь: " + f.contact.value, comment].filter(Boolean).join(", ");
+    f.when.value && "дата: " + f.when.value.split("-").reverse().join("."), "получение: " + f.get.value, "связь: " + f.contact.value].filter(Boolean).join(", ");
   const payload = {site: location.hostname, name: f.name.value.trim(), phone: f.phone.value.trim(), details, comment, website: f.website.value};
   sendBtn.disabled = true; sendBtn.textContent = "Отправляем…"; sent.hidden = failed.hidden = true;
   try {
