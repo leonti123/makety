@@ -199,3 +199,8 @@ form.addEventListener("submit", async e => {
   } catch { failed.hidden = false; }
   finally { sendBtn.textContent = "Отправить заявку"; sendBtn.disabled = false; }
 });
+
+document.getElementById("maxbtn")?.addEventListener("click", () => {
+  navigator.clipboard?.writeText("+79602637108").catch(() => {});
+  const t = document.getElementById("maxtip"); t.hidden = false;
+});
