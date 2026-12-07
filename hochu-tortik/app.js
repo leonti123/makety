@@ -138,3 +138,17 @@ form.addEventListener("submit", async e => {
 const fab = $(".fab");
 const fabTick = () => { const o = $("#order").getBoundingClientRect(); fab.classList.toggle("show", scrollY > 900 && o.top > innerHeight * .6); };
 addEventListener("scroll", fabTick, {passive: true}); fabTick();
+
+document.querySelectorAll("[data-max]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const show = text => {
+    document.querySelector(".toast")?.remove();
+    const t = Object.assign(document.createElement("div"), { className: "toast", textContent: text });
+    t.setAttribute("role", "status");
+    document.body.append(t);
+    setTimeout(() => t.remove(), 6000);
+  };
+  const fallback = "Найдите меня в MAX по номеру +7 950 600-16-14";
+  if (!navigator.clipboard) return show(fallback);
+  navigator.clipboard.writeText("+79506001614").then(() => show("Номер скопирован. Найдите меня в MAX по нему"), () => show(fallback));
+}));
