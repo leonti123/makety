@@ -46,7 +46,7 @@ function drawCat() {
 $("#cat").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const c = CAT[b.dataset.i];
-  const price = c[5] ? c[5] + (c[4] && !c[4].startsWith("на фото") ? ", " + c[4] : "") : "Цена зависит от веса и декора, назову её в сообщении";
+  const price = c[5] ? c[5] + (c[4] && !c[4].startsWith("на фото") ? ", " + c[4] : "") : "Цена зависит от веса и декора";
   const what = (WHAT[c[0]] || {})[c[1]] || (c[0] === "roll" ? "Меренговый рулет" : c[0] === "cake" ? "Торт на праздник" : "Другое");
   openDlg(c[1], c[2], c[3], price, {what, comment: "Хочу заказать: " + c[2], fill: FILL_OF[c[1]]});
 });
@@ -139,16 +139,14 @@ const fab = $(".fab");
 const fabTick = () => { const o = $("#order").getBoundingClientRect(); fab.classList.toggle("show", scrollY > 900 && o.top > innerHeight * .6); };
 addEventListener("scroll", fabTick, {passive: true}); fabTick();
 
-document.querySelectorAll("[data-max]").forEach(a => a.addEventListener("click", e => {
-  e.preventDefault();
-  const show = text => {
-    document.querySelector(".toast")?.remove();
-    const t = Object.assign(document.createElement("div"), { className: "toast", textContent: text });
-    t.setAttribute("role", "status");
-    document.body.append(t);
-    setTimeout(() => t.remove(), 6000);
-  };
-  const fallback = "Найдите меня в MAX по номеру +7 950 600-16-14";
-  if (!navigator.clipboard) return show(fallback);
-  navigator.clipboard.writeText("+79506001614").then(() => show("Номер скопирован. Найдите меня в MAX по нему"), () => show(fallback));
-}));
+
+/* ---------- colour variants (mockup) ---------- */
+const themeColor = {1: "#8e1145", 2: "#0f6b5c", 3: "#4b1f8f"};
+const setC = c => {
+  document.documentElement.dataset.c = c;
+  try { localStorage.setItem("ht-c", c); } catch (e) {}
+  document.querySelector('meta[name="theme-color"]').content = themeColor[c];
+  $$(".cpick button").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === c));
+};
+$$(".cpick button").forEach(b => b.addEventListener("click", () => setC(b.dataset.c)));
+setC(document.documentElement.dataset.c || "1");
