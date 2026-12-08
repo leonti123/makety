@@ -10,8 +10,8 @@
 <link rel="preload" href="fonts/yesevaone-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/w6865.jpg">
-<link rel="stylesheet" href="fonts.css?v=1">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="fonts.css?v=2">
+<link rel="stylesheet" href="style.css?v=2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23c8102e' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 57h48'/%3E%3Crect x='13' y='40' width='38' height='17' rx='2'/%3E%3Crect x='19' y='27' width='26' height='13' rx='2'/%3E%3Crect x='25' y='16' width='14' height='11' rx='2'/%3E%3Cpath d='M32 16V9'/%3E%3C/g%3E%3C/svg%3E">
 </head>
 <body>
@@ -25,13 +25,13 @@
   <symbol id="i-vk" viewBox="0 0 24 24"><path fill="currentColor" d="M12.8 18C6.3 18 2.6 13.5 2.4 6h3.3c.1 5.5 2.5 7.8 4.4 8.3V6h3.1v4.7c1.9-.2 3.9-2.4 4.5-4.7h3.1a9.1 9.1 0 0 1-4.2 6 9.5 9.5 0 0 1 4.9 6h-3.4a6 6 0 0 0-4.9-4.3V18z"/></symbol>
 </svg>
 
-<div class="mock">Макет сайта для «Торты во Владимире». Фото и цены взяты из вашей группы ВКонтакте, всё можно поправить.</div>
+<div class="mock">Макет сайта для «Торты во Владимире». Фото и цены взяты из вашей группы и сообщений, всё можно поправить.</div>
 
 <header class="top">
   <div class="wrap top__in">
     <a class="brand" href="#" aria-label="Торты во Владимире, в начало"><svg><use href="#logo"/></svg><span>Торты <i>во Владимире</i></span></a>
     <nav class="nav" id="nav" aria-label="Разделы">
-      <a href="#torty">Торты</a><a href="#raschet">Расчёт</a><a href="#ceny">Цены</a><a href="#otzyvy">Отзывы</a><a href="#dostavka">Доставка</a>
+      <a href="#torty">Торты</a><a href="#nachinki">Начинки</a><a href="#raschet">Расчёт</a><a href="#ceny">Цены</a><a href="#otzyvy">Отзывы</a><a href="#dostavka">Доставка</a>
     </nav>
     <a class="top__tel" href="tel:+79046530945"><svg><use href="#i-phone"/></svg><span>+7 904 653-09-45</span></a>
     <a class="btn btn--sm top__cta" href="#zakaz">Заказать</a>
@@ -61,7 +61,7 @@
       <figure class="arch"><img src="img/w6865.jpg" alt="Свадебный торт в три яруса с живыми розами" width="696" height="1100"><figcaption>свадебный, три яруса</figcaption></figure>
       <figure class="hero__round"><img src="img/w7036.jpg" alt="Детский торт с пиратским кораблём" width="533" height="800"><figcaption>капитан Рита, 5 лет</figcaption></figure>
       <figure class="hero__card"><img src="img/w5450.jpg" alt="Торт в форме осетра с икрой" width="702" height="800"><figcaption>осётр для рыбака</figcaption></figure>
-      <span class="seal" aria-hidden="true">от<b>1 500 ₽</b>за кг</span>
+      <span class="seal" aria-hidden="true">от<b>2 200 ₽</b>за кг</span>
     </div>
   </div>
 </section>
@@ -93,12 +93,30 @@
   </div>
 </section>
 
+<section class="sec fills" id="nachinki">
+  <div class="wrap">
+    <div class="head">
+      <h2>Любимые начинки</h2>
+      <p>Эти шесть заказывают чаще всего. Нажмите на начинку, и она попадёт в заявку.</p>
+    </div>
+    <ul class="fills__g">
+      <li><button type="button" class="fill" data-fill="Мега-Сникерс"><img src="img/fill1.jpg" alt="Начинка «Мега-Сникерс» в разрезе" loading="lazy" width="840" height="800"><span class="fill__b"><b>Мега-Сникерс</b><span>Шоко-бисквит, крем-чиз, жареный арахис с карамелью</span><em>Выбрать эту начинку</em></span></button></li>
+      <li><button type="button" class="fill" data-fill="Всё в шоколаде"><img src="img/fill2.jpg" alt="Начинка «Всё в шоколаде» в разрезе" loading="lazy" width="840" height="800"><span class="fill__b"><b>Всё в шоколаде</b><span>Бисквит «Двойной шоколад», карамельно-шоколадный крем, варёная сгущёнка</span><em>Выбрать эту начинку</em></span></button></li>
+      <li><button type="button" class="fill" data-fill="Вишнёвый мачо"><img src="img/fill3.jpg" alt="Начинка «Вишнёвый мачо» в разрезе" loading="lazy" width="840" height="800"><span class="fill__b"><b>Вишнёвый мачо</b><span>Шоколадный бисквит с карамельной пропиткой и шифоновый сливочный, крем-чиз, вишня</span><em>Выбрать эту начинку</em></span></button></li>
+      <li><button type="button" class="fill" data-fill="Черничный крамбл"><img src="img/fill4.jpg" alt="Начинка «Черничный крамбл» в разрезе" loading="lazy" width="840" height="800"><span class="fill__b"><b>Черничный крамбл</b><span>Шифоновый бисквит, черничный конфи, крем-чиз на сливочном сыре</span><em>Выбрать эту начинку</em></span></button></li>
+      <li><button type="button" class="fill" data-fill="Клубничное облако"><img src="img/fill5.jpg" alt="Начинка «Клубничное облако» в разрезе" loading="lazy" width="840" height="800"><span class="fill__b"><b>Клубничное облако</b><span>Сливочный бисквит, крем «Тафита», клубничный конфи</span><em>Выбрать эту начинку</em></span></button></li>
+      <li><button type="button" class="fill" data-fill="Малиновый восторг"><img src="img/fill6.jpg" alt="Начинка «Малиновый восторг» в разрезе" loading="lazy" width="840" height="800"><span class="fill__b"><b>Малиновый восторг</b><span>Шифоновый бисквит, крем «Пломбир», малиновый конфи</span><em>Выбрать эту начинку</em></span></button></li>
+    </ul>
+    <p class="fills__more">Следом по популярности идут <b>медовые торты</b> и <b>«Молочная девочка»</b>.</p>
+  </div>
+</section>
+
 <section class="sec calc" id="raschet">
   <div class="wrap calc__in">
     <div class="calc__l">
       <div class="head head--left">
         <h2>Сколько торта нужно на ваших гостей</h2>
-        <p>Передвиньте ползунок: торт на картинке вырастет до нужного числа ярусов, а ниже появятся вес и цена без сложного декора.</p>
+        <p>Передвиньте ползунок: торт на картинке вырастет до нужного числа ярусов, а ниже появятся вес и цена без оформления.</p>
       </div>
       <form class="cf" id="cf" onsubmit="return false">
         <label class="cf__g" for="cfN"><span>Гостей за столом</span><output id="cfNo" for="cfN">30</output></label>
@@ -109,10 +127,7 @@
           <label><input type="radio" name="occ" value="deti"><span>Детский праздник</span></label>
           <label><input type="radio" name="occ" value="yub"><span>Юбилей</span></label>
         </fieldset>
-        <fieldset class="cf__set"><legend>Покрытие</legend>
-          <label><input type="radio" name="cov" value="k" checked><span>Крем, 1 500 ₽/кг</span></label>
-          <label><input type="radio" name="cov" value="m"><span>Мастика, 1 900 ₽/кг</span></label>
-        </fieldset>
+        
       </form>
     </div>
     <div class="calc__r">
@@ -121,9 +136,9 @@
         <ul class="res" aria-live="polite">
           <li><span>Вес</span><b id="rW">3 кг</b></li>
           <li><span>Ярусов</span><b id="rT">1</b></li>
-          <li><span>Цена</span><b id="rP">от 4 500 ₽</b></li>
+          <li><span>Цена без оформления</span><b id="rP">9 900–11 300 ₽</b></li>
         </ul>
-        <p class="res__note">Считаем около 150 г на гостя, торт от 2 кг. Сложный декор, фигурки и цветы считаем отдельно, точную цену назовём в сообщении.</p>
+        <p class="res__note">Считаем около 150 г на гостя, торт от 2 кг, 2 200–2 500 ₽ за кг. Оформление обсуждаем отдельно.</p>
         <div class="ex"><img id="exImg" src="img/w6843.jpg" alt="" width="120" height="160" loading="lazy"><p>Похожий по размеру торт мы уже делали: <span id="exT">Каскад малины</span></p></div>
         <button type="button" class="btn btn--wide" id="cfGo">Отправить расчёт в заявку</button>
       </div>
@@ -167,9 +182,9 @@
       <p>Торт считаем по весу, минимальный вес 2 кг. Точную цену называем после того, как обсудим дизайн.</p>
     </div>
     <ul class="pl">
-      <li class="pl__i pl__i--big"><img src="img/w6942.jpg" alt="" loading="lazy" width="600" height="784"><div><h3>Кремовый торт</h3><p class="pl__p"><b>1 500 ₽</b> за кг</p><p>Крем, ягоды, шоколадные подтёки, надписи. Сложное оформление считаем отдельно.</p><button type="button" class="lnk" data-order="Торт на день рождения">Заказать</button></div></li>
-      <li class="pl__i pl__i--big"><img src="img/w6857.jpg" alt="" loading="lazy" width="600" height="663"><div><h3>Торт в мастике</h3><p class="pl__p"><b>1 900 ₽</b> за кг</p><p>Фигурки, сундуки, машины, рыба: всё, что нужно вылепить. Оформление считаем отдельно.</p><button type="button" class="lnk" data-order="Торт на юбилей">Заказать</button></div></li>
-      <li class="pl__i"><h3>Капкейки</h3><table class="pl__t"><tr><td>6 штук</td><td>1 200 ₽</td></tr><tr><td>9 штук</td><td>1 800 ₽</td></tr><tr><td>12 штук</td><td>2 300 ₽</td></tr></table><button type="button" class="lnk" data-order="Капкейки">Заказать</button></li>
+      <li class="pl__i pl__i--big"><img src="img/w6942.jpg" alt="" loading="lazy" width="600" height="784"><div><h3>Торт</h3><p class="pl__p"><b>2 200–2 500 ₽</b> за кг</p><p>Любая начинка и повод. Постоянным клиентам обязательно делаем скидку.</p><button type="button" class="lnk" data-order="Торт на день рождения">Заказать</button></div></li>
+      <li class="pl__i pl__i--big"><img src="img/w6857.jpg" alt="" loading="lazy" width="600" height="663"><div><h3>Оформление</h3><p class="pl__p pl__p--s">обсуждаем отдельно</p><p>Фигурки, цветы, ягоды, надписи: цена зависит от задумки и добавляется к весу торта.</p><button type="button" class="lnk" data-order="Торт на юбилей">Заказать</button></div></li>
+      <li class="pl__i"><h3>Капкейки</h3><p class="pl__p"><b>320–380 ₽</b> за штуку</p><p>Собираем наборы по 6, 9 и 12 штук.</p><button type="button" class="lnk" data-order="Капкейки">Заказать</button></li>
       <li class="pl__i"><h3>Кейк-попсы</h3><p class="pl__p"><b>от 120 ₽</b> за штуку</p><p>Цена зависит от сложности оформления.</p><button type="button" class="lnk" data-order="Кейк-попсы">Заказать</button></li>
       <li class="pl__i"><h3>Зефирный набор</h3><p class="pl__p pl__p--s">цена по набору</p><p>Клубничный, яблочный, малиновый и цитрусовый зефир. Стоимость считаем индивидуально.</p><button type="button" class="lnk" data-order="Зефирный набор">Заказать</button></li>
     </ul>
@@ -202,18 +217,19 @@
 <section class="sec deliv" id="dostavka">
   <div class="wrap deliv__in">
     <div class="deliv__txt">
-      <h2>Доставка по Владимиру бесплатно</h2>
+      <h2>Бесплатная доставка и самовывоз</h2>
       <p>Привозим торт в любой район города: Ленинский, Октябрьский, Фрунзенский. Время доставки согласуем при заказе.</p>
       <ul class="dl">
         <li><b>Стоимость</b><span>бесплатно в черте Владимира</span></li>
+        <li><b>Самовывоз</b><span>Владимир, ул. 1-я Кольцевая, 65</span></li>
         <li><b>Когда</b><span>к дате и времени вашего праздника</span></li>
-        <li><b>Как связаться</b><span><a href="tel:+79046530945">+7 904 653-09-45</a> или <a href="https://vk.me/hometortik33" target="_blank" rel="noopener">сообщение в ВКонтакте</a></span></li>
+        <li><b>Как связаться</b><span><a href="tel:+79046530945">+7 904 653-09-45</a> или <a href="https://vk.me/hometortik33" target="_blank" rel="noopener">сообщение в ВКонтакте</a><br><button type="button" class="maxb" data-max>MAX: +7 904 653-09-45</button></span></li>
       </ul>
     </div>
     <figure class="map">
-      <img src="img/map.jpg" alt="Карта Владимира" loading="lazy" width="1200" height="760">
+      <img src="img/map.jpg?v=2" alt="Карта Владимира" loading="lazy" width="1200" height="760">
       <span class="pin" aria-hidden="true"><svg><use href="#logo"/></svg></span>
-      <a class="btn btn--sm map__btn" href="https://yandex.ru/maps/?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+      <a class="btn btn--sm map__btn" href="https://yandex.ru/maps/?text=%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%2C%201-%D1%8F%20%D0%9A%D0%BE%D0%BB%D1%8C%D1%86%D0%B5%D0%B2%D0%B0%D1%8F%2065" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
       <figcaption>© участники OpenStreetMap</figcaption>
     </figure>
   </div>
@@ -225,10 +241,10 @@
     <div class="faq__l">
       <details><summary>За сколько дней заказывать торт?</summary><p>Чем раньше, тем спокойнее. Обычный торт лучше заказать за несколько дней, свадебный за месяц и раньше, потому что летние даты разбирают быстро. Про срочный заказ спросите в сообщении.</p></details>
       <details><summary>Какой минимальный вес торта?</summary><p>От 2 кг. Для небольшой компании хватит одного яруса, на свадьбу обычно берут два-три яруса.</p></details>
-      <details><summary>Какие бывают начинки?</summary><p>Пришлём список начинок в сообщении и поможем выбрать под ваш вкус и повод. Например, к жемчужной свадьбе заказывали бисквит с творожно-ягодным кремом.</p></details>
+      <details><summary>Какие бывают начинки?</summary><p>Чаще всего берут «Мега-Сникерс», «Всё в шоколаде», «Вишнёвый мачо», «Черничный крамбл», «Клубничное облако» и «Малиновый восторг». Следом идут медовые торты и «Молочная девочка».</p></details>
       <details><summary>Можно сделать торт по картинке?</summary><p>Да. Пришлите фото или опишите идею: сделаем похожий торт или придумаем свой вариант про именинника.</p></details>
       <details><summary>Из каких продуктов вы готовите?</summary><p>Только из натуральных продуктов, без консервантов. Поэтому торты свежие и по-домашнему вкусные.</p></details>
-      <details><summary>Сколько стоит доставка?</summary><p>По Владимиру доставка бесплатная. Время согласуем при заказе.</p></details>
+      <details><summary>Сколько стоит доставка?</summary><p>По Владимиру доставка бесплатная, время согласуем при заказе. Торт можно забрать и самим: ул. 1-я Кольцевая, 65.</p></details>
     </div>
   </div>
 </section>
@@ -241,6 +257,7 @@
       <ul class="order__c">
         <li><a href="tel:+79046530945"><svg><use href="#i-phone"/></svg>+7 904 653-09-45</a></li>
         <li><a href="https://vk.me/hometortik33" target="_blank" rel="noopener"><svg><use href="#i-vk"/></svg>Написать в ВКонтакте</a></li>
+        <li><button type="button" class="maxb" data-max>MAX: +7 904 653-09-45</button></li>
       </ul>
     </div>
     <form class="form" id="form" novalidate>
@@ -248,6 +265,8 @@
       <div class="fl"><label for="fPhone">Телефон</label><input id="fPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required></div>
       <div class="fl fl--w"><label for="fWhat">Что хотите заказать</label>
         <select id="fWhat" name="what"><option>Торт на день рождения</option><option>Свадебный торт</option><option>Детский торт</option><option>Торт на юбилей</option><option>Капкейки</option><option>Кейк-попсы</option><option>Зефирный набор</option><option>Другое</option></select></div>
+      <div class="fl fl--w"><label for="fFill">Начинка</label>
+        <select id="fFill" name="filling"><option value="">Помогите выбрать</option><option>Мега-Сникерс</option><option>Всё в шоколаде</option><option>Вишнёвый мачо</option><option>Черничный крамбл</option><option>Клубничное облако</option><option>Малиновый восторг</option><option>Медовый торт</option><option>Молочная девочка</option></select></div>
       <div class="fl"><label for="fWhen">Дата праздника</label><input id="fWhen" name="when" type="date"></div>
       <div class="fl"><label for="fGuests">Гостей</label><input id="fGuests" name="guests" type="number" min="1" max="500" inputmode="numeric"></div>
       <fieldset class="fl fl--w radios"><legend>Как получить</legend>
@@ -257,6 +276,7 @@
       <fieldset class="fl fl--w radios"><legend>Как с вами связаться</legend>
         <label><input type="radio" name="contact" value="звонок" checked><span>Позвонить</span></label>
         <label><input type="radio" name="contact" value="ВКонтакте"><span>Написать в ВКонтакте</span></label>
+        <label><input type="radio" name="contact" value="MAX"><span>Написать в MAX</span></label>
       </fieldset>
       <div class="fl fl--w"><label for="fComment">Пожелания к торту</label><textarea id="fComment" name="comment" rows="3" placeholder="Например: торт-сундук на 40 лет, шоколадная начинка"></textarea></div>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -275,6 +295,8 @@
     <ul class="foot__c">
       <li>Ольга <a href="tel:+79046530945">+7 904 653-09-45</a></li>
       <li>Тимур <a href="tel:+79048591188">+7 904 859-11-88</a></li>
+      <li><button type="button" class="maxb" data-max>MAX: +7 904 653-09-45</button></li>
+      <li>ул. 1-я Кольцевая, 65</li>
       <li><a href="https://vk.com/hometortik33" target="_blank" rel="noopener">vk.com/hometortik33</a></li>
     </ul>
     <p class="foot__s">Праздничные торты ручной работы на заказ во Владимире, с 2015 года</p>
@@ -297,7 +319,7 @@
   </div>
 </dialog>
 
-<script src="data.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="data.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

@@ -34,8 +34,9 @@ dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 $("#dOrder").addEventListener("click", () => { dlg.close(); toOrder(dlgOrder.what, dlgOrder.comment); });
 
 /* ---------- catalog ---------- */
-const PRICE = {k: "от 1 500 ₽/кг", m: "от 1 900 ₽/кг", c: "6 шт. 1 200 ₽"};
-const PRICE_LONG = {k: "Кремовый торт от 1 500 ₽ за кг, сложный декор считаем отдельно", m: "Торт в мастике от 1 900 ₽ за кг, оформление считаем отдельно", c: "6 штук 1 200 ₽, 9 штук 1 800 ₽, 12 штук 2 300 ₽"};
+const PRICE = {k: "от 2 200 ₽/кг + декор", m: "от 2 200 ₽/кг + декор", c: "320–380 ₽/шт."};
+const CAKE_PRICE = "2 200–2 500 ₽ за кг, оформление обсуждаем отдельно";
+const PRICE_LONG = {k: CAKE_PRICE, m: CAKE_PRICE, c: "320–380 ₽ за штуку, наборы по 6, 9 и 12 штук"};
 const WHAT = {svad: "Свадебный торт", deti: "Детский торт", yub: "Торт на юбилей", lyub: "Торт на день рождения", kap: "Капкейки"};
 let cT = "svad", cN = 8;
 function drawCat() {
@@ -83,33 +84,34 @@ function topDeco(occ, cx, y) {
 }
 function drawCalc() {
   const v = Object.fromEntries(new FormData(cf));
-  const n = +v.n, rate = v.cov === "m" ? 1900 : 1500;
+  const n = +v.n;
   const w = Math.max(2, Math.ceil(n * 0.15 * 2) / 2);
   const t = w <= 3.5 ? 1 : w <= 7 ? 2 : w <= 12 ? 3 : 4;
-  const p = Math.round(w * rate / 100) * 100;
+  const p = Math.round(w * 22) * 100, q = Math.round(w * 25) * 100;
+  const range = p.toLocaleString("ru-RU") + "–" + rub(q);
   $("#cfNo").textContent = n;
   $("#rW").textContent = String(w).replace(".", ",") + " кг";
   $("#rT").textContent = t;
-  $("#rP").textContent = "от " + rub(p);
+  $("#rP").textContent = range;
   const cx = 180, base = 268;
   let y = base, g = `<ellipse cx="${cx}" cy="${base + 6}" rx="${TIER_W[0] / 2 + 34}" ry="13" class="board"/>`;
   for (let i = 0; i < t; i++) {
     const tw = TIER_W[i] * (t === 1 ? 1.08 : 1), th = TIER_H[i] * (t === 1 ? 1.25 : 1), x = cx - tw / 2;
     y -= th;
-    g += `<g class="tier${i >= lastT ? " grow" : ""}" style="animation-delay:${(i - lastT) * 90}ms"><rect x="${x}" y="${y}" width="${tw}" height="${th}" rx="9" class="${v.cov === "m" ? "tm" : "tk"}${i % 2 ? " alt" : ""}"/><path d="${wave(x + 4, y + 13, tw - 8, 6)}" class="drip"/><path d="M${x + 10} ${y + th - 9}h${tw - 20}" class="dots"/></g>`;
+    g += `<g class="tier${i >= lastT ? " grow" : ""}" style="animation-delay:${(i - lastT) * 90}ms"><rect x="${x}" y="${y}" width="${tw}" height="${th}" rx="9" class="tk${i % 2 ? " alt" : ""}"/><path d="${wave(x + 4, y + 13, tw - 8, 6)}" class="drip"/><path d="M${x + 10} ${y + th - 9}h${tw - 20}" class="dots"/></g>`;
   }
   g += topDeco(v.occ, cx, y);
   cake.innerHTML = cake.querySelector("title").outerHTML + g;
   lastT = t;
   const ex = EX[v.occ][t - 1], c = CAT.find(x => x[1] === ex);
   $("#exImg").src = "img/" + ex + ".jpg"; $("#exImg").alt = c[2]; $("#exT").textContent = c[2];
-  calc = {occ: v.occ, n, w, t, p, cov: v.cov};
+  calc = {occ: v.occ, n, w, t, range};
 }
 cf.addEventListener("input", drawCalc);
 drawCalc();
 $("#cfGo").addEventListener("click", () => {
   const c = calc;
-  toOrder(OCC[c.occ], `Расчёт на сайте: ${c.n} гостей, около ${String(c.w).replace(".", ",")} кг, ярусов ${c.t}, ${c.cov === "m" ? "мастика" : "крем"}, от ${rub(c.p)}`, c.n);
+  toOrder(OCC[c.occ], `Расчёт на сайте: ${c.n} гостей, около ${String(c.w).replace(".", ",")} кг, ярусов ${c.t}, ${c.range} без оформления`, c.n);
 });
 
 /* ---------- date min: tomorrow ---------- */
@@ -127,7 +129,7 @@ form.addEventListener("submit", async e => {
   if (!/^(?:[78]\d{10}|\d{10})$/.test(f.phone.value.replace(/\D/g, ""))) f.phone.setCustomValidity("Проверьте номер телефона.");
   if (!form.reportValidity()) return;
   const comment = f.comment.value.trim().replace(/\s*\n\s*/g, "; ");
-  const details = ["Макет torty-vladimir", "что: " + f.what.value, f.when.value && "дата: " + f.when.value.split("-").reverse().join("."), f.guests.value && "гостей: " + f.guests.value, "получение: " + f.get.value, "связь: " + f.contact.value, comment].filter(Boolean).join(", ");
+  const details = ["Макет torty-vladimir", "что: " + f.what.value, f.when.value && "дата: " + f.when.value.split("-").reverse().join("."), f.guests.value && "гостей: " + f.guests.value, f.filling.value && "начинка: " + f.filling.value, "получение: " + f.get.value, "связь: " + f.contact.value, comment].filter(Boolean).join(", ");
   const payload = {site: location.hostname, name: f.name.value.trim(), phone: f.phone.value.trim(), details, comment, website: f.website.value};
   sendBtn.disabled = true; sendBtn.textContent = "Отправляем…"; sent.hidden = failed.hidden = true;
   try {
@@ -142,3 +144,14 @@ form.addEventListener("submit", async e => {
 const fab = $(".fab");
 const fabTick = () => { const o = $("#zakaz").getBoundingClientRect(); fab.classList.toggle("show", scrollY > 900 && o.top > innerHeight * .6); };
 addEventListener("scroll", fabTick, {passive: true}); fabTick();
+
+/* ---------- fillings ---------- */
+$$("[data-fill]").forEach(b => b.addEventListener("click", () => { form.elements.filling.value = b.dataset.fill; toOrder(); }));
+
+/* ---------- MAX: ссылки на профиль нет, копируем номер ---------- */
+$$("[data-max]").forEach(b => b.addEventListener("click", async () => {
+  const t = b.textContent;
+  try { await navigator.clipboard.writeText("+79046530945"); } catch { return; }
+  b.textContent = "Номер скопирован, найдите нас в MAX";
+  setTimeout(() => b.textContent = t, 2500);
+}));
