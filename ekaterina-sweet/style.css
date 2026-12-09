@@ -168,7 +168,7 @@ section{padding:88px 0;position:relative}
 
 /* fillings */
 .fill{background:var(--milk)}
-.fill__in{display:grid;grid-template-columns:1fr 1.5fr 1fr 1fr;gap:16px}
+.fill__in{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
 .tier{background:#fff;border-radius:var(--r);padding:22px 20px;box-shadow:var(--sh);position:relative}
 .tier::before{content:"";position:absolute;left:20px;right:20px;top:0;height:4px;border-radius:0 0 4px 4px;background:var(--spruce)}
 .tier:nth-child(2)::before{background:var(--gold)}
