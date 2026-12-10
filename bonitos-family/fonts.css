@@ -1,0 +1,12 @@
+@font-face{font-family:Bona;src:url('fonts/bona-nova-latin.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2116}
+@font-face{font-family:Bona;src:url('fonts/bona-nova-latin-ext.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0100-024F,U+20A0-20BF}
+@font-face{font-family:Bona;src:url('fonts/bona-nova-cyrillic.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Bona;src:url('fonts/bona-nova-italic-latin.woff2') format('woff2');font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2116}
+@font-face{font-family:Bona;src:url('fonts/bona-nova-italic-latin-ext.woff2') format('woff2');font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0100-024F,U+20A0-20BF}
+@font-face{font-family:Bona;src:url('fonts/bona-nova-italic-cyrillic.woff2') format('woff2');font-style:italic;font-weight:400;font-display:swap;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Golos;src:url('fonts/golos-text-400-latin.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2116}
+@font-face{font-family:Golos;src:url('fonts/golos-text-400-latin-ext.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0100-024F,U+20A0-20BF}
+@font-face{font-family:Golos;src:url('fonts/golos-text-400-cyrillic.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Golos;src:url('fonts/golos-text-600-latin.woff2') format('woff2');font-style:normal;font-weight:600;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2116}
+@font-face{font-family:Golos;src:url('fonts/golos-text-600-latin-ext.woff2') format('woff2');font-style:normal;font-weight:600;font-display:swap;unicode-range:U+0100-024F,U+20A0-20BF}
+@font-face{font-family:Golos;src:url('fonts/golos-text-600-cyrillic.woff2') format('woff2');font-style:normal;font-weight:600;font-display:swap;unicode-range:U+0400-052F,U+2116}
