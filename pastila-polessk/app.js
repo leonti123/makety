@@ -1,6 +1,6 @@
 const LEAD_URL = 'https://script.google.com/macros/s/AKfycby3_mdaCfx-Kv0MWD1RiwXnmTO47GtAS9zrH0WZsPcyeEGYHIRrXQjAU_EtMCfIypOW/exec';
 const products = [
-  {id:'berry', title:'Ягодная белёвка', category:'Пастила', price:'250 ₽', text:'Мягкая слоистая пастила из яблочно-ягодного пюре и пастеризованного белка. Ирина собирает её слоями и сушит около десяти часов. Без добавления сахара.'},
+  {id:'berry', title:'Ягодная белёвка', category:'Пастила', price:'250 ₽', portion:'Вес порции уточню при заказе.', text:'Мягкая слоистая пастила из яблочно-ягодного пюре и пастеризованного белка. Ирина собирает её слоями и сушит около десяти часов. Без добавления сахара.'},
   {id:'duet', title:'Душевный дуэт', category:'Наборы', price:'900 ₽', text:'Несколько кусочков белёвской пастилы и авторский чайный сбор в одной коробке. Пастила из взбитого яблочного пюре, пастеризованного белка и ягод.'},
   {id:'rolls', title:'Безупречная пастила', category:'Наборы', price:'1 900 ₽', text:'Коробка фруктово-ягодной пастилы, свёрнутой в разноцветные рулетики. Набор для тех, кому хочется за одним чаепитием попробовать разные сочетания фруктов и ягод.'},
   {id:'classic', title:'Полесская белёвочка', category:'Пастила', price:'200 ₽ за 100 г', text:'Воздушная пастила из пюре печёных яблок и взбитого пастеризованного белка. Ирина готовит её без добавления сахара и рекомендует к чаю или кофе.'},
@@ -9,6 +9,16 @@ const products = [
   {id:'gift', title:'Вот это подарок!', category:'Наборы', price:'2 400 ₽', text:'950 г мягкой белёвской пастилы в подарочной коробке. Основа из печёных яблок и пастеризованного белка. Возможны добавки ягод, цедры, ванили, какао или корицы.'},
   {id:'big', title:'Великан', category:'Наборы', price:'5 000 ₽', text:'Большая коробка с маленькими наборами внутри. Ирина собирает ассорти из пастилы, смоквы, мармелада, фруктовых чипсов, козинаков и авторского чая. Состав уточняется при заказе.'}
 ];
+const gifts = {
+  rolls: {
+    image: 'roll-box', alt: 'Открытая коробка с розочками из фруктовой и ягодной пастилы',
+    description: 'Сворачиваю тонкие фруктовые и ягодные пласты в маленькие розы. В одной коробке можно попробовать сразу несколько вкусов.'
+  },
+  duet: {
+    image: 'duet', alt: 'Кусочки белёвки и пакетик авторского чая в коробке с жёлтой лентой',
+    description: 'К нескольким кусочкам белёвской пастилы кладу пакетик своего чайного сбора. Остаётся только заварить чай.'
+  }
+};
 const flavors = ['Малина','Клубника','Смородина','Черника','Ежевика'];
 const get = id => document.getElementById(id);
 const form = get('lead');
@@ -32,6 +42,10 @@ for (const flavor of flavors) {
 function syncFlavor() {
   get('flavor-row').hidden = fields.product.value !== products[0].title;
   if (get('flavor-row').hidden) fields.flavor.value = noPreference;
+  const selected = products.find(p => p.title === fields.product.value);
+  const price = get('selection-price');
+  price.hidden = !selected;
+  price.textContent = selected ? [selected.price, selected.portion].filter(Boolean).join(' · ') : '';
 }
 fields.product.addEventListener('change',syncFlavor);
 function openProduct(p) {
@@ -39,7 +53,7 @@ function openProduct(p) {
   get('d-title').textContent = p.title;
   get('d-cat').textContent = p.category;
   get('d-price').textContent = p.price;
-  get('d-text').textContent = p.text;
+  get('d-text').textContent = [p.text, p.portion].filter(Boolean).join(' ');
   get('d-img').src = 'img/'+p.id+'.webp';
   get('d-img').alt = p.title;
   get('berries').hidden = p.id !== 'berry';
@@ -74,14 +88,37 @@ render('Все');
 document.querySelector('.taste').onclick = () => openProduct(products[0]);
 get('close').onclick = () => dialog.close();
 dialog.addEventListener('click',e => { if(e.target === dialog) dialog.close(); });
-get('choose').onclick = () => {
-  fields.product.value = current.title;
+function selectForOrder(product, flavor = noPreference) {
+  fields.product.value = product.title;
   syncFlavor();
-  if (current.id === 'berry') fields.flavor.value = get('berries').querySelector('input:checked')?.value || noPreference;
-  dialog.close();
+  if (product.id === 'berry') fields.flavor.value = flavor;
   form.scrollIntoView({block:'start'});
-  fields.name.focus({preventScroll:true});
+  fields.product.focus({preventScroll:true});
+}
+get('choose').onclick = () => {
+  const berry = get('berries').querySelector('input:checked')?.value;
+  dialog.close();
+  selectForOrder(current, berry);
 };
+
+const giftButtons = [...document.querySelectorAll('[data-gift]')];
+let selectedGift;
+function showGift(id) {
+  selectedGift = products.find(p => p.id === id);
+  const gift = gifts[id];
+  const photo = get('gift-image');
+  photo.src = 'img/' + gift.image + '.webp';
+  photo.alt = gift.alt;
+  photo.dataset.product = id;
+  get('gift-name').textContent = selectedGift.title;
+  get('gift-price').textContent = selectedGift.price + ' за набор';
+  get('gift-description').textContent = gift.description;
+  for (const button of giftButtons) button.setAttribute('aria-pressed', String(button.dataset.gift === id));
+}
+for (const button of giftButtons) button.onclick = () => showGift(button.dataset.gift);
+showGift('rolls');
+get('order-gift').onclick = () => selectForOrder(selectedGift);
+
 const mobile = document.querySelector('.mobile');
 mobile.onclick = e => { if(e.target.closest('a')) mobile.open = false; };
 document.addEventListener('click',e => { if(!mobile.contains(e.target)) mobile.open = false; });

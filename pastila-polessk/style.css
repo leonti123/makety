@@ -13,3 +13,99 @@ dialog{padding:0;max-width:min(770px,calc(100% - 24px));max-height:90dvh;border:
 .notice{background:#572638;color:#fff4e8;padding:4px 16px;text-align:center;font-size:12px}
 @media(min-width:701px){h1{font-size:clamp(75px,7vw,104px);max-width:620px;text-wrap:balance}.cover{padding-block:37px 39px}}
 @media(max-width:700px){.notice{font-size:11px;padding:3px 12px}.photo-frame{height:clamp(225px,76vw,370px)}}
+
+/* The maker's introduction and the two gift sets */
+.signature {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:22px;
+}
+.signature img {border-radius:50%;object-fit:cover}
+.signature b,.signature span {display:block}
+.signature b {font:700 22px/1.1 var(--serif)}
+.signature span {margin-top:3px;font-size:13px}
+.hero {background-color:#f5e4d6}
+.cover h1 {font-size:clamp(58px,6.35vw,94px);line-height:.96;letter-spacing:-.05em;text-wrap:initial}
+.cover h1 br {display:block}
+.cover .story {max-width:435px}
+.portion {display:grid;gap:2px;text-align:right}
+.portion small {font:400 12px/1.25 Golos,Arial,sans-serif}
+.presents {background:#532635;color:#fff4df}
+.present-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  grid-template-areas:'photo title' 'photo body';
+  column-gap:clamp(36px,7vw,105px);
+  align-content:center;
+  padding-block:clamp(44px,5.3vw,76px);
+}
+.present-intro {grid-area:title;align-self:end}
+.present-intro .script {color:#ebc795}
+.present-intro h2 {text-wrap:balance}
+.present-body {grid-area:body;align-self:start}
+.present-photo {
+  grid-area:photo;
+  align-self:center;
+  background:#e9dfc8;
+  padding:6px;
+  border-radius:3px;
+  box-shadow:7px 8px 0 #361924;
+}
+.present-photo img {width:100%;height:clamp(360px,34vw,480px);display:block;object-fit:cover;object-position:50% 56%}
+.present-photo img[data-product="duet"] {object-fit:contain;background:#38271e}
+.gift-options {display:flex;gap:9px;margin:22px 0}
+.gift-options button {
+  display:flex;align-items:center;gap:9px;
+  padding:5px 13px 5px 5px;
+  border-radius:7px;border:1px solid #aa7785;
+  background:transparent;color:inherit;text-align:left;
+  font-size:14px;line-height:1.24;
+}
+.gift-options img {border-radius:3px;object-fit:cover}
+.gift-options button[aria-pressed="true"] {background:#ffefd6;color:#532635;border-color:#ffefd6}
+.gift-info {min-height:145px}
+.gift-info h3 {font-size:clamp(30px,3vw,45px);letter-spacing:-.035em}
+#gift-description {max-width:400px;margin:10px 0;line-height:1.5}
+#gift-price {font-weight:620;font-size:18px}
+#order-gift {margin-top:16px;background:#ffe8b7;color:#482433}
+#order-gift:hover {background:#fff5da}
+#catalog .heading {align-items:center}
+#catalog .filters {margin:0}
+.garden-photo {width:min(100%,440px);justify-self:center}
+.garden-photo img {display:block;width:100%;height:355px;object-fit:cover;object-position:50% 62%;border-radius:45% 45% 4px 4px / 18% 18% 4px 4px}
+#selection-price {font-size:14px;color:var(--berry);margin-top:-7px}
+@media(min-width:701px) and (max-width:1000px){
+  .bar nav,.bar nav a {gap:16px}
+  .cover h1 {font-size:clamp(49px,6.4vw,64px)}
+  .present-layout {column-gap:30px}
+}
+@media(max-width:700px){
+  .signature {grid-row:1;gap:9px;margin:0 0 12px}
+  .signature img {width:37px;height:37px}
+  .signature b {font-size:17px}
+  .signature span {font-size:12px}
+  .cover h1 {font-size:clamp(43px,11.4vw,68px);line-height:.98}
+  .cover .story {margin:12px 0 16px}
+  .cover .actions {gap:14px}
+  .cover .actions .line {font-size:13px}
+  .specimen figcaption {min-height:42px}
+  .portion small {font-size:10px}
+  .present-layout {grid-template-columns:1fr;grid-template-areas:'title' 'photo' 'body';gap:16px;padding-block:34px}
+  .present-intro h2 {font-size:42px}
+  .present-intro br {display:none}
+  .present-photo {padding:4px;box-shadow:4px 5px 0 #361924}
+  .present-photo img {height:clamp(250px,73vw,380px)}
+  .gift-options {gap:7px;margin:2px 0 15px}
+  .gift-options button {flex:1}
+  .gift-info {min-height:0}
+  .gift-info h3 {font-size:31px}
+  #order-gift {width:100%}
+  #catalog .heading h2 {margin-bottom:16px}
+  .garden-photo {grid-row:2}
+  .garden-photo img {height:280px}
+}
+@media(max-width:700px){
+  .cover h1 {font-size:clamp(34px,9.3vw,54px);line-height:1.04}
+  .portion small {font-size:12px}
+}
