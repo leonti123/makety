@@ -1,8 +1,9 @@
 const leadUrl = 'https://script.google.com/macros/s/AKfycby3_mdaCfx-Kv0MWD1RiwXnmTO47GtAS9zrH0WZsPcyeEGYHIRrXQjAU_EtMCfIypOW/exec';
-const state = {size:'600 г',price:950,flavor:'Красный бархат с малиновым конфи',items:[]};
+const state = {size:'600 г',price:950,flavor:'Красный бархат с малиновым конфи',bentoActive:false,items:[]};
 const seasonal = new Map();
 const $ = s => document.querySelector(s);
-const allItems = () => [...state.items,...[...seasonal.values()].map(item=>item.line)];
+const bentoLine = () => {const note=$('#inscription').value.trim().replace(/\s*\n\s*/g,'; ');return `Бенто ${state.size}, ${state.flavor}, ${state.price} ₽`+(note?`, надпись: ${note}`:'')};
+const allItems = () => [...(state.bentoActive?[bentoLine()]:[]),...state.items,...[...seasonal.values()].map(item=>item.line)];
 function render(){
   $('#resultText').textContent = `${state.size} · ${state.flavor}`;
   $('#resultPrice').textContent = `${state.price.toLocaleString('ru-RU')} ₽`;
@@ -12,9 +13,10 @@ function render(){
   $('#seasonalCount').textContent = seasonal.size ? `${seasonal.size} ${seasonal.size===1?'пирожное':'пирожных'} · ${total.toLocaleString('ru-RU')} ₽` : 'Пока ничего не выбрано';
 }
 function pickIn(group, button){group.querySelectorAll('button').forEach(b=>b.classList.toggle('selected',b===button));}
-$('#sizeChoices').addEventListener('click',e=>{const b=e.target.closest('button[data-size]');if(!b)return;pickIn($('#sizeChoices'),b);state.size=b.dataset.size;state.price=Number(b.dataset.price);render()});
-$('#flavorChoices').addEventListener('click',e=>{const b=e.target.closest('button[data-flavor]');if(!b)return;pickIn($('#flavorChoices'),b);state.flavor=b.dataset.flavor;render()});
-$('#addBento').addEventListener('click',()=>{let note=$('#inscription').value.trim().replace(/\s*\n\s*/g,'; ');let line=`Бенто ${state.size}, ${state.flavor}, ${state.price} ₽`+(note?`, надпись: ${note}`:'');state.items=state.items.filter(x=>!x.startsWith('Бенто '));state.items.unshift(line);render();$('#order').scrollIntoView({behavior:'smooth'})});
+$('#sizeChoices').addEventListener('click',e=>{const b=e.target.closest('button[data-size]');if(!b)return;pickIn($('#sizeChoices'),b);state.size=b.dataset.size;state.price=Number(b.dataset.price);state.bentoActive=true;render()});
+$('#flavorChoices').addEventListener('click',e=>{const b=e.target.closest('button[data-flavor]');if(!b)return;pickIn($('#flavorChoices'),b);state.flavor=b.dataset.flavor;state.bentoActive=true;render()});
+$('#inscription').addEventListener('input',()=>{state.bentoActive=true;render()});
+$('#addBento').addEventListener('click',()=>{state.bentoActive=true;render();$('#order').scrollIntoView({behavior:'smooth'})});
 document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{const name=b.dataset.pick;if(!state.items.includes(name))state.items.push(name);render();$('#order').scrollIntoView({behavior:'smooth'})}));
 document.querySelectorAll('[data-seasonal-name]').forEach(b=>b.addEventListener('click',()=>{const name=b.dataset.seasonalName;const chosen=seasonal.has(name);if(chosen)seasonal.delete(name);else seasonal.set(name,{line:`Новогоднее пирожное «${name}» — ${b.dataset.seasonalPrice} ₽`,price:Number(b.dataset.seasonalPrice)});b.setAttribute('aria-pressed',String(!chosen));b.querySelector('strong').textContent=chosen?'Добавить +':'Убрать −';render()}));
 document.querySelectorAll('[data-flavor-pick]').forEach(b=>b.addEventListener('click',()=>{const option=[...document.querySelectorAll('#flavorChoices button')].find(x=>x.dataset.flavor===b.dataset.flavorPick);option?.click();$('#bento').scrollIntoView({behavior:'smooth'})}));
