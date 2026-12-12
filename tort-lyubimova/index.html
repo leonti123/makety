@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex,nofollow"><link rel="icon" href="bear.svg">
 <link rel="preload" href="fonts/yeseva-one-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/onest-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="type.css"><link rel="stylesheet" href="style.css?v=1">
-<script defer src="app.js?v=1"></script></head>
+<link rel="stylesheet" href="type.css"><link rel="stylesheet" href="style.css?v=2">
+<script defer src="app.js?v=2"></script></head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
 <defs>
@@ -17,7 +17,7 @@
 <div class="demo">Демонстрационный макет сайта</div>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="bear.svg" alt="" width="50" height="50">Надежда Любимова</a>
-<nav id="nav"><a href="#works">Каталог</a><a href="#tastes">Начинки</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+<nav id="nav"><a href="#works">Каталог</a><a href="#longCake">Длинный торт</a><a href="#tastes">Начинки</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
 <a class="phone" href="tel:+79811125412">+7 (981) 112-54-12</a>
 <button class="btn mini" data-order>Заказать</button>
 <button id="menu" aria-controls="nav" aria-expanded="false">Меню <i></i></button>
@@ -28,10 +28,10 @@
 <div class="intro">
 <p class="place"><svg><use href="#pin"/></svg>Торты на заказ в Санкт-Петербурге</p>
 <h1>Кого посадим<br>на торт?</h1>
-<p class="sub">Выберите героя для именинника. Цвет, начинку и надпись придумаем вместе.</p>
+<p class="sub">Выберите героя или предложите своего. Цвет и надпись придумаем вместе.</p>
 </div>
 <div class="scene">
-<div class="arch"><img id="mainPhoto" src="img/568_0.webp" alt="Розовый торт с мишкой, облаками и большим бантом" fetchpriority="high"></div>
+<button class="arch" aria-haspopup="dialog" aria-label="Рассмотреть торт крупнее"><img id="mainPhoto" src="img/568_0.webp" alt="Розовый торт с мишкой, облаками и большим бантом" fetchpriority="high"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21M7 10h6M10 7v6"/></svg></button>
 <svg class="stitch" viewBox="0 0 600 570" aria-hidden="true"><path d="M-70 452C39 532 110 427 63 408C22 397 35 495 143 513M374 33C517 -14 503 154 547 132C593 109 474 86 531 212C557 271 613 286 688 257" stroke="#e790a6" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 8" fill="none"/></svg>
 <svg class="star s1"><use href="#star"/></svg><svg class="star s2"><use href="#star"/></svg><svg class="star s3"><use href="#star"/></svg>
 <svg class="cloud c1"><use href="#cloud"/></svg><svg class="cloud c2"><use href="#cloud"/></svg>
@@ -39,42 +39,40 @@
 </div>
 <div class="choose">
 <div id="heroes" aria-label="Герой торта"></div>
-<div class="actions"><button id="heroOrder" class="btn">Хочу такой торт</button><a href="#works">Все десерты <span>↓</span></a></div>
+<div class="actions"><button id="heroOrder" class="btn">Хочу такой торт</button><a href="#works">Каталог и цены <span>↓</span></a></div>
 </div>
 </div>
 </section>
 <section class="wrap block" id="works">
-<div class="heading"><h2>Торты и десерты</h2><p>Выберите работу за основу. Цвет, детали и надпись можно изменить.</p></div>
+<div class="heading"><h2>Торты и десерты</h2><p>Цены из витрины ВКонтакте. Итог зависит от веса и оформления.</p></div>
 <div id="filters"></div><div class="catalog" id="catalog"></div>
 <button class="outline" id="more">Показать ещё</button>
-<p class="note">Цены из витрины ВКонтакте. Точную стоимость рассчитаю по весу и оформлению.</p>
+
 </section>
-<section class="feast"><div class="wrap block duo">
+<section class="feast" id="longCake"><div class="wrap block duo">
 <div class="photos"><img src="img/other.webp" alt="Длинный торт со свечами, эустомой и лимонами"><img src="img/long.webp" alt="Разрез тирамису с фисташковым кремом и малиной"></div>
 <div class="measure">
 <p class="script">На свадьбу или корпоратив</p>
-<h2>По всей длине стола</h2>
-<p>В этом тирамису под кремовыми волнами прячутся савоярди, кофейный ганаш, фисташковый крем, хрустящее тесто катаифи и малиновое конфи.</p>
-<h3>Какой длины сделать торт?</h3>
+<h2>Тирамису до 90 см</h2>
+<p>Под волнами крема — савоярди, кофейный ганаш, фисташковый крем, хрустящее тесто катаифи и малиновое конфи.</p>
+<h3>Выберите длину торта</h3>
 <div id="lengths"></div>
-<div class="ruler"><i></i></div>
+<div class="diagram" aria-hidden="true"><div class="scaleCake"></div><div class="ticks"><small>0</small><small>30</small><small>60</small><small>90 см</small></div></div>
 <p id="size" aria-live="polite"></p>
-<button class="btn" id="longOrder">Узнать стоимость</button>
+<button class="btn" id="longOrder">Запросить расчёт</button>
 </div></div></section>
 <section class="wrap block" id="tastes">
-<div class="heading"><h2>Что внутри?</h2><p>Для торта можно выбрать начинку отдельно от оформления.</p></div>
-<div class="slices">
-<article><img src="img/slice1.webp" alt="Прага в разрезе"><div><h3>Прага</h3><p>Шоколадный бисквит, абрикосовое желе, шоколадный мусс и масляный крем.</p><button class="text" data-taste="Прага">Выбрать Прагу</button></div></article>
-<article><img src="img/slice2.webp" alt="Киевский торт в разрезе"><div><h3>Киевский</h3><p>Воздушный ореховый бисквит с ванильным и шоколадным кремом «Шарлотт».</p><button class="text" data-taste="Киевский">Выбрать Киевский</button></div></article>
-</div>
+<div class="heading"><h2>Что внутри?</h2><p>Выберите вкус и посмотрите, из чего я делаю коржи, крем и прослойки.</p></div>
+<div class="pairing" hidden><img alt=""><div><span>Выбираем начинку для торта</span><strong></strong></div><button class="text">Сбросить выбор торта</button></div>
+<div class="slices" id="slices"></div>
 <div id="flavors"></div>
 </section>
 <section class="pink" id="reviews"><div class="wrap block">
 <div class="heading"><h2>После праздника</h2><a href="https://vk.ru/reviews-202669043" target="_blank" rel="noopener" class="text">★ 5,0 по двум отзывам ВКонтакте ↗</a></div>
 <div class="quotes">
 <blockquote><p>«Заказывала у Надежды торт брату на Юбилей! Торт очень вкусный и красивый! Всем гостям очень понравился! А главное - торт понравился Брату!»</p><cite>Светлана</cite></blockquote>
-<blockquote><p>«Спасибо большое за очень вкусный и красивый торт. коржи пропитаны, начинка вкусная, а клубника мммм…..»</p><cite>Елена, под фото торта с клубникой</cite></blockquote>
-<blockquote><p>«Заказали торт и капкейки на 5 летние компании и не пожалели»</p><p>«описала, что хочется не сладкий и с лёгкой кислинкой. Торт просто бомба»</p><cite>Надя</cite></blockquote>
+<blockquote class="berry"><img src="img/539_0.webp" alt="Торт Елены со свежей клубникой"><p>«Спасибо большое за очень вкусный и красивый торт. коржи пропитаны, начинка вкусная, а клубника мммм…..»</p><cite>Елена</cite></blockquote>
+<blockquote><p>«Торт просто бомба<br>Спасибо огромное. Обязательно ещё раз обратимся»</p><cite>Надя, к пятилетию компании</cite></blockquote>
 </div></div></section>
 <section class="wrap block duo info">
 <div><div class="author"><img src="img/author.webp" alt="Надежда Любимова" width="62" height="62"><span class="script">Надежда Любимова</span></div>
@@ -91,12 +89,18 @@
 <div><h2>На связи</h2><p>Ежедневно с 9:00 до 22:00</p>
 <a class="number" href="tel:+79811125412">+7 (981) 112-54-12</a>
 <p>Санкт-Петербург, ул. Белышева, 5/6<br>ЖК «Аврора», м. Проспект Большевиков</p>
-<p>Второй адрес — КП «Родные просторы».<br>Перед поездкой договоритесь о встрече.</p>
+<p>Также в КП «Родные просторы».<br>Перед поездкой договоритесь о встрече.</p>
 <a class="btn" href="https://vk.ru/tort_lyubimova" target="_blank" rel="noopener">Группа ВКонтакте ↗</a>
 </div>
 <div><div class="map"><img src="img/map.webp" alt="ЖК Аврора на улице Белышева"><svg><use href="#pin"/></svg><small>© участники OpenStreetMap</small></div>
 <a class="maps" target="_blank" rel="noopener" href="https://yandex.ru/maps/2/saint-petersburg/?ll=30.4559435%2C59.909684&amp;z=17&amp;pt=30.4559435%2C59.909684%2Cpm2rdm">Открыть в Яндекс Картах ↗</a></div></div>
 <div class="wrap end">Надежда Любимова · Санкт-Петербург<a href="#top">Наверх ↑</a></div></footer>
+<dialog id="viewer" aria-labelledby="pictureName">
+<button class="close" aria-label="Закрыть">×</button>
+<img id="enlarged" alt="">
+<div id="pictureNav"></div>
+<div class="pictureBar"><b id="pictureName"></b><button class="btn mini" id="pictureOrder">Выбрать торт</button></div>
+</dialog>
 <dialog id="card" aria-labelledby="productTitle">
 <button class="close" aria-label="Закрыть">×</button>
 <div class="product"><div class="detailPhoto"><img id="full" alt=""><div id="angles"></div></div><div><h2 id="productTitle"></h2><b id="price"></b><p id="description"></p><button class="btn" id="pick">Выбрать за основу</button></div></div>
@@ -105,21 +109,23 @@
 <button class="close" aria-label="Закрыть">×</button>
 <form id="request">
 <h2 id="orderTitle">Обсудить заказ</h2>
-<div id="selection"><img alt="" id="thumb"><b id="chosen"></b></div>
+<div id="selection"><img alt="" id="thumb"><div><b id="chosen"></b><small id="estimate"></small></div></div>
 <div class="fields">
-<label>Ваше имя<input name="customer" required maxlength="45" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
-<label>Телефон<input name="phone" required type="tel" autocomplete="tel" maxlength="22" placeholder="+7 (___) ___-__-__"></label>
+<label id="customLabel" hidden>Кого посадим на торт?<input name="character" maxlength="70" placeholder="Например, рыжего котёнка"></label>
+<label class="contact">Ваше имя<input name="customer" required maxlength="45" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
+<label class="contact">Телефон<input name="phone" required type="tel" autocomplete="tel" maxlength="22" placeholder="+7 (___) ___-__-__"></label>
 <label>Дата праздника<input name="day" type="date"></label>
 <label id="countLabel"><span>Сколько гостей</span><input name="guests" type="number" min="1" max="999" placeholder="Например, 10"></label>
 <label id="ageLabel">Возраст именинника<input name="age" maxlength="24" placeholder="Например, 3 года"></label>
-<label id="tasteLabel">Начинка<select name="taste"></select></label>
+<label id="tasteLabel">Начинка<select name="taste" aria-describedby="tasteInfo"></select></label>
+<div class="tasteInfo" id="tasteInfo" hidden><img alt=""><span aria-live="polite"></span></div>
 </div>
-<label>Пожелания<textarea name="comment" rows="2" maxlength="400" placeholder="Оформление, надпись, место встречи"></textarea></label>
+<label>Пожелания<textarea name="comment" rows="2" maxlength="400" placeholder="Цвет, надпись или пожелания по декору"></textarea></label>
 <input type="hidden" name="website">
 <p class="note">Демо-заявка придёт только автору макета.</p>
 <button type="submit" class="btn">Отправить заявку</button>
 <div id="error" role="alert" hidden>Не удалось отправить. <a href="tel:+79811125412">Позвонить</a> или <a target="_blank" rel="noopener" href="https://vk.ru/tort_lyubimova">открыть группу ВК</a></div>
 </form>
-<div id="success" hidden><img src="bear.svg" alt="" width="74"><h2>Спасибо, заявка принята!</h2><p>Демо-заявка отправлена автору макета.</p><button class="btn closeSuccess">Закрыть</button></div>
+<div id="success" role="status" hidden><img src="bear.svg" alt="" width="74"><h2>Спасибо, заявка принята!</h2><p>Демо-заявка отправлена автору макета.</p><button class="btn closeSuccess">Закрыть</button></div>
 </dialog>
 </body></html>
