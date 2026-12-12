@@ -17,7 +17,7 @@ const FLAVORS=[
 const FL=Object.fromEntries(FLAVORS.map(f=>[f.id,f]));
 
 /* каталог */
-const CATS=[{id:'cake',name:'Торты'},{id:'roll',name:'Рулеты'},{id:'sweet',name:'Пирожные и десерты'},{id:'bake',name:'Кексы и сладкая выпечка'},{id:'savory',name:'Сытная выпечка'},{id:'frozen',name:'Полуфабрикаты'}];
+const CATS=[{id:'cake',name:'Торты'},{id:'roll',name:'Рулеты'},{id:'sweet',name:'Пирожные и десерты'},{id:'bake',name:'Кексы и сладкая выпечка'},{id:'savory',name:'Сытная выпечка'},{id:'frozen',name:'Для занятых: полуфабрикаты'}];
 const P=[
  // торты
  {id:'raduga',cat:'cake',name:'Радужный пони',price:2000,from:1,tags:['cream'],imgs:['raduga'],desc:'Яркие разноцветные бисквиты и лёгкий пломбирный крем. Торт, который радует ещё до первого куска.'},
@@ -59,13 +59,19 @@ const P=[
  {id:'kex-choc',cat:'bake',name:'Кекс «Шоколадный с трюфелем»',price:240,tags:['choc','nut'],imgs:['kex-choc'],desc:'Основа из тёмного шоколада, внутри трюфель и орехи. Любимец тех, кто ценит настоящие вкусы.'},
  {id:'oreshki',cat:'bake',name:'Домашние орешки со сгущёнкой',price:750,unit:'за 0,5 кг',tags:['nut','choc'],imgs:['oreshki','oreshki2','oreshki3'],desc:'Знакомый с детства вкус: орешки с варёной сгущёнкой. В ассортименте классические, шоколадные и карамельные.'},
  {id:'kurnik',cat:'savory',name:'Курник с грибами',price:2500,unit:'≈1,7 кг',tags:[],imgs:['kurnik','kurnik2'],desc:'Курица, грибы и сливки в слоёном тесте. Цена указана за один курник, вес готового около 1,7 кг.'},
- {id:'syrniki',cat:'frozen',name:'Сырники',price:180,tags:[],imgs:['syrniki'],desc:'Один из самых любимых вариантов для завтрака. Продаются замороженными: достаточно разогреть на сковороде.'},
- {id:'zapek',cat:'frozen',name:'Творожные запеканки',ask:1,tags:[],imgs:[],desc:'Полуфабрикат для занятых людей: творожная запеканка, которую остаётся только разогреть. Вкусы и порции уточняйте при заказе.'},
- {id:'varen',cat:'frozen',name:'Вареники с вишней, клубникой и творогом',ask:1,tags:[],imgs:[],desc:'Замороженные вареники ручной лепки: с вишней, клубникой или творогом. Варить, когда нет времени готовить.'},
- {id:'osetin',cat:'savory',name:'Осетинские пироги',ask:1,tags:[],imgs:[],desc:'Сытная выпечка: тонкое тесто и щедрая начинка. Виды начинок и размеры уточняйте при заказе.'}
+ {id:'syrniki',cat:'frozen',name:'Сырники',price:180,tags:[],imgs:['syrniki'],desc:'Один из самых любимых вариантов для завтрака. Продаются замороженными.'},
+ {id:'zapek',cat:'frozen',name:'Творожные запеканки',ask:1,tags:[],imgs:[],desc:'Домашняя заготовка для тех, у кого мало времени. Вес и цену уточняйте при заказе.'},
+ {id:'varen',cat:'frozen',name:'Вареники с вишней, клубникой и творогом',ask:1,tags:[],imgs:[],desc:'Три начинки на выбор: вишня, клубника или творог. Выручат, когда готовить некогда. Вес и цену уточняйте при заказе.'},
+ {id:'osetin',cat:'savory',name:'Осетинские пироги',ask:1,tags:[],imgs:[],desc:'Сытная выпечка на заказ. Начинки, размер и цену уточняйте при заказе.'}
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const img=k=>`img/${k}.webp`;
+const ART={
+ zapek:['#FFE3CB','<path d="M12 44h76v12a14 14 0 01-14 14H26a14 14 0 01-14-14z" fill="#FF8A2B"/><path d="M18 44c0-14 12-20 32-20s32 6 32 20z" fill="#FFF6DF"/><path d="M34 36l6-5M48 38l6-6M62 37l6-5M4 44h92"/>'],
+ varen:['#FBD3E1','<path d="M8 50a27 27 0 0154 0z" fill="#FFF6DF"/><path d="M14 50l3-7M24 50l2-8M35 50v-9M46 50l-2-8M56 50l-3-7"/><path d="M38 76a27 27 0 0154 0z" fill="#fff"/><path d="M44 76l3-7M54 76l2-8M65 76v-9M76 76l-2-8M86 76l-3-7"/><circle cx="76" cy="30" r="8" fill="#FF8A2B"/><path d="M76 22c0-7 4-11 10-13"/>'],
+ osetin:['#DCD0F8','<ellipse cx="50" cy="66" rx="42" ry="14" fill="#fff"/><path d="M16 52v8c0 8 15 14 34 14s34-6 34-14v-8z" fill="#C9814A"/><ellipse cx="50" cy="52" rx="34" ry="14" fill="#F2C879"/><ellipse cx="50" cy="52" rx="5" ry="2.5" fill="#C9814A"/><path d="M30 50l7 2M63 52l7-2M42 44l3 3M58 44l-3 3M38 30c-4-5 4-8 0-13M50 30c-4-5 4-8 0-13M62 30c-4-5 4-8 0-13"/>']
+};
+const art=(id,w)=>`<svg viewBox="0 0 100 100" width="${w}" aria-hidden="true" fill="none" stroke="#2D1E44" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="align-self:center">${ART[id][1]}</svg>`;
 const priceStr=p=>p.ask?'цена по запросу':(p.from?'от ':'')+fmt(p.price);
 
 /* заявка */
@@ -115,7 +121,7 @@ function renderGrid(){
   const list=P.filter(p=>p.cat===cat),shown=list.slice(0,lim);
   $('#grid').innerHTML=shown.map(p=>p.imgs[0]?
    `<div class="card"><button type="button" class="card-open" data-open="${p.id}" style="all:unset;display:block;cursor:pointer;width:100%"><div class="ph"><img src="${img(p.imgs[0])}" alt="${esc(p.name)}" loading="lazy"><span class="tag">${priceStr(p)}</span></div><h3>${esc(p.name)}</h3>${p.unit?`<p>${esc(p.unit)}</p>`:''}</button><button type="button" class="qa" data-add="${p.id}" aria-label="Добавить в заявку: ${esc(p.name)}">+</button></div>`:
-   `<div class="card txt"><button type="button" data-open="${p.id}" style="all:unset;display:block;cursor:pointer;width:100%"><div class="ph">${p.list?`<b>Пять вкусов за ${fmt(p.price)}</b>${p.list.map(l=>`<span>${esc(l.split(':')[0])}</span>`).join('')}`:`<b>${esc(p.name)}</b>`}<span class="tag" style="position:static;transform:none;align-self:flex-start;margin-top:6px;background:#fff">${priceStr(p)}</span></div><h3>${esc(p.name)}</h3></button><button type="button" class="qa" data-add="${p.id}" aria-label="Добавить в заявку: ${esc(p.name)}">+</button></div>`).join('');
+   `<div class="card txt"><button type="button" data-open="${p.id}" style="all:unset;display:block;cursor:pointer;width:100%"><div class="ph"${ART[p.id]?` style="background:${ART[p.id][0]}"`:''}>${p.list?`<b>Пять вкусов за ${fmt(p.price)}</b>${p.list.map(l=>`<span>${esc(l.split(':')[0])}</span>`).join('')}`:art(p.id,104)}<span class="tag" style="position:static;transform:none;white-space:nowrap;align-self:${p.list?'flex-start':'center'};margin-top:6px;background:#fff">${priceStr(p)}</span></div><h3>${esc(p.name)}</h3></button><button type="button" class="qa" data-add="${p.id}" aria-label="Добавить в заявку: ${esc(p.name)}">+</button></div>`).join('');
   $('#catMore').innerHTML=list.length>lim?`<button type="button" class="btn sm ghost" id="catAll">Показать ещё ${list.length-lim}</button>`:'';
   syncPicked();
 }
@@ -173,7 +179,7 @@ $('#lb').addEventListener('click',e=>{if(e.target===$('#lb')||e.target.id==='lbx
 const dlg=$('#dlg');
 function openDlg(id){
   const p=byId[id];
-  const ph=p.imgs.length?`<div class="dl-ph"><div class="dl-main"><img id="dlImg" src="${img(p.imgs[0])}" alt="${esc(p.name)}"></div>${p.imgs.length>1?`<div class="dl-th">${p.imgs.map((k,i)=>`<button type="button" data-th="${k}" aria-label="Фото ${i+1}" aria-current="${i===0}"><img src="${img(k)}" alt=""></button>`).join('')}</div>`:''}</div>`:'<div class="dl-ph" style="background:var(--lime);padding:28px;justify-content:center;gap:12px"><b style="font-family:var(--head);font-size:20px;line-height:1.2">'+(p.list?'Пять вкусов':esc(p.name))+'</b>'+(p.list||[]).map(l=>`<span style="font-weight:800">${esc(l.split(':')[0])}</span>`).join('')+'</div>';
+  const ph=p.imgs.length?`<div class="dl-ph"><div class="dl-main"><img id="dlImg" src="${img(p.imgs[0])}" alt="${esc(p.name)}"></div>${p.imgs.length>1?`<div class="dl-th">${p.imgs.map((k,i)=>`<button type="button" data-th="${k}" aria-label="Фото ${i+1}" aria-current="${i===0}"><img src="${img(k)}" alt=""></button>`).join('')}</div>`:''}</div>`:'<div class="dl-ph" style="background:'+(ART[p.id]?ART[p.id][0]:'var(--lime)')+';padding:28px;justify-content:center;gap:12px">'+(p.list?'<b style="font-family:var(--head);font-size:20px;line-height:1.2">Пять вкусов</b>':art(p.id,170))+(p.list||[]).map(l=>`<span style="font-weight:800">${esc(l.split(':')[0])}</span>`).join('')+'</div>';
   $('#dlBody').innerHTML=`${ph}<div class="dl-body"><h3>${esc(p.name)}</h3><div class="dl-pr">${priceStr(p)}${p.unit?`<small>${esc(p.unit)}</small>`:''}</div><p>${esc(p.desc)}</p>${p.list?`<ul style="padding-left:18px;display:grid;gap:6px;font-size:15.5px">${p.list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}${p.tags.length?`<div class="dl-tags">${p.tags.map(t=>`<span style="--c:${FL[t].c}"><i></i>${FL[t].name}</span>`).join('')}</div>`:''}<div class="dl-act"><button type="button" class="btn sm lime" data-add="${p.id}">В заявку</button><a class="btn sm ghost" href="#order" id="dlOrder">К заявке</a></div></div>`;
   syncPicked();
   if(!dlg.open)dlg.showModal();

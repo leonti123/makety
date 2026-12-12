@@ -70,8 +70,8 @@ h2{font-size:clamp(25px,3.3vw,42px)}
 .arch img{width:100%;height:100%;object-fit:cover}
 .arch.a img{object-position:50% 12%}
 .arch.a{left:25%;top:0;width:50%;height:71%;border-radius:22px;box-shadow:12px 12px 0 var(--pink);animation-delay:.1s}
-.arch.b{left:0;top:30%;width:31%;height:50%;border-radius:999px 999px 18px 18px;box-shadow:10px 10px 0 var(--lime);animation-delay:.25s}
-.arch.c{right:2%;top:19%;width:33%;height:55%;border-radius:999px 999px 18px 18px;box-shadow:10px 10px 0 var(--lav);animation-delay:.4s}
+.arch.b{left:0;top:30%;width:31%;height:50%;border-radius:18px;box-shadow:10px 10px 0 var(--lime);animation-delay:.25s}
+.arch.c{right:2%;top:19%;width:33%;height:55%;border-radius:18px;box-shadow:10px 10px 0 var(--lav);animation-delay:.4s}
 .arch.d{left:35%;bottom:0;width:32%;aspect-ratio:1;border-radius:50%;box-shadow:9px 9px 0 var(--tang);animation-delay:.55s}
 .badge{position:absolute;right:0;bottom:2%;width:25%;aspect-ratio:1;border-radius:50%;background:var(--lime);border:3px solid var(--ink);display:grid;place-items:center}
 .badge svg{width:100%;height:100%;animation:spin 28s linear infinite}
@@ -148,7 +148,8 @@ h2{font-size:clamp(25px,3.3vw,42px)}
 .card.txt .ph{background:var(--lime);display:flex;flex-direction:column;justify-content:center;padding:18px 16px;gap:7px}
 .card.txt .ph b{font-family:var(--head);font-size:15px;font-weight:600;line-height:1.2;margin-bottom:4px}
 .card.txt .ph span{font-weight:700;font-size:14.5px;line-height:1.25;padding-left:15px;position:relative}
-.card.txt .ph span::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.card.txt .ph .tag{padding:3px 10px;font-size:13px}
+.card.txt .ph span:not(.tag)::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--ink)}
 .note{margin-top:22px;font-size:14.5px;color:var(--mute);max-width:60em}
 
 /* inside */
@@ -353,7 +354,7 @@ dialog::backdrop{background:rgba(45,30,68,.55)}
   .wrap{width:calc(100% - 32px)}
   .sec{padding:60px 0}
   .hero{padding:34px 0 70px}
-  .brand small{display:none}
+  .brand small{font-size:11px;line-height:1.2}
   .grid{grid-template-columns:1fr 1fr;gap:18px 12px}
   .card h3{font-size:15.5px}
   .tag{font-size:13px;padding:2px 9px}
