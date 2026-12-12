@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Антонина Барт • Торты и десерты на заказ в Новокузнецке</title>
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="fonts/Brygada1918-n-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link href="style.css" rel="stylesheet">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+</svg>
+<div class="demo" id="top">Демонстрационный макет сайта</div>
+<header><div class="wrap bar">
+<a class="brand" href="#top">Антонина Барт</a>
+<nav id="links"><a href="#catalog">Каталог</a><a href="#winter">Новый год</a><a href="#reviews">Отзывы</a><a href="#contact">Контакты</a></nav>
+<a class="phone" href="tel:+79059606778">+7 905 960-67-78</a>
+<button class="solid small" data-order>Заказать</button>
+<button id="menu" aria-label="Меню" aria-controls="links" aria-expanded="false"><span></span><span></span></button>
+</div></header>
+<main>
+<section class="hero">
+<div class="wrap intro">
+<div class="headline"><p class="city"><svg class="icon"><use href="#pin"/></svg>На заказ в Новокузнецке</p>
+<h1>Торты с венком<br><i>из свежих ягод</i></h1></div>
+<div class="heroPic"><img id="featured" src="img/391-2.webp" alt="Морковный торт с клубникой и голубикой" fetchpriority="high"></div>
+<div class="flavor">
+<div class="pick">
+<button class="round back" aria-label="Предыдущий торт"><svg class="icon"><use href="#arr"/></svg></button>
+<strong id="taste" aria-live="polite">Морковный</strong>
+<button class="round next" aria-label="Следующий торт"><svg class="icon"><use href="#arr"/></svg></button>
+</div>
+<p id="recipe"></p>
+<div class="actions"><button class="solid gold" id="choose">Хочу такой торт</button><a href="#catalog">Все десерты <svg class="icon"><use href="#arr"/></svg></a></div>
+</div>
+</div></section>
+<section id="winter"><div class="wrap seasonal">
+<div><h2>Торты к Новому году</h2><p>Выдача 29–31 декабря • Бронь до 25 декабря</p></div>
+<button class="solid" id="build">Собрать торт <svg class="icon"><use href="#arr"/></svg></button>
+</div></section>
+<section class="wrap block" id="catalog">
+<h2>Торты и десерты</h2><div class="filters" aria-label="Разделы каталога"></div>
+<div class="grid"></div><button id="more" class="outline">Показать ещё</button>
+</section>
+<section id="reviews"><div class="wrap block">
+<div class="sectionTitle"><h2>Отзывы</h2><span>5,0 <b>★★★★★</b> 5 отзывов ВКонтакте</span></div>
+<div class="quotes">
+<blockquote>«На каждый праздник заказываем здесь торты и каждый раз все безупречно. От вкуса, начинки до оформления».<cite>Ксения, 22 ноября</cite></blockquote>
+<blockquote>«Безумно вкусно, красиво, а главное учитываются все пожелания) хоть торт с рыбой, хоть с бантами»<cite>Ксюша, 28 сентября</cite></blockquote>
+<blockquote>«Огромное спасибо за торт на мой юбилей. Антонина учла все мои пожелания, отвечала оперативно».<cite>Галина, 21 июня</cite></blockquote>
+</div>
+</div></section>
+<section class="wrap block about">
+<img src="img/394-1.webp" alt="Морковный торт для мамы и бабушки с розовыми сердечками">
+<div><h2>Как заказать</h2>
+<p>Я Антонина Барт, кондитер из Новокузнецка. За три месяца в школе Love Cake я прошла путь от домашних тортов до сложного декора. В работе использую натуральные сливки 33%, шоколад и свежие ягоды.</p>
+<details open><summary>Когда лучше написать?</summary><p>Обычно за 3–5 дней. Укажите дату и удобное время получения, я проверю свободные места. Для новогодних тортов действует отдельная запись.</p></details>
+<details><summary>Как выбрать вес?</summary><p>Укажите количество гостей. На 10–12 человек ориентиром будут 2 кг, на 14–15 человек около 2,3 кг. Минимальный вес уточню для выбранной начинки и оформления.</p></details>
+<details><summary>Можно со своим дизайном?</summary><p>Да, пришлите пример в сообщениях ВКонтакте. Обсудим цвет, надпись и детали. Каждый торт делаю вручную, поэтому небольшие отличия возможны. Стоимость декора согласуем отдельно.</p></details>
+</div></section>
+</main>
+<footer id="contact"><div class="wrap block">
+<div><h2>Обсудим заказ?</h2><p>Самовывоз в Новокузнецке, ул. Юдина, 24б.<br>Доставка по городу по договорённости.</p></div>
+<div class="contactLinks"><a href="tel:+79059606778">+7 905 960-67-78</a><a href="https://vk.ru/club237090252" target="_blank" rel="noopener">Группа ВКонтакте <svg class="icon"><use href="#arr"/></svg></a></div>
+<button class="solid gold" data-order>Оставить заявку</button>
+</div></footer>
+<dialog aria-labelledby="modalTitle">
+<button class="round close" aria-label="Закрыть"><svg class="icon"><use href="#x"/></svg></button>
+<div id="inside"></div>
+</dialog>
+</body></html>

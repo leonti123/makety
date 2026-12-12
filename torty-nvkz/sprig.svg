@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="160" viewBox="0 0 220 160">
+<defs>
+<g id="leaf" stroke="#477861" fill="none" stroke-linecap="round">
+<path stroke="#b48b47" stroke-width="2" d="M0 0Q41 -3 91 2"/>
+<path stroke-width="2.6" d="M3 0L17 -16M10 0L25 -22M16 0L34 -19M23 0L47 -24M31 0L55 -18M39 0L66 -20M46 0L69 -14M54 0L78 -13M61 0L86 -9M69 0L95 -5M5 0L19 18M11 0L26 19M18 0L37 22M26 0L44 20M34 0L58 23M41 0L63 19M49 0L73 17M55 0L82 15M62 0L87 11M73 1L96 7M77 1L101 1"/>
+</g>
+<g id="fruit"><circle r="8" fill="#b7253c"/><circle cx="-2" cy="-3" r="2" fill="#eb8179"/></g>
+</defs>
+<g transform="translate(-9 152) rotate(-32)"><path d="M0 0Q78 4 200 -7" stroke="#b48b47" fill="none" stroke-width="3"/>
+<use href="#leaf" transform="translate(35) rotate(-45) scale(1.16)"/><use href="#leaf" transform="translate(65) rotate(34)"/><use href="#leaf" transform="translate(102) rotate(-12)"/><use href="#leaf" transform="translate(3 0) rotate(64)"/>
+<path d="M45 0L103 -34L120 -38M114 0L145 34L171 36M142 32L149 52" stroke="#906b46" stroke-width="2" fill="none"/>
+<use href="#fruit" x="125" y="-38"/><use href="#fruit" x="111" y="-46"/><use href="#fruit" x="110" y="-29"/><use href="#fruit" x="151" y="46"/><use href="#fruit" x="165" y="38"/><use href="#fruit" x="149" y="29"/>
+</g></svg>
