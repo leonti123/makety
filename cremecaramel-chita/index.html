@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Крем Карамель · Торты, макарон и конфеты на заказ в Чите</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#fff9ee">
+<link rel="icon" href="img/logo.webp"><link rel="preload" href="fonts/prata-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1"><script defer src="app.js?v=1"></script></head>
+<body id="top">
+<div class="demo">Демонстрационный макет · заявки получает разработчик</div>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="img/logo.webp" alt="Логотип Ирины">Крем Карамель</a>
+<nav id="menu"><a href="#shop">Витрина</a><a href="#mix">Макарон</a><a href="#about">Обо мне</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+<a class="phone" href="tel:+79144738467">+7 914 473-84-67</a>
+<a class="btn small" href="#order">Заказать</a>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
+</div></header>
+<main>
+<section class="hero">
+<div class="lead">
+<svg class="ribbon" viewBox="0 0 600 700" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M-40 192C200 147 84 20 305 31S499 184 650 135M-40 220C185 157 119 11 316 19S530 164 650 123M-40 240C198 143 149 31 330 13S566 148 635 104M-20 558C80 520 156 664 308 668S516 545 650 492M-20 570C105 547 155 675 292 680S515 550 630 525M-40 587C90 562 194 695 305 693S524 560 635 550"/></g></svg>
+<div class="intro">
+<div class="sign">Крем Карамель</div>
+<h1>Торты и десерты<br>на заказ в Чите</h1>
+<p>Пеку торты с шоколадным декором, делаю конфеты вручную и собираю наборы миндальных макарон.</p>
+<div class="actions"><a class="btn" href="#shop">Выбрать десерт</a><button class="under" data-today>Что есть сегодня?</button></div>
+<a class="master" href="#about"><img src="img/irina.webp" alt="">Ирина Коброва, кондитер</a>
+</div></div>
+<div class="pair"><button data-p="mac" aria-label="Выбрать макарон"><img src="img/4480_0.webp" alt="Миндальные макарон"></button><button data-p="roll" aria-label="Выбрать меренговый рулет"><img src="img/4483_0.webp" alt="Меренговый рулет с вишней"></button></div>
+<button class="mainpic" data-p="velvet"><img src="img/4495_1.webp" alt="Торт с клубникой и золотой табличкой"><span>Красный бархат · 2 кг <b>↗</b></span></button>
+</section>
+<div class="timing"><div class="wrap">
+<div><svg viewBox="0 0 44 44"><path d="M5 36h34v3H5zM8 36V21q0-5 5-5h18q5 0 5 5v15M8 24q4 5 7 0t7 0t7 0t7 0M22 16v-5m0-2q-5 0 0-7q5 7 0 7Z"/></svg><span>Торты<small>от 3 дней</small></span></div>
+<div><svg viewBox="0 0 44 44"><g transform="rotate(-25 22 22)"><path d="M5 19c-1-16 35-16 34 0zm0 6c-1 16 35 16 34 0zM7 19q-4 3 0 6m30 0q4-3 0-6M13 14l3-1"/></g></svg><span>Макарон<small>от 2 дней</small></span></div>
+<div><svg viewBox="0 0 44 44"><path d="M6 22h32l-5 17H11zM8 22q-5-7 5-9Q13 7 22 4q-1 5 6 7t4 6q6 0 4 5M13 13q0 3 5 3m14 1h-9M15 26l2 9m5-9v9m7-9-2 9"/></svg><span>Рулеты и капкейки<small>от 1 дня</small></span></div>
+<div><svg viewBox="0 0 44 44"><path d="M22 40S7 25 7 17a15 15 0 1 1 30 0q0 8-15 23Z"/><circle cx="22" cy="17" r="5"/></svg><span>По Чите<small>доставка и самовывоз</small></span></div>
+</div></div>
+<section class="wrap section" id="shop">
+<h2>Витрина десертов</h2>
+<div id="tabs"></div><div class="grid" id="grid"></div>
+<button class="outline" id="more">Показать ещё</button>
+<p class="note">Цены по публикациям Ирины. Итог зависит от веса, начинки и оформления.</p>
+</section>
+<section id="mix"><div class="wrap split">
+<div class="mixphoto"><img src="img/4428_0.webp" alt="Пять макарон в прозрачном тубусе с лентой"><img class="detail" src="img/4360_0.webp" alt="Клубника со сливками"></div>
+<div class="builder">
+<h2>Пять макарон <br>в подарок</h2>
+<p>Соберите ассорти или выберите один любимый вкус. Пять пирожных в прозрачном тубусе с лентой стоят 800 ₽.</p>
+<div id="picks"></div><div id="mixRows"></div>
+<div class="line"><strong id="counter" aria-live="polite"></strong><button class="btn" id="addMix" disabled>Заказать набор</button></div>
+<small>Наличие вкусов на нужную дату подтвердит Ирина.</small>
+</div></div></section>
+<section class="wrap section split" id="about">
+<div><h2>Я Ирина Коброва</h2><p>Делаю торты и десерты в Чите. Люблю работать с шоколадом. Даже маленькие детали конструктора для детского торта отливаю из него.</p><p>А когда покрываю торт пищевым золотом, надеваю маску. Листочки такие тонкие, что разлетаются от одного дыхания.</p><a class="under" href="https://vk.ru/cremecaramel_chita" target="_blank" rel="noopener">Мои работы во ВКонтакте ↗</a></div>
+<div class="portraits"><img src="img/irina.webp" alt="Ирина за работой"><img src="img/4489_0.webp" alt="Торт с пищевым золотом"></div>
+</section>
+<section id="reviews"><div class="wrap section">
+<h2>Отзывы из ВКонтакте</h2>
+<div class="quotes"><figure><img src="img/4423_0.webp" alt="Меренговый рулет"><figcaption>Анастасия</figcaption><blockquote>Мой любимый, каждый день бы ела)</blockquote></figure>
+<figure><img src="img/4453_2.webp" alt="Тропический торт"><figcaption>Евгения</figcaption><blockquote>Нам реально было вкусно!</blockquote></figure>
+<figure><img src="img/4489_0.webp" alt="Шоколад, вишня и карамель"><figcaption>Саяна</figcaption><blockquote>Очень вкусный) спасибо вам)</blockquote></figure></div>
+</div></section>
+<section class="wrap section split questions"><div><h2>Как заказать</h2><p>Выберите десерт и дату. Для торта укажите количество гостей, начинку и пожелания по декору. Ирина уточнит детали и назовёт итоговую стоимость.</p><button class="under" data-today>Уточнить наличие на сегодня</button></div>
+<div>
+<details><summary>Когда лучше написать?</summary>Торт с простым оформлением заказывайте минимум за 3 дня, со сложным декором за 5 дней. Свободные даты зависят от загрузки. Если десерт нужен сегодня, лучше позвонить.</details>
+<details><summary>Как выбрать начинку?</summary>Для любителей шоколада есть вишня с карамелью и Сникерс. Для тех, кто предпочитает фрукты, есть тропическая начинка с манго и ананасом. Медовик можно сделать без орехов.</details>
+<details><summary>Можно заказать поштучно?</summary>Да, миндальные макарон можно заказать в любом количестве по 150 ₽ за штуку. Укажите вкусы и количество в пожеланиях.</details>
+<details><summary>Как получить заказ?</summary>В Чите возможны самовывоз и доставка. Для доставки сообщите район и желаемое время. Ирина уточнит стоимость и согласует получение.</details>
+</div></section>
+<section id="order"><div class="wrap split">
+<div><h2>Обсудим заказ?</h2><p>Оставьте пожелания, чтобы уточнить свободную дату и стоимость.</p><div class="urgent">Нужно сегодня? Позвоните<br><a href="tel:+79144738467">+7 914 473-84-67</a></div><p class="notice">Это демо-форма. Заявка придёт только разработчику. Для заказа свяжитесь с Ириной напрямую.</p></div>
+<form id="request">
+<label class="wide">Ваш выбор<select name="product" required></select></label>
+<div class="wide" id="summary" hidden></div>
+<label>Дата<input name="date" type="date" required></label>
+<label>Получение<select name="how"><option>Самовывоз</option><option>Доставка по Чите</option><option>Решу позже</option></select></label>
+<label class="wide">Пожелания<textarea name="comment" rows="3" maxlength="550" placeholder="Сколько гостей, какой вкус и декор вам нравятся?"></textarea></label>
+<label>Имя<input name="name" autocomplete="given-name" required minlength="2" maxlength="60"></label>
+<label>Телефон<input name="phone" type="tel" placeholder="+7 914 000-00-00" autocomplete="tel" required maxlength="20"></label>
+<input type="hidden" name="website">
+<label class="wide consent"><input type="checkbox" required name="consent">Согласен на обработку имени и телефона для ответа на заявку</label>
+<div class="wide" id="status" role="status"></div><button class="btn wide" type="submit">Отправить заявку</button>
+</form>
+</div></section>
+<section id="contacts" class="wrap section split">
+<div><h2>Крем Карамель</h2><p>Чита, ул. Новобульварная, 30<br><small>Место и время выдачи уточните перед поездкой.</small></p><a class="phone" href="tel:+79144738467">+7 914 473-84-67</a><div class="actions"><a class="btn" href="https://vk.ru/im/convo/-203485170" target="_blank" rel="noopener">Написать в ВК</a><a class="under" href="https://yandex.ru/maps/?ll=113.511233%2C52.046015&amp;pt=113.511233%2C52.046015%2Cpm2rdm&amp;z=17" target="_blank" rel="noopener">Яндекс Карты ↗</a></div></div>
+<div class="map"><img src="img/map.webp" alt="Новобульварная улица, 30, рядом с Шахматным парком"><span>© участники OpenStreetMap</span></div>
+</section></main>
+<footer><div class="wrap line"><span>Крем Карамель · Чита</span><a href="#top">Наверх ↑</a></div></footer>
+<dialog id="card" aria-labelledby="cardTitle"><button class="close" aria-label="Закрыть">×</button><div id="inside"></div></dialog>
+</body></html>
