@@ -157,7 +157,7 @@ h1 i{font-weight:500}
 blockquote{border-top:1px solid #c69e98;font:500 23px/1.4 var(--title);padding-top:24px}
 cite{display:block;font:500 15px Onest,sans-serif;color:var(--wine);margin-top:18px}
 .about{display:grid;grid-template-columns:40% 1fr;gap:7%;align-items:center}
-.about img{aspect-ratio:1/1.07;border-radius:50% 50% 9px 9px}
+.about img{height:auto;border-radius:36% 36% 9px 9px}
 .about h2{margin-bottom:20px}
 .about p{margin:0 0 24px;line-height:1.6}
 details{border-top:1px solid #dcbab6}
@@ -252,7 +252,7 @@ h1{font-size:clamp(37px,11vw,59px);line-height:1;margin:10px 0 20px}
 .block{padding:42px 0}.quotes,.about{grid-template-columns:1fr;gap:22px}.quotes{margin-top:24px}
 .sectionTitle{gap:12px;font-size:14px}
 blockquote{padding-top:18px}cite{margin-top:9px}
-.about img{max-height:330px;max-width:400px;margin:auto}
+.about img{max-width:400px;margin:auto}
 .about h2{margin-bottom:13px}summary{font-size:17px}
 footer .block{display:grid;gap:17px}
 .pad,.detail .pad{padding:24px 19px}
