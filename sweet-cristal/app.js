@@ -17,12 +17,11 @@ const FLAVORS=[
 const FL=Object.fromEntries(FLAVORS.map(f=>[f.id,f]));
 
 /* каталог */
-const CATS=[{id:'cake',name:'Торты'},{id:'roll',name:'Рулеты'},{id:'sweet',name:'Пирожные и десерты'},{id:'bake',name:'Кексы и выпечка'}];
+const CATS=[{id:'cake',name:'Торты'},{id:'roll',name:'Рулеты'},{id:'sweet',name:'Пирожные и десерты'},{id:'bake',name:'Кексы и сладкая выпечка'},{id:'savory',name:'Сытная выпечка'},{id:'frozen',name:'Полуфабрикаты'}];
 const P=[
  // торты
  {id:'raduga',cat:'cake',name:'Радужный пони',price:2000,from:1,tags:['cream'],imgs:['raduga'],desc:'Яркие разноцветные бисквиты и лёгкий пломбирный крем. Торт, который радует ещё до первого куска.'},
  {id:'mango',cat:'cake',name:'Манго-малина',price:2000,unit:'за 1 кг',tags:['citrus','berry','mint'],imgs:['mango','mango2','mango3'],desc:'Шпинатный бисквит с манговым чизкейком и малиновым конфи. Яркий вкус и натуральные цвета для любителей новых ощущений.'},
- {id:'feeriya',cat:'cake',name:'Ягодная феерия',price:2000,from:1,tags:['berry','cream'],imgs:['feeriya'],desc:'Многослойный торт: нежные бисквиты, сливочный крем, конфи из черники и из малины, черничная панакота.'},
  {id:'tviks',cat:'cake',name:'Торт «Твикс»',price:2000,unit:'за 1 кг',tags:['choc','nut'],imgs:['tviks','tviks2'],desc:'По мотивам любимого батончика: хрустящие песочные коржи, карамель и шоколадный крем. Для настоящих сладкоежек.'},
  {id:'klub',cat:'cake',name:'Клубничный смузи',price:2000,from:1,tags:['berry','mint'],imgs:['klub'],desc:'Влажный бисквит с нотками лайма, клубничное конфи и клубничный мусс.'},
  {id:'malina',cat:'cake',name:'Малиновое облако',price:2000,from:1,tags:['berry','cream'],imgs:['malina'],desc:'Ванильный бисквит, банановый крем, яркое малиновое конфи и малиновый мусс.'},
@@ -46,7 +45,7 @@ const P=[
  {id:'mer-kofe',cat:'roll',name:'Рулет «Кофе-бэйлис»',price:2000,unit:'26 см',tags:['coffee','choc'],imgs:['mer-kofe','mer-kofe2'],desc:'Меренговое суфле с тонким кофейным ароматом, лёгкий сливочный крем и нежный ганаш из молочного шоколада.'},
  {id:'mer-fista',cat:'roll',name:'Рулет «Фисташка-малина»',price:2000,unit:'30 см',tags:['berry','nut','cream'],imgs:['mer-fista','mer-fista2'],desc:'Меренга с дроблёными фисташками, крем на маскарпоне, шоколадный ганаш, ореховое пралине и малиновый соус.'},
  {id:'biskvit',cat:'roll',name:'Бисквитный рулет из детства',price:1300,tags:['berry','cream'],imgs:['biskvit'],desc:'Ванильный сливочный крем и яркая начинка. Вкус из тех времён, когда деревья были большими.'},
- {id:'sirny',cat:'roll',name:'Сырный рулет',price:1600,unit:'≈1,2 кг',tags:[],imgs:['sirny'],desc:'Ничего лишнего, только вкус и польза. Целый рулет около 1,2 кг, можно бронировать половинками. Идеально на завтрак.'},
+ {id:'sirny',cat:'savory',name:'Сырный рулет',price:1600,unit:'≈1,2 кг',tags:[],imgs:['sirny'],desc:'Ничего лишнего, только вкус и польза. Целый рулет около 1,2 кг. Идеально на завтрак.'},
  // пирожные
  {id:'korp',cat:'sweet',name:'Корпусные пирожные',price:350,tags:['berry','citrus','cream'],imgs:['korp','korp2','korp3'],desc:'Хит сезона: нежный сливочный крем и сочная начинка под хрустким шоколадным корпусом в форме любимых фруктов и ягод.'},
  {id:'pavlova',cat:'sweet',name:'Десерт «Павлова»',price:250,tags:['berry','cream'],imgs:['pavlova'],desc:'Воздушное суфле, нежный сливочный крем, яркая начинка и красивая подача.'},
@@ -59,12 +58,15 @@ const P=[
  {id:'kex-apel',cat:'bake',name:'Кекс «Апельсиновый»',price:240,tags:['citrus','nut'],imgs:['kex-apel'],desc:'Ароматный кекс с орехами и домашними апельсиновыми цукатами. Украсит чаепитие.'},
  {id:'kex-choc',cat:'bake',name:'Кекс «Шоколадный с трюфелем»',price:240,tags:['choc','nut'],imgs:['kex-choc'],desc:'Основа из тёмного шоколада, внутри трюфель и орехи. Любимец тех, кто ценит настоящие вкусы.'},
  {id:'oreshki',cat:'bake',name:'Домашние орешки со сгущёнкой',price:750,unit:'за 0,5 кг',tags:['nut','choc'],imgs:['oreshki','oreshki2','oreshki3'],desc:'Знакомый с детства вкус: орешки с варёной сгущёнкой. В ассортименте классические, шоколадные и карамельные.'},
- {id:'kurnik',cat:'bake',name:'Курник с грибами',price:2500,unit:'≈1,7 кг',tags:[],imgs:['kurnik','kurnik2'],desc:'Курица, грибы и сливки в слоёном тесте. Цена указана за один курник, вес готового около 1,7 кг.'},
- {id:'syrniki',cat:'bake',name:'Сырники',price:180,tags:[],imgs:['syrniki'],desc:'Один из самых любимых вариантов для завтрака. Продаются замороженными.'}
+ {id:'kurnik',cat:'savory',name:'Курник с грибами',price:2500,unit:'≈1,7 кг',tags:[],imgs:['kurnik','kurnik2'],desc:'Курица, грибы и сливки в слоёном тесте. Цена указана за один курник, вес готового около 1,7 кг.'},
+ {id:'syrniki',cat:'frozen',name:'Сырники',price:180,tags:[],imgs:['syrniki'],desc:'Один из самых любимых вариантов для завтрака. Продаются замороженными: достаточно разогреть на сковороде.'},
+ {id:'zapek',cat:'frozen',name:'Творожные запеканки',ask:1,tags:[],imgs:[],desc:'Полуфабрикат для занятых людей: творожная запеканка, которую остаётся только разогреть. Вкусы и порции уточняйте при заказе.'},
+ {id:'varen',cat:'frozen',name:'Вареники с вишней, клубникой и творогом',ask:1,tags:[],imgs:[],desc:'Замороженные вареники ручной лепки: с вишней, клубникой или творогом. Варить, когда нет времени готовить.'},
+ {id:'osetin',cat:'savory',name:'Осетинские пироги',ask:1,tags:[],imgs:[],desc:'Сытная выпечка: тонкое тесто и щедрая начинка. Виды начинок и размеры уточняйте при заказе.'}
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const img=k=>`img/${k}.webp`;
-const priceStr=p=>(p.from?'от ':'')+fmt(p.price);
+const priceStr=p=>p.ask?'цена по запросу':(p.from?'от ':'')+fmt(p.price);
 
 /* заявка */
 const picked=new Set();
@@ -113,7 +115,7 @@ function renderGrid(){
   const list=P.filter(p=>p.cat===cat),shown=list.slice(0,lim);
   $('#grid').innerHTML=shown.map(p=>p.imgs[0]?
    `<div class="card"><button type="button" class="card-open" data-open="${p.id}" style="all:unset;display:block;cursor:pointer;width:100%"><div class="ph"><img src="${img(p.imgs[0])}" alt="${esc(p.name)}" loading="lazy"><span class="tag">${priceStr(p)}</span></div><h3>${esc(p.name)}</h3>${p.unit?`<p>${esc(p.unit)}</p>`:''}</button><button type="button" class="qa" data-add="${p.id}" aria-label="Добавить в заявку: ${esc(p.name)}">+</button></div>`:
-   `<div class="card txt"><button type="button" data-open="${p.id}" style="all:unset;display:block;cursor:pointer;width:100%"><div class="ph"><b>Пять вкусов за ${fmt(p.price)}</b>${p.list.map(l=>`<span>${esc(l.split(':')[0])}</span>`).join('')}<span class="tag" style="position:static;transform:none;align-self:flex-start;margin-top:6px;background:#fff">${fmt(p.price)}</span></div><h3>${esc(p.name)}</h3></button><button type="button" class="qa" data-add="${p.id}" aria-label="Добавить в заявку: ${esc(p.name)}">+</button></div>`).join('');
+   `<div class="card txt"><button type="button" data-open="${p.id}" style="all:unset;display:block;cursor:pointer;width:100%"><div class="ph">${p.list?`<b>Пять вкусов за ${fmt(p.price)}</b>${p.list.map(l=>`<span>${esc(l.split(':')[0])}</span>`).join('')}`:`<b>${esc(p.name)}</b>`}<span class="tag" style="position:static;transform:none;align-self:flex-start;margin-top:6px;background:#fff">${priceStr(p)}</span></div><h3>${esc(p.name)}</h3></button><button type="button" class="qa" data-add="${p.id}" aria-label="Добавить в заявку: ${esc(p.name)}">+</button></div>`).join('');
   $('#catMore').innerHTML=list.length>lim?`<button type="button" class="btn sm ghost" id="catAll">Показать ещё ${list.length-lim}</button>`:'';
   syncPicked();
 }
@@ -126,7 +128,6 @@ document.addEventListener('click',e=>{
 const SLICES=[
  ['raduga','Радужный пони','Разноцветные бисквиты и пломбирный крем','#F7A1BF'],
  ['mango2','Манго-малина','Шпинатный бисквит и манговый чизкейк','#C8E73B'],
- ['feeriya','Ягодная феерия','Конфи из черники и малины, панакота','#A58BE8'],
  ['plombir','Ягодный пломбир','Миндальный бисквит, пломбирный мусс, клубника','#FFB366'],
  ['klub','Клубничный смузи','Нотки лайма, конфи и мусс из клубники','#F7A1BF'],
  ['malina','Малиновое облако','Банановый крем и малиновый мусс','#C8E73B'],
@@ -172,7 +173,7 @@ $('#lb').addEventListener('click',e=>{if(e.target===$('#lb')||e.target.id==='lbx
 const dlg=$('#dlg');
 function openDlg(id){
   const p=byId[id];
-  const ph=p.imgs.length?`<div class="dl-ph"><div class="dl-main"><img id="dlImg" src="${img(p.imgs[0])}" alt="${esc(p.name)}"></div>${p.imgs.length>1?`<div class="dl-th">${p.imgs.map((k,i)=>`<button type="button" data-th="${k}" aria-label="Фото ${i+1}" aria-current="${i===0}"><img src="${img(k)}" alt=""></button>`).join('')}</div>`:''}</div>`:'<div class="dl-ph" style="background:var(--lime);padding:28px;justify-content:center;gap:12px"><b style="font-family:var(--head);font-size:20px;line-height:1.2">Пять вкусов</b>'+p.list.map(l=>`<span style="font-weight:800">${esc(l.split(':')[0])}</span>`).join('')+'</div>';
+  const ph=p.imgs.length?`<div class="dl-ph"><div class="dl-main"><img id="dlImg" src="${img(p.imgs[0])}" alt="${esc(p.name)}"></div>${p.imgs.length>1?`<div class="dl-th">${p.imgs.map((k,i)=>`<button type="button" data-th="${k}" aria-label="Фото ${i+1}" aria-current="${i===0}"><img src="${img(k)}" alt=""></button>`).join('')}</div>`:''}</div>`:'<div class="dl-ph" style="background:var(--lime);padding:28px;justify-content:center;gap:12px"><b style="font-family:var(--head);font-size:20px;line-height:1.2">'+(p.list?'Пять вкусов':esc(p.name))+'</b>'+(p.list||[]).map(l=>`<span style="font-weight:800">${esc(l.split(':')[0])}</span>`).join('')+'</div>';
   $('#dlBody').innerHTML=`${ph}<div class="dl-body"><h3>${esc(p.name)}</h3><div class="dl-pr">${priceStr(p)}${p.unit?`<small>${esc(p.unit)}</small>`:''}</div><p>${esc(p.desc)}</p>${p.list?`<ul style="padding-left:18px;display:grid;gap:6px;font-size:15.5px">${p.list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}${p.tags.length?`<div class="dl-tags">${p.tags.map(t=>`<span style="--c:${FL[t].c}"><i></i>${FL[t].name}</span>`).join('')}</div>`:''}<div class="dl-act"><button type="button" class="btn sm lime" data-add="${p.id}">В заявку</button><a class="btn sm ghost" href="#order" id="dlOrder">К заявке</a></div></div>`;
   syncPicked();
   if(!dlg.open)dlg.showModal();
