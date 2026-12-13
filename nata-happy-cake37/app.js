@@ -2,12 +2,16 @@ const $ = s => document.querySelector(s)
 const money = n => n.toLocaleString('ru-RU') + ' ₽'
 const kg = n => n.toLocaleString('ru-RU') + ' кг'
 const works = [
+ [932,'Чайная роза','Кремовые гирлянды с нежными пастельными цветами.'],
  [930,'Жемчуг и розы','Розовые бутоны и каскад бусин на сливочном фоне.'],
  [933,'Алое сердце','Атласные бантики тон в тон и золотая надпись.'],
  [935,'Морская пена','Объёмные волны, звёзды и ракушки на бирюзовом креме.'],
  [934,'Кофейный шёлк','Тонкие ленты и лёгкие завитки в кофейных тонах.'],
  [931,'Бордовый бархат','Контрастные чёрные ленты и маленькие сердца.'],
- [932,'Чайная роза','Кремовые гирлянды с нежными пастельными цветами.']
+ [936,'Вишни на макушке','Алый крем, пышные фестоны и глянцевые вишни сверху.'],
+ ['w-godik','Первый годик','Розовые шары, мишка и золотая надпись с именем.',1],
+ ['w-car','Машинка и облака','Бирюзовый торт на годик с машинкой, облаками и цифрой.',1],
+ ['w-14','Четырнадцать','Торт к первому паспорту: синий декор, шоколадные шары и цифра 14.',1]
 ]
 const categories = ['Торты','Бенто','Эскимо']
 const menu = [
@@ -31,7 +35,7 @@ const menu = [
   [10075748,'Тропиканка','Ванильный бисквит, манго и маракуйя в кокосовом муссе под белым шоколадом.',350,4]
  ]
 ]
-const sizes = ['Мини · 350–400 г','Стандарт · 550–650 г']
+const sizes = ['Мини, 350–400 г','Стандарт, 550–650 г']
 const kind = ['Торт','Бенто','Эскимо']
 let type = 0, index = 0, amount = 1.5, decor = 0, preview
 const active = () => menu[type][index]
@@ -101,14 +105,20 @@ listen('#portion',(_,b)=>{
   recalc()
 })
 listen('#example',()=>{decor=null;renderChoice()})
-$('#works').innerHTML=works.map(([id,n])=>`<button><img width="320" height="427" src="img/${id}.webp" alt=""><span>${n} <b>↗</b></span></button>`).join('')
-listen('#works',i=>{
-  preview=i
-  const [id,n,d]=works[i]
+const tile=(w,i)=>`<button data-i="${i}"><img width="${w[3]?525:675}" height="${w[3]?700:900}" src="img/${w[0]}.webp" alt="" loading="lazy"><span>${w[1]}</span></button>`
+$('#works').innerHTML=works.map((w,i)=>w[3]?'':tile(w,i)).join('')
+$('#works2').innerHTML=works.map((w,i)=>w[3]?tile(w,i):'').join('')
+$('#works').querySelector('img').removeAttribute('loading')
+document.querySelectorAll('#works,#works2').forEach(el=>el.onclick=e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  const i=preview=+b.dataset.i
+  const [id,n,d,other]=works[i]
   $('#large').src='img/'+id+'.webp'
   $('#large').alt=n
   $('#worktitle').textContent=n
   $('#caption').textContent=d
+  $('#choose').textContent=other?'Хочу похожий торт':'Выбрать этот декор'
   $('#view').showModal()
 })
 $('#choose').onclick=()=>{
@@ -177,10 +187,3 @@ form.onsubmit=async e=>{
     send.textContent='Отправить заявку'
   }
 }
-document.querySelectorAll('.strand').forEach(el=>{
-  for(let i=0;i<72;i++){
-    const bead=document.createElement('i')
-    bead.style.setProperty('--r',i*5+'deg')
-    el.append(bead)
-  }
-})
