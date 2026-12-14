@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ольга Клюева · Шоколад, пастила, фрипсы и пряники в Липецке</title>
+<link rel="icon" href="img/bird.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/Yeseva-cyrillic.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/Golos-cyrillic.woff2">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<div class="demo">Демонстрационный макет · Заказы не принимаются</div>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="img/bird.svg" width="57" height="57" alt="">Ольга Клюева</a>
+<nav id="menu"><a href="#catalog">Каталог</a><a href="#olga">Обо мне</a><a href="#how">Как заказать</a><a href="#contacts">Контакты</a></nav>
+<a class="tel" href="tel:+79202459715">+7 920 245-97-15</a>
+<button id="bag" aria-label="Открыть корзину"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 8h16l2 15H3L5 8zM9 11V7a4 4 0 118 0v4"/></svg><span>0</span></button>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i><i></i></button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap scene">
+<div class="intro"><p class="place">Сладости ручной работы в Липецке</p>
+<h1>Сказки из<br>шоколада</h1></div>
+<div class="still">
+<img class="left" src="img/sprig.svg" alt=""><img class="right" src="img/sprig.svg" alt="">
+<svg viewBox="0 0 600 600" role="img" aria-label="Расписные шоколадные конфеты Ольги с ёлкой, лисой и оленем">
+<defs>
+<clipPath id="tree"><path d="M143.97 148.75Q128.56 119.00 133.88 105.19Q134.94 102.00 147.69 100.94L156.19 95.63Q178.50 83.94 197.09 90.31L211.97 100.41Q232.16 104.66 232.16 116.34Q234.28 136.00 217.81 153.00C249.16 166.28 252.34 255.00 233.22 281.03Q228.44 290.59 208.25 298.56Q228.97 318.22 229.50 336.28Q225.25 350.09 201.34 350.09Q181.16 359.13 130.16 349.03Q110.50 352.22 112.09 334.16Q113.69 318.22 136.53 300.69Q103.59 278.38 111.03 210.38Q114.22 170.00 143.97 148.75Z"/></clipPath>
+<clipPath id="fox"><path d="M282.09 197.09Q257.66 180.09 258.19 153.00Q259.25 141.84 276.25 140.25Q284.22 137.59 287.41 132.28Q308.13 121.13 335.22 132.81L351.16 137.59Q360.72 140.78 358.59 156.72Q358.59 174.25 341.59 187.00C386.75 193.91 401.63 286.88 384.63 322.47Q378.78 336.28 363.91 344.78Q386.75 357.53 394.72 386.75Q395.78 393.66 378.78 394.72Q372.41 405.34 343.72 404.81Q327.25 407.47 308.13 400.03L283.16 399.50Q275.72 396.84 290.06 369.22L303.34 351.69Q266.69 341.59 260.84 301.75C248.09 227.91 263.50 208.78 282.09 197.09Z"/></clipPath>
+<clipPath id="deer"><path d="M397.38 160.44Q374.00 129.09 373.47 120.59Q377.19 99.88 395.78 92.44L414.38 85.53Q443.06 70.13 459.00 78.63L471.75 90.31Q487.69 91.38 482.91 111.03Q481.84 124.84 470.16 137.06Q486.09 142.38 508.94 165.75Q542.41 220.47 536.03 257.66Q533.38 278.38 512.66 293.78Q548.25 317.16 551.97 335.22Q541.88 338.41 536.56 347.44Q505.75 362.31 437.22 352.22Q423.41 351.16 442.53 304.94Q390.47 276.78 393.66 231.09Q392.59 224.72 386.75 223.13Q378.25 187.00 397.38 160.44Z"/></clipPath>
+</defs>
+<image href="img/plate.svg" width="600" height="600"/>
+<g class="sweet"><image href="img/805.webp" width="680" height="510" clip-path="url(#tree)" transform="translate(160 290) rotate(-17) scale(1.09) translate(-177 -221)"/></g>
+<g class="sweet"><image href="img/805.webp" width="680" height="510" clip-path="url(#deer)" transform="translate(441 284) rotate(8) scale(1.08) translate(-460 -213)"/></g>
+<g class="sweet"><image href="img/806.webp" width="680" height="510" clip-path="url(#fox)" transform="translate(300 324) rotate(-4) scale(1.18) translate(-322 -266)"/></g>
+</svg></div>
+<div class="action"><p>Распишу каждую конфету вручную. Выберите, что будет внутри — малина, вишня с миндалём или пряное печенье.</p>
+<div class="tools"><button class="primary" id="taste">Выбрать начинку</button><a href="#catalog">Все подарки ↓</a></div></div>
+</div></section>
+<section id="catalog">
+<div class="categories"><div class="wrap">
+<button data-group="0"><svg viewBox="0 0 56 56"><path d="M9 19h38v9H9zM12 28v21h32V28M25 19v30m6 0V19M28 19Q8 19 15 9T28 19Q48 19 41 9T28 19Z"/></svg>Шоколадные наборы</button>
+<button data-group="1"><svg viewBox="0 0 56 56"><path d="M28 21C7 8 3 35 19 48Q24 51 28 48Q36 52 41 46C52 30 48 9 28 21ZM28 21Q27 11 20 7M28 16Q31 4 44 6Q40 17 28 16ZM16 27Q13 32 17 37"/></svg>Пастила и фрипсы</button>
+<button data-group="2"><svg viewBox="0 0 56 56"><path d="M28 49Q0 27 10 14Q20 4 28 16Q36 4 46 14Q56 27 28 49ZM28 41Q10 27 15 18Q20 13 28 23Q36 13 41 18Q46 27 28 41Z"/><circle cx="28" cy="29" r="2"/></svg>Пряники</button>
+</div></div>
+<div class="wrap shelf">
+<h2 id="heading"></h2>
+<div id="sub"></div>
+<div id="grid"></div>
+</div>
+</section>
+<section id="olga"><div class="wrap maker">
+<img src="img/612.webp" alt="Ольга Клюева у новогодней ёлки" width="505" height="610">
+<div><h2>Я Ольга Клюева</h2>
+<p>В Липецке я делаю подарки из шоколада, пеку имбирные пряники и сушу фрукты. Из тонких листов пастилы сворачиваю розы, а из яблок и груш делаю хрустящие чипсы. Их ещё называют фрипсами.</p>
+<p>Люблю придумывать подарки вместе. Расскажите, кому готовите сюрприз. Подберём начинку, придумаем надпись и выберем открытку к коробке.</p>
+<blockquote>«Часто заказываю шоколадные наборы на подарки! Все очень вкусно и красиво!»</blockquote>
+<a href="https://vk.ru/reviews-105946449" target="_blank" rel="noopener">Таня · Отзыв во ВКонтакте ↗</a></div>
+</div></section>
+<section id="how" class="wrap">
+<h2>Как заказать</h2>
+<details open><summary>Когда лучше оформить заказ?</summary><p>На изготовление нужно от трёх дней, перед праздниками — неделя. Если подарок нужен раньше, уточните, что есть в наличии.</p></details>
+<details><summary>Можно заказать подарки для класса или коллег?</summary><p>Да, укажите количество и дату в заявке. Для компании могу оформить коробки с логотипом. Скидку на корпоративный заказ обсудим отдельно.</p></details>
+<details><summary>Как договориться об оплате?</summary><p>Сначала согласуем состав, стоимость и дату. Затем попрошу предоплату 50% на карту. Для постоянных покупателей предоплата не нужна.</p></details>
+<details><summary>Как получить подарок?</summary><p>В Липецке возможна доставка. Место и время самовывоза или условия доставки согласуем при подтверждении заказа.</p></details>
+</section>
+</main>
+<footer id="contacts"><div class="wrap"><div><h2>На связи</h2>Ольга Клюева · Липецк</div><a href="tel:+79202459715">+7 920 245-97-15</a><a href="https://vk.ru/im/convo/-105946449" target="_blank" rel="noopener">Написать в ВК ↗</a><a href="https://vk.ru/trophyolga" target="_blank" rel="noopener">Группа ВК ↗</a><a href="#top" aria-label="Наверх">↑</a></div></footer>
+<button id="quick" hidden>Корзина</button>
+<dialog id="item" aria-labelledby="name"><button class="close" aria-label="Закрыть">×</button><div class="product"><div id="preview"></div><div class="info"><h2 id="name"></h2><p id="desc"></p><div id="options"></div><div id="amount"></div><button class="primary" id="add">В корзину</button></div></div></dialog>
+<dialog id="basket" aria-labelledby="cartTitle"><button class="close" aria-label="Закрыть">×</button>
+<div class="order"><h2 id="cartTitle">Ваши подарки</h2><div id="lines"></div><div id="total" aria-live="polite"></div><button id="back">Продолжить выбор</button>
+<form novalidate>
+<label>Имя<input name="name" autocomplete="given-name" required maxlength="55"></label>
+<label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required maxlength="22"></label>
+<label>К какой дате<input name="date" type="date"></label>
+<label>Как заберёте<select name="method"><option>Самовывоз</option><option>Доставка по Липецку</option></select></label>
+<label class="wide">Пожелания<textarea name="comment" rows="2" placeholder="Например, текст для открытки" maxlength="400"></textarea></label>
+<input name="website" type="hidden" value="">
+<p class="wide">Это макет. Тестовую заявку получит только разработчик сайта. Ольге она не придёт.</p>
+<div class="wide" role="alert" id="error"></div><button class="primary wide">Отправить тестовую заявку</button>
+</form>
+</div></dialog>
+</body></html>

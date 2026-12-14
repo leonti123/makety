@@ -1,0 +1,5 @@
+@font-face{font-family:Yeseva;src:url(fonts/Yeseva-cyrillic.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Yeseva;src:url(fonts/Yeseva-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+2000-20BC,U+20BE-20FF,U+2122}
+@font-face{font-family:Golos;src:url(fonts/Golos-cyrillic.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Golos;src:url(fonts/Golos-latin.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-20BC,U+20BE-20FF,U+2122}
+@font-face{font-family:Golos;src:url(fonts/Golos-latin-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+20BD}
