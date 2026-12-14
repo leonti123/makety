@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Имбирные пряники в Кирове · Жанна Сырцева</title>
+<meta name="description" content="Новогодние наборы для воспитателей, пряничные домики и съедобные раскраски. Выберите подарки ручной работы в Кирове.">
+<link rel="icon" href="img/house.svg">
+<link rel="preload" href="fonts/Alice-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Marck-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="gift" viewBox="0 0 24 24"><path d="M4 12v9h16v-9M2 7h20v5H2zM12 21V7c0-6-6-7-6-3 0 3 4 3 6 3 0-6 6-7 6-3 0 3-4 3-6 3"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+<symbol id="vk" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M1 5h4c.2 5 2.2 8.5 5 9V5h3.8v5c2.4-.2 4.7-3.1 5.3-5H23c-.6 2.8-2.9 5.8-5.2 7 2.3 1 5 3.6 6 7h-4.3c-.8-2.1-3-4.6-5.7-4.9V19C5 19 1.4 13.2 1 5Z"/></symbol>
+</svg>
+<div class="demo" id="top">Демонстрационный макет сайта</div>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="img/house.svg" alt="" width="50" height="50"><span>Жанна Сырцева<small>Имбирные пряники</small></span></a>
+<nav id="menu"><a href="#sets">Наборы</a><a href="#gifts">Другие подарки</a><a href="#about">Обо мне</a><a href="#contacts">Контакты</a></nav>
+<a class="phone" href="tel:+79123324518">+7 912 332-45-18</a>
+<a class="vk" href="https://vk.ru/zhannasyr" target="_blank" rel="noopener" aria-label="Сообщество Жанны во ВКонтакте"><svg class="icon"><use href="#vk"/></svg></a>
+<button class="menu" aria-controls="menu" aria-expanded="false" aria-label="Меню"><span></span></button>
+</div></header>
+<main>
+<section class="hero">
+<div class="wrap cover">
+<div class="intro">
+<div class="town"><svg class="icon"><use href="#pin"/></svg>Киров</div>
+<h1>Пряники <em>как открытки</em></h1>
+<p>Новогодние наборы для воспитателей.<br>Два или три имбирных пряника с рисунками в стиле ретро.</p>
+</div>
+<div class="action"><a href="#sets" class="cta"><svg class="icon"><use href="#gift"/></svg>Выбрать наборы</a><span>от 460 ₽</span></div>
+<div class="picture">
+<div class="stamp"><div class="frame"><img fetchpriority="high" src="img/three.webp" width="1280" height="1039" alt="Воспитательница обнимает детей на прянике в новогодней коробке"></div></div>
+<svg class="post" viewBox="0 0 232 158" aria-hidden="true" fill="none" stroke="currentColor">
+<circle cx="151" cy="77" r="69" stroke-width="2.6"/><circle cx="151" cy="77" r="64"/><circle cx="151" cy="77" r="44" stroke-width="2"/>
+<path id="arc" d="M98 77a53 53 0 0 1 106 0"/><path id="arc2" d="M93 77a58 58 0 0 0 116 0" stroke="none"/>
+<g fill="currentColor" stroke="none" text-anchor="middle" font-family="Golos,sans-serif" font-weight="600" letter-spacing="3">
+<text font-size="15"><textPath href="#arc" startOffset="50%">КИРОВ</textPath></text>
+<text font-size="13"><textPath href="#arc2" startOffset="50%">НОВЫЙ ГОД</textPath></text>
+<text x="151" y="106" font-size="16">2027</text>
+<path d="m151 39 2 5 6 .3-4 4 1 6-5-3-5 3 1-6-4-4 6-.3z"/>
+<circle cx="95" cy="77" r="3"/><circle cx="207" cy="77" r="3"/>
+</g>
+<path stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m151 55-12 13 6-1-12 10 8-1-13 10h46l-13-10 8 1-12-10 6 1zM151 86v5M4 87c30 17 53-18 84-3M4 97c30 17 53-18 84-3M4 107c30 17 53-18 84-3M4 117c30 17 53-18 84-3"/>
+</svg>
+</div>
+</div>
+</section>
+<section id="sets" class="wrap block">
+<h2>Подарки для воспитателей</h2>
+<p class="subtitle">Укажите, сколько коробок каждого вида вам нужно.</p>
+<div class="pair" id="pair"></div>
+<p class="note" role="status" id="hint"></p><div class="total"><div aria-live="polite" id="sum"></div><button class="cta" id="order">Оставить заявку</button></div>
+
+</section>
+<section id="gifts"><div class="wrap block">
+<h2>Ещё к Новому году</h2><p class="subtitle">Для детей, близких и коллег</p>
+<div class="grid" id="shelf"></div>
+</div></section>
+<section id="about" class="wrap block bio">
+<div class="portrait"><img src="img/zhanna.webp" width="834" height="1250" alt="Жанна Сырцева со своими сладостями"></div>
+<div><h2>Я Жанна Сырцева</h2>
+<p>Всё началось с фотографии пряничных домиков. Увидела их в ленте и сразу решила, что научусь делать такие же.</p>
+<p>А спустя несколько лет мои пряники стали официальными пряниками к 650-летию Кирова. Ими украшали ёлку в павильоне Кировской области на ВДНХ.</p>
+<p>Сейчас я пеку пряники на заказ и провожу мастер-классы по росписи для детей и взрослых.</p>
+<figure><blockquote>«Наш пряничный домик. Жалко даже есть такую красоту! Спасибо большое за волшебство!»</blockquote>
+<figcaption>Светлана, 12 января 2025 <a href="https://vk.ru/reviews-203328836" target="_blank" rel="noopener">Отзывы в ВК · 5,0 из 5</a></figcaption></figure>
+</div></section>
+<section class="wrap faq">
+<h2>О заказе</h2>
+<details><summary>Когда можно получить пряники?</summary><p>Укажите желаемую дату и количество подарков. Я проверю, успею ли подготовить весь заказ, и согласую с вами время и место передачи в Кирове.</p></details>
+<details><summary>Как забронировать дату?</summary><p>После согласования заказа я внесу его в график по предоплате 50%. После оплаты выдам чек.</p></details>
+<details><summary>Как упакованы пряники и сколько они хранятся?</summary><p>Каждый пряник упакован в индивидуальный пакет с лентой. Срок годности пряников составляет два месяца.</p></details>
+<details><summary>Можно заказать пряники к другому празднику?</summary><p>Да, я пеку пряники к выпускному, Дню учителя, 1 сентября и другим праздникам. Позвоните или напишите мне в ВК, чтобы обсудить рисунок и количество.</p></details>
+</section>
+</main>
+<footer id="contacts"><div class="wrap">
+<div><h2>Связаться со мной</h2><p>Киров, ул. Советская, 49</p><p>Время встречи согласуем заранее.</p></div>
+<div class="contact"><a href="tel:+79123324518">+7 912 332-45-18</a><span>Звонки и MAX</span><a target="_blank" rel="noopener" href="https://vk.ru/zhannasyr"><svg class="icon"><use href="#vk"/></svg>Группа ВКонтакте</a></div>
+<a href="#top" class="up">Наверх ↑</a>
+</div></footer>
+<dialog id="detail" aria-labelledby="product"><button class="close" aria-label="Закрыть"><svg class="icon"><use href="#close"/></svg></button><div id="view"></div></dialog>
+<dialog id="request" aria-labelledby="caption">
+<button class="close" aria-label="Закрыть"><svg class="icon"><use href="#close"/></svg></button>
+<form id="lead" novalidate>
+<h2 id="caption">Ваша заявка</h2>
+<div id="items"></div>
+<label id="units">Количество<input type="number" min="1" max="999" value="1" name="units" inputmode="numeric"></label>
+<label>Желаемая дата<input type="date" name="date"></label>
+<label>Ваше имя<input name="name" autocomplete="given-name" required maxlength="65"></label>
+<label>Телефон<input type="tel" name="phone" autocomplete="tel" placeholder="+7 999 123-45-67" required maxlength="22"></label>
+<label>Комментарий <span>(по желанию)</span><textarea rows="2" name="comment" maxlength="400"></textarea></label>
+<input name="website" type="hidden" value="">
+<p class="warning">Это демо. Тестовую заявку получит только разработчик Леонтий. Используйте вымышленные данные.</p>
+<div id="error" role="alert"></div>
+<button type="submit" class="cta">Отправить заявку</button>
+</form>
+<div id="thanks" hidden><h2>Спасибо, заявка принята!</h2><p>Демо-заявка отправлена Леонтию. Заказ у Жанны не оформлен.</p><button class="cta">Вернуться на сайт</button></div>
+</dialog>
+</body></html>
