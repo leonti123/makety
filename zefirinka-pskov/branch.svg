@@ -1,0 +1,17 @@
+<svg viewBox="0 0 310 510" xmlns="http://www.w3.org/2000/svg" stroke="#a5684f" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25" fill="none">
+<defs>
+<g id="leaf" fill="#fbeee3">
+<path d="M0 0Q-28-30 6-84C8-61 36-32 0 0Z"/><path d="M0-1Q1-58 6-82M1-12L15-39M1-22L-7-48M2-32L10-53M2-42L-2-63M0-7L-8-30M2-24L12-46M3-50L8-64" stroke-width=".85"/>
+</g>
+<g id="petal">
+<path d="M0 1C-11-8-42-34-27-53C-17-66-9-53-5-54C1-55 2-65 14-61C37-54 24-23 0 1Z" fill="#fff3e7"/>
+<path d="M0-6Q-15-17-20-42M-2-6Q5-28 3-44M0-7Q13-21 17-44M-5-13Q-10-25-10-34M-8-11Q-25-28-27-40M0-10L-5-44M1-10L10-38M-2-6L-14-36" stroke-width=".68"/>
+</g>
+<g id="fl"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+<g id="an"><path d="M0 0L-13-13M0 0L-3-19M0 0L5-12"/><circle cx="-13" cy="-13" r="2"/><circle cx="-3" cy="-19" r="1.8"/><circle cx="5" cy="-12" r="1.7"/></g>
+<use href="#an" transform="rotate(75)"/><use href="#an" transform="rotate(150)"/><use href="#an" transform="rotate(225)"/><use href="#an" transform="rotate(300)"/>
+<circle r="6" fill="#efcfb6"/></g></defs>
+<path d="M-8 510C98 394 47 227 189 121M-2 510C96 397 57 220 189 121M73 331Q76 281 24 177M88 273Q94 248 204 237M125 196Q110 135 134 72M53 409Q65 359 149 337M55 400Q70 349 15 324M175 130L251 96M178 127L207 59"/>
+<use href="#leaf" transform="translate(78 303) rotate(-35)"/><use href="#leaf" transform="translate(120 181) rotate(-39)"/><use href="#leaf" transform="translate(123 133) rotate(-12)"/><use href="#leaf" transform="translate(111 257) rotate(63)"/><use href="#leaf" transform="translate(118 254) rotate(108)"/><use href="#leaf" transform="translate(178 128) rotate(76)"/><use href="#leaf" transform="translate(164 144) rotate(99)"/><use href="#leaf" transform="translate(77 372) rotate(76)"/><use href="#leaf" transform="translate(36 446) rotate(-25)"/><use href="#leaf" transform="translate(160 144) rotate(5)"/>
+<use href="#fl" transform="translate(48 180) rotate(-33) scale(.8)"/><use href="#fl" transform="translate(116 226) rotate(9)"/><use href="#fl" transform="translate(191 102) rotate(-16) scale(.7)"/><use href="#fl" transform="translate(34 335) rotate(12) scale(.7)"/><use href="#fl" transform="translate(223 53) rotate(23) scale(.42)"/>
+</svg>
