@@ -122,3 +122,4 @@ form.onsubmit=async e=>{
   status.innerHTML='Заявка не отправлена. <a href="https://vk.ru/im/convo/-203485170" target="_blank" rel="noopener">Напишите в ВК</a> или <a href="tel:+79144738467">позвоните Ирине</a>.'
  }finally{send.disabled=false;send.textContent='Отправить заявку'}
 }
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.hero video').forEach(v=>{v.removeAttribute('autoplay');v.pause()})
