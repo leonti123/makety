@@ -1,0 +1,13 @@
+<svg viewBox="0 0 310 500" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#ad741a" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<g id="leaf"><path d="M0 0C14-18 29-20 45-18Q71-15 93-31C77 6 43 15 0 0ZM0 0Q53 3 93-31M25-2L45-16M25-2L45 6M44-7L61-17M44-7L62 1M63-15L74-21"/></g>
+<g id="petal"><path d="M0 0C-8-6-25-20-24-36Q-25-57-17-51Q-10-66-1-57Q6-67 13-57Q20-61 18-51C37-47 15-10 0 0ZM0 0 Q-9-24-5-41 M0 0 Q12-26 13-47M-1-3Q-16-19-19-34"/></g>
+<g id="bloom">
+<use href="#petal"/><use href="#petal" transform="rotate(49) scale(.91 1.15)"/><use href="#petal" transform="rotate(99)"/><use href="#petal" transform="rotate(145) scale(.94 .87)"/><use href="#petal" transform="rotate(198)"/><use href="#petal" transform="rotate(249) scale(1.05 1.08)"/><use href="#petal" transform="rotate(302)"/>
+<circle r="8" fill="#ffe1e7"/><path d="M0 1l2-4 3 3-4 4-5-2 2-6"/></g></defs>
+<path d="M-4 500Q169 320 117 163M64 417Q220 382 229 235M115 312Q139 208 242 164M118 166Q138 96 205 58M34 452Q100 340 9 250M116 180Q70 91 9 87"/>
+<use href="#leaf" transform="translate(121 207) rotate(-112)"/><use href="#leaf" transform="translate(126 218) rotate(-52) scale(.87)"/><use href="#leaf" transform="translate(138 116) rotate(-70) scale(.63)"/>
+<use href="#leaf" transform="translate(100 366) rotate(-70) scale(.8)"/><use href="#leaf" transform="translate(204 322) rotate(-22)"/><use href="#leaf" transform="translate(142 381) rotate(4) scale(1.07)"/>
+<use href="#leaf" transform="translate(58 342) scale(-.8 .8) rotate(-24)"/><use href="#leaf" transform="translate(29 455) rotate(-4)"/>
+<use href="#bloom" transform="translate(222 60) scale(.75)"/><use href="#bloom" transform="translate(230 198) rotate(17) scale(1.04)"/><use href="#bloom" transform="translate(53 253) rotate(-21) scale(1.18)"/>
+</svg>
