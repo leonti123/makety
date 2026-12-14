@@ -122,4 +122,14 @@ form.onsubmit=async e=>{
   status.innerHTML='Заявка не отправлена. <a href="https://vk.ru/im/convo/-203485170" target="_blank" rel="noopener">Напишите в ВК</a> или <a href="tel:+79144738467">позвоните Ирине</a>.'
  }finally{send.disabled=false;send.textContent='Отправить заявку'}
 }
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.hero video').forEach(v=>{v.removeAttribute('autoplay');v.pause()})
+document.querySelectorAll('.hero video').forEach(v=>{
+ v.muted=true;
+ const box=v.parentElement,btn=document.createElement('button');
+ btn.className='vplay';btn.type='button';btn.setAttribute('aria-label','Включить видео');btn.innerHTML='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+ box.appendChild(btn);
+ const go=()=>v.play().then(()=>box.classList.remove('stopped')).catch(()=>box.classList.add('stopped'));
+ btn.onclick=e=>{e.preventDefault();e.stopPropagation();go()};
+ v.addEventListener('playing',()=>box.classList.remove('stopped'));
+ go();
+ ['touchstart','click','scroll'].forEach(t=>addEventListener(t,()=>{if(v.paused)go()},{once:true,passive:true}));
+})
