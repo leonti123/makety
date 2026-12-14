@@ -27,7 +27,38 @@ $('#rows').innerHTML=menu.map(({name,price,min,unit,desc,path},i)=>`<article>
 <div class="counter" hidden><button data-i="${i}" class="minus" aria-label="Уменьшить — ${name}">−</button><strong></strong><button data-i="${i}" class="plus" aria-label="Увеличить — ${name}">+</button></div></div></article>`).join('')
 const selected=()=>menu.filter(p=>p.n)
 const total=()=>money(selected().reduce((a,p)=>a+p.price*p.n,0))
-const line=p=>p.name+' × '+p.n+' '+p.unit
+const line=p=>p.name+' × '+p.n+' '+p.unit+(p.style?' ('+p.style+')':'')
+const ideas=[
+ [176,5,'Ягоды и мята'],
+ [180,2,'Радужный крем'],
+ [185,5,'Кремовые розы'],
+ [181,5,'Ягодный венок']
+]
+const gallery=$('.gallery'),photoBox=$('#photo')
+gallery.innerHTML=ideas.map(([id,i,title])=>`<button data-photo="${id}" aria-haspopup="dialog"><img src="img/${id}.webp" width="810" height="1080" alt=""><span>${title}</span><small>${menu[i].name}</small></button>`).join('')
+$('.dismiss').onclick=()=>photoBox.close()
+gallery.onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ const [id,i,title]=ideas.find(x=>x[0]===+b.dataset.photo)
+ const p=menu[i],image=$('#photo img')
+ image.src=b.querySelector('img').src
+ image.alt=p.name+' — '+title
+ $('#sampleTitle').textContent=title
+ $('#rate').textContent=p.name+' от '+money(p.price)+' / '+p.unit+' · '+(p.n||p.min)+' '+p.unit+' в заказе. Декор рассчитывается отдельно.'
+ $('#pick').textContent=p.style?'Заменить образец':'Добавить в заказ'
+ if(p.style===title)$('#pick').textContent='Перейти к заказу'
+ $('#pick').onclick=()=>{
+  p.style=title
+  p.n=p.n||p.min
+  render()
+  photoBox.close()
+  $('#order').scrollIntoView({block:'center'})
+  $('#request').focus({preventScroll:true})
+ }
+ photoBox.showModal()
+ photoBox.scrollTop=0
+}
 const swap=$('.swap')
 swap.onclick=()=>{
  const wrapped=swap.getAttribute('aria-pressed')!=='true'
@@ -62,6 +93,7 @@ $('#menu').onclick=e=>{
  else if(b.matches('.plus'))p.n++
  else if(b.matches('.del')||p.n===p.min)p.n=0
  else p.n--
+ if(!p.n)p.style=null
  if(!i)count=p.n||4
  render()
  if(b.matches('.del'))($('#summary button')||$('#rows .add')).focus({preventScroll:true})
@@ -103,7 +135,7 @@ form.onsubmit=async e=>{
   if(!res.ok||(await res.json()).ok!==true)throw Error()
   form.reset();form.hidden=true;$('#modalTitle').textContent='Спасибо, заявка принята!'
   $('#result').hidden=false;$('#done').focus()
-  menu.forEach(p=>p.n=0);count=4;render()
+  menu.forEach(p=>{p.n=0;p.style=null});count=4;render()
  }catch{
   err.innerHTML='Не удалось подтвердить отправку. Данные сохранены в форме. Можно повторить или <a href="tel:+79600103233">позвонить кондитеру</a>.'
  }finally{send.disabled=$('.close').disabled=false;send.textContent='Отправить тестовую заявку'}
