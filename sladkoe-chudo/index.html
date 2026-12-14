@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сладкое чудо · Торты и десерты на заказ в Архангельске</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#073f38">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="demo" id="top">Демонстрационный макет сайта</div>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="mark.svg" width="50" height="50" alt="">Сладкое чудо</a>
+<nav id="links"><a href="#menu">Десерты и цены</a><a href="#about">О кондитере</a><a href="#faq">Как заказать</a><a href="#contacts">Контакты</a></nav>
+<a href="tel:+79600103233" class="tel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 3l4-1 3 6-3 3q2 4 5 5l3-3 6 3-1 4C13 26-2 11 4 3Z"/></svg>+7 960 010-32-33</a>
+<button id="burger" aria-controls="links" aria-expanded="false">Меню<i></i></button>
+</div></header>
+<main>
+<section class="hero">
+<div class="wrap intro">
+<div class="headline"><p class="city"><svg viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 22Q2 14 2 10a8 8 0 1 1 16 0q0 4-8 12Z"/><circle cx="10" cy="10" r="3"/></svg>Десерты на заказ в Архангельске</p>
+<h1>Трайфлы<br>с сюрпризом</h1>
+<p class="lead">Под каждой крышкой свой секрет. Нежный крем, ягоды или шоколад? Узнаете с&nbsp;первой ложки.</p></div>
+<div class="scene">
+<div class="portrait"><img src="img/wish.webp" width="960" height="1281" fetchpriority="high" alt="Трайфл с горящей свечой, маршмеллоу и цветной посыпкой"></div>
+<button class="swap" aria-pressed="false" aria-label="Показать упаковку трайфлов"><img src="img/gifts.webp" width="640" height="715" alt=""><span>Упаковка</span></button>
+<div class="note"><span>Загадайте<br>желание!</span><svg viewBox="0 0 121 63" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M118 5C89 58 47 20 74 17C102 14 72 67 5 40M22 35 4 40l12 15"/></svg></div>
+<svg class="rays" viewBox="0 0 98 110" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m22 13 5 17m34-15L48 35M77 46l-17 5m-4 18 18 7M7 39 1 32"/></svg>
+</div>
+<div class="choose">
+<div class="counter"><button id="less" aria-label="На один трайфл меньше">−</button><strong id="guests"></strong><button id="more" aria-label="На один трайфл больше">+</button></div>
+<button class="action" id="take">В заказ <span id="subtotal"></span></button>
+<a href="#menu" class="browse">Все десерты и торты <span>↓</span></a>
+</div>
+</div>
+</section>
+<section class="menu wrap" id="menu">
+<div class="heading"><h2>Сладкое меню</h2><p>Выберите десерты для своего праздника. В&nbsp;расчёте указана начальная стоимость без дополнительного декора и&nbsp;упаковки.</p></div>
+<div class="catalog"><div id="rows"></div>
+<a class="jump" href="#order" hidden></a><aside id="order">
+<h3>Ваш заказ</h3><div id="summary" aria-live="polite"></div>
+<button class="action" id="request">Оставить заявку</button>
+<p>Итоговую стоимость кондитер уточнит после обсуждения оформления.</p></aside>
+</div></section>
+<section id="about"><div class="wrap about">
+<div><h2>О кондитере</h2><p>После перерыва я снова пеку на заказ. Всё это время моими первыми дегустаторами были родные и близкие друзья.</p><p>Мне нравится придумывать маленькие сюрпризы. Для одного из заказов я сделала из шоколада и&nbsp;чашечку, и блюдце, а внутрь спрятала десерт.</p></div>
+<figure><blockquote>В каждой семье есть свои традиции, в нашей&nbsp;– это торты от Анны. Ни один семейный праздник не обходится без этого лакомства)</blockquote><figcaption>Татьяна, отзыв в группе ВК · 9 февраля 2020</figcaption></figure>
+</div></section>
+<section class="wrap faq" id="faq"><h2>Как заказать</h2><div>
+<details><summary>Когда заказ считается принятым?</summary><p>Сначала согласуем дату, начинку, оформление и точную сумму. Заказ подтверждается после предоплаты 50%.</p></details>
+<details><summary>Можно ли заказать по одной штуке?</summary><p>Бенто-торт можно заказать один. Трайфлы, моти и корпусные десерты идут от четырёх штук каждого вида, капкейки — от шести.</p></details>
+<details><summary>Как выбрать начинку и оформление?</summary><p>В пожеланиях укажите любимые вкусы и продукты, которые нужно исключить. Для оформления можно прислать фотографию в ВК. Дополнительный декор и упаковка рассчитываются отдельно.</p></details>
+<details><summary>Как уточнить дату и место получения?</summary><p>Укажите желаемую дату в заявке. Чтобы узнать, свободен ли день и как забрать заказ в Архангельске, позвоните кондитеру.</p></details></div></section>
+</main>
+<footer id="contacts"><div class="wrap bar"><a class="brand" href="#top"><img src="mark.svg" width="50" height="50" alt="">Сладкое чудо</a><span>Архангельск</span><a href="tel:+79600103233">+7 960 010-32-33</a><a class="vk" href="https://vk.ru/clu60124784" target="_blank" rel="noopener">Группа ВКонтакте ↗</a></div></footer>
+<dialog id="box" aria-labelledby="modalTitle">
+<button class="close" aria-label="Закрыть">×</button>
+<h3 id="modalTitle">Заявка на заказ</h3>
+<div id="result" hidden><p>Тестовая заявка отправлена разработчику сайта.</p><button class="action" id="done">Закрыть</button></div>
+<form novalidate>
+<p class="warn">Это демо. Заявку получит разработчик сайта Леонтий. Для реального заказа позвоните кондитеру.</p>
+<div id="check"></div>
+<label>Имя<input name="name" autocomplete="given-name" required maxlength="45" placeholder="Как к вам обращаться?"></label>
+<div class="pair"><label>Телефон<input type="tel" autocomplete="tel" required name="phone" placeholder="+7 900 000 00 00" maxlength="24"></label>
+<label>Желаемая дата<input type="date" name="date" max="2099-12-31"></label></div>
+<label>Пожелания<textarea placeholder="Вкусы, повод, надпись или детали оформления" maxlength="420" rows="2" name="comment"></textarea></label>
+<input name="website" type="text" hidden tabindex="-1" autocomplete="off">
+<div role="alert" id="error"></div><button type="submit" class="action">Отправить тестовую заявку</button>
+</form>
+</dialog>
+</body></html>
