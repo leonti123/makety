@@ -1,0 +1,12 @@
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-infant-normal-600-cyrillic.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-infant-normal-600-latin.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2000-20BC,U+20BE-20FF,U+2122}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-infant-italic-600-cyrillic.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-infant-italic-600-latin.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+2000-20BC,U+20BE-20FF,U+2122}
+@font-face{font-family:Manrope;src:url(fonts/manrope-500-cyrillic.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Manrope;src:url(fonts/manrope-500-latin-ext.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+20BD}
+@font-face{font-family:Manrope;src:url(fonts/manrope-500-latin.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2000-20BC,U+20BE-20FF,U+2122}
+@font-face{font-family:Manrope;src:url(fonts/manrope-700-cyrillic.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Manrope;src:url(fonts/manrope-700-latin-ext.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+20BD}
+@font-face{font-family:Manrope;src:url(fonts/manrope-700-latin.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2000-20BC,U+20BE-20FF,U+2122}
+@font-face{font-family:Script;src:url(fonts/bad-script-400-cyrillic.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Script;src:url(fonts/bad-script-400-latin.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2000-20BC,U+20BE-20FF,U+2122}
