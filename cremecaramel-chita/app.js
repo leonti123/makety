@@ -25,7 +25,7 @@ fields.date.min=today()
 product.add(new Option('Помогите выбрать десерт','help'))
 product.add(new Option('Что есть сегодня?','today'))
 for(const [id,,name] of products)product.add(new Option(name,id))
-let category='Все', expanded=false
+let category='Все', expanded=false, picked=null
 for(const cat of ['Все','Торты','Макарон','Конфеты','Десерты']){
  const b=document.createElement('button')
  b.textContent=cat
@@ -46,7 +46,7 @@ function openCard(id){
  $('#inside').innerHTML=`<img src="img/${id==='velvet'?'4495_1':pic}.webp" alt="${name}"><div><h2 id="cardTitle">${name}</h2><p>${copy}</p><strong>${price}</strong><br><button class="btn" data-choose="${id}">${id==='tube'?'Собрать набор':'Выбрать для заказа'}</button>${id==='mac'?'<p><button class="under" data-choose="tube">Собрать тубус из пяти</button></p>':''}</div>`
  modal.showModal();modal.scrollTop=0
 }
-$('.close').onclick=()=>modal.close()
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close())
 modal.onclick=e=>{if(e.target===modal)modal.close()}
 const toggleMenu=open=>{$('#menu').classList.toggle('open',open);$('#burger').setAttribute('aria-expanded',open)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)})
@@ -81,6 +81,7 @@ const total=()=>amounts.reduce((a,b)=>a+b,0)
 const composition=()=>flavours.map((f,i)=>amounts[i]?f+' × '+amounts[i]:'').filter(Boolean).join(', ')
 function updateSummary(){
  const box=$('#summary')
+ if(product.value==='photo'&&picked){box.hidden=false;box.innerHTML=`<img src="img/cat/${picked.pid}.webp" alt="">${picked.name}, фото ${picked.n} · <a href="#catalog">Выбрать другое</a>`;return}
  box.hidden=product.value!=='tube'
  box.innerHTML=(total()===5?composition()+' · 800 ₽':'Выберите пять макарон')+' · <a href="#mix">Изменить состав</a>'
 }
@@ -110,7 +111,7 @@ form.onsubmit=async e=>{
  const phone=data.get('phone').replace(/\D/g,'')
  if(!/^[78]\d{10}$/.test(phone)){status.textContent='Укажите 11 цифр номера, начиная с 7 или 8.';fields.phone.focus();return}
  if(data.get('name').trim().length<2){status.textContent='Укажите имя.';fields.name.focus();return}
- const details=['Макет cremecaramel-chita',product.selectedOptions[0].text,product.value==='tube'?composition()+' (800 ₽)':'',data.get('date'),data.get('how')].filter(Boolean).join(', ')
+ const details=['Макет cremecaramel-chita',product.selectedOptions[0].text,product.value==='tube'?composition()+' (800 ₽)':'',product.value==='photo'&&picked?picked.name+', фото https://vk.ru/photo-203485170_'+picked.pid:'',data.get('date'),data.get('how')].filter(Boolean).join(', ')
  const payload={site:location.hostname,name:data.get('name').trim(),phone:data.get('phone'),comment:data.get('comment').replace(/\s+/g,' ').trim(),details,website:data.get('website')}
  send.disabled=true;send.textContent='Отправляем…';status.textContent=''
  try{
@@ -133,3 +134,55 @@ document.querySelectorAll('.hero video').forEach(v=>{
  go();
  ['touchstart','click','scroll'].forEach(t=>addEventListener(t,()=>{if(v.paused)go()},{once:true,passive:true}));
 })
+
+// Каталог по альбомам ВКонтакте
+let cat=CATALOG[0], shown=0, cur=0
+const STEP=()=>innerWidth<700?12:16
+CATALOG.forEach(c=>{
+ const b=document.createElement('button');b.setAttribute('role','tab');b.dataset.c=c.id
+ b.innerHTML=`${c.name}<small>${c.photos.length}</small>`
+ b.onclick=()=>showCat(c.id)
+ $('#cats').append(b)
+})
+function showCat(id,scroll){
+ cat=CATALOG.find(c=>c.id===id)||CATALOG[0];shown=0;$('#gallery').innerHTML=''
+ for(const b of $('#cats').children){b.setAttribute('aria-selected',b.dataset.c===cat.id);if(b.dataset.c===cat.id&&scroll!==false)b.scrollIntoView({block:'nearest',inline:'center'})}
+ more()
+}
+function more(){
+ const next=cat.photos.slice(shown,shown+STEP())
+ $('#gallery').insertAdjacentHTML('beforeend',next.map((pid,i)=>`<button data-i="${shown+i}" aria-label="${cat.name}, фото ${shown+i+1}"><img loading="lazy" decoding="async" src="img/cat/${pid}.webp" alt=""></button>`).join(''))
+ shown+=next.length
+ const left=cat.photos.length-shown
+ $('#moreCat').hidden=!left
+ $('#moreCat').textContent=`Показать ещё ${Math.min(left,STEP())} из ${left}`
+}
+$('#moreCat').onclick=more
+showCat(cat.id,false)
+const photo=$('#photo')
+function openPhoto(i){
+ cur=(i+cat.photos.length)%cat.photos.length
+ $('#big').src=`img/cat/${cat.photos[cur]}.webp`;$('#big').alt=`${cat.name}, фото ${cur+1}`
+ $('#pcount').textContent=`${cat.name} · ${cur+1} из ${cat.photos.length}`
+ if(!photo.open)photo.showModal()
+}
+$('#gallery').onclick=e=>{const b=e.target.closest('[data-i]');if(b)openPhoto(+b.dataset.i)}
+photo.querySelector('.prev').onclick=()=>openPhoto(cur-1)
+photo.querySelector('.next').onclick=()=>openPhoto(cur+1)
+photo.onclick=e=>{if(e.target===photo)photo.close()}
+photo.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')openPhoto(cur-1);if(e.key==='ArrowRight')openPhoto(cur+1)})
+let x0=null
+photo.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true})
+photo.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)openPhoto(cur+(dx<0?1:-1));x0=null})
+$('#want').onclick=()=>{
+ picked={pid:cat.photos[cur],name:cat.name,n:cur+1}
+ if(![...product.options].some(o=>o.value==='photo'))product.add(new Option('Как на фото из каталога','photo'),2)
+ photo.close();choose('photo')
+ if(!fields.comment.value)fields.comment.placeholder='Что изменить в оформлении? Сколько гостей?'
+}
+document.querySelectorAll('[data-cat]').forEach(a=>a.addEventListener('click',()=>showCat(a.dataset.cat)))
+const REELS=[
+ ['456239163','Роспись конфет'],['456239109','Конфеты в формах'],['456239158','Зеркальная глазурь'],['456239086','Покрытие муссового торта'],
+ ['456239090','Покрытие глазурью'],['456239098','Шоколадная глазурь'],['456239094','Сборка торта'],['456239114','Муссовый торт с декором']
+]
+$('#reels').innerHTML=REELS.map(([id,t])=>`<a href="https://vk.ru/clip-203485170_${id}" target="_blank" rel="noopener"><img loading="lazy" src="img/reels/${id}.webp" alt=""><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>${t}</strong></a>`).join('')

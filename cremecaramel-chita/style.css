@@ -231,3 +231,44 @@ form label:nth-of-type(3),form label:nth-of-type(2){grid-column:1/-1}
 }
 
 .vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border:0;border-radius:50%;background:#fff9eee6;box-shadow:0 4px 18px #39201540;display:none;place-items:center;cursor:pointer;padding:0;z-index:2}.vplay svg{width:26px;height:26px;fill:var(--rose);margin-left:3px}.stopped .vplay{display:grid}
+.pair a.tile{position:relative;overflow:hidden;display:block}.pair a.tile img{position:absolute;inset:0;height:100%;transition:transform .65s;object-position:center 40%}
+@media(hover:hover){.pair a.tile:hover img{transform:scale(1.05)}}
+.mainpic.vid video{object-position:center 55%}
+.mainpic a{position:absolute;inset:auto 0 0;height:30%;z-index:1}
+#catalog{background:linear-gradient(180deg,#f8e8da,#fff9ee 260px)}
+#catalog,#process{text-align:center}
+.lede{max-width:36em;margin:18px auto 0;font-size:18px;color:#76524a}
+#cats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:32px 0 30px}
+#cats button{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:40px;border:1px solid var(--hair);font-size:15px;background:#fffefa;white-space:nowrap}
+#cats small{font-size:12px;color:#9a7466;background:#f6e5d8;border-radius:20px;padding:1px 7px;min-width:24px}
+#cats [aria-selected=true],#cats button:hover{background:#6a3839;color:#fff;border-color:#6a3839}
+#cats [aria-selected=true] small,#cats button:hover small{background:#8b5254;color:#ffe9de}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gallery button{aspect-ratio:1;overflow:hidden;border-radius:12px;background:#f1dccd}
+.gallery img{height:100%;transition:transform .5s}
+@media(hover:hover){.gallery button:hover img{transform:scale(1.06)}}
+#photo{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;margin:0}
+#photo::backdrop{background:#2a1617ee}
+#photo figure{height:100%;display:grid;grid-template-rows:1fr auto;place-items:center;padding:56px 70px 18px;gap:14px}
+#photo img{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 150px);object-fit:contain;border-radius:10px}
+#photo figcaption{display:flex;align-items:center;gap:20px;color:#ffeede;font-size:15px}
+#photo .close{position:absolute;top:12px;right:14px;z-index:2}
+#photo .nav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:#fff9ee22;color:#fff;font-size:34px;line-height:1;z-index:2}
+#photo .nav:hover{background:#fff9ee44}.prev{left:14px}.next{right:14px}
+#summary img{width:46px;height:46px;border-radius:8px;display:inline-block;vertical-align:middle;margin-right:10px}
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}
+.reels a{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;color:#fff;text-align:left;box-shadow:0 6px 22px #874c3025}
+.reels img{position:absolute;inset:0;height:100%;transition:transform .5s}
+.reels a:after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,#2a1617cc)}
+.reels strong{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;font-size:18px;font-weight:550;line-height:1.25}
+.reels .play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:#fff9eee6;display:grid;place-items:center;z-index:1;transition:.2s}
+.reels .play svg{width:24px;fill:var(--rose);margin-left:3px}
+@media(hover:hover){.reels a:hover img{transform:scale(1.05)}.reels a:hover .play{background:var(--rose)}.reels a:hover .play svg{fill:#fff}}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(3,1fr)}.reels{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+#cats{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:24px -5.6% 22px;padding:0 5.6% 6px;scrollbar-width:none}
+.gallery{grid-template-columns:repeat(3,1fr);gap:4px}.gallery button{border-radius:6px}
+.reels{gap:10px}.reels strong{font-size:15px;left:12px;bottom:12px}.reels .play{width:46px;height:46px}
+#photo figure{padding:56px 8px 16px}#photo .nav{top:auto;bottom:14px;transform:none}#photo figcaption{padding:0 56px;flex-direction:column;gap:10px;text-align:center}
+.lede{font-size:16px}
+}

@@ -4,12 +4,12 @@
 <title>Крем Карамель · Торты, макарон и конфеты на заказ в Чите</title>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#fff9ee">
 <link rel="icon" href="img/logo.webp"><link rel="preload" href="fonts/prata-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4"><script defer src="app.js?v=5"></script></head>
+<link rel="stylesheet" href="style.css?v=5"><script defer src="catalog.js?v=1"></script><script defer src="app.js?v=6"></script></head>
 <body id="top">
 <div class="demo">Демонстрационный макет · заявки получает разработчик</div>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="img/logo.webp" alt="Логотип Ирины">Крем Карамель</a>
-<nav id="menu"><a href="#shop">Витрина</a><a href="#mix">Макарон</a><a href="#about">Обо мне</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+<nav id="menu"><a href="#shop">Витрина</a><a href="#catalog">Каталог</a><a href="#process">Как я работаю</a><a href="#about">Обо мне</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
 <a class="phone" href="tel:+79144738467">+7 914 473-84-67</a>
 <a class="btn small" href="#order">Заказать</a>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
@@ -25,8 +25,8 @@
 <div class="actions"><a class="btn" href="#shop">Выбрать десерт</a><button class="under" data-today>Что есть сегодня?</button></div>
 <a class="master" href="#about"><img src="img/irina-face.webp" alt="">Ирина Коброва, кондитер</a>
 </div></div>
-<div class="pair"><div class="vid"><video src="video/desserts.mp4" poster="video/desserts.webp" autoplay muted loop playsinline preload="auto" aria-label="Видео: печенье, макарон и конфеты ручной работы"></video></div><button data-p="roll" aria-label="Выбрать меренговый рулет"><img src="img/4483_0.webp" alt="Меренговый рулет с вишней"></button></div>
-<a class="mainpic" href="#order"><img src="img/wedding-set.webp" alt="Свадебный торт с капкейками, макарон и конфетами"><span>Свадебный торт с капкейками <b>↗</b></span></a>
+<div class="pair"><a class="tile" href="#catalog" data-cat="286455270" aria-label="Свадебные торты в каталоге"><img src="img/wedding-set.webp" alt="Свадебный торт с капкейками, макарон и конфетами"></a><button data-p="roll" aria-label="Выбрать меренговый рулет"><img src="img/4483_0.webp" alt="Меренговый рулет с вишней"></button></div>
+<div class="mainpic vid"><video src="video/desserts.mp4" poster="video/desserts.webp" autoplay muted loop playsinline preload="auto" aria-label="Видео: печенье, макарон и конфеты ручной работы"></video><a href="#process"><span>Как я работаю <b>↓</b></span></a></div>
 </section>
 <div class="timing"><div class="wrap">
 <div><svg viewBox="0 0 44 44"><path d="M5 36h34v3H5zM8 36V21q0-5 5-5h18q5 0 5 5v15M8 24q4 5 7 0t7 0t7 0t7 0M22 16v-5m0-2q-5 0 0-7q5 7 0 7Z"/></svg><span>Торты<small>от 3 дней</small></span></div>
@@ -39,6 +39,18 @@
 <div id="tabs"></div><div class="grid" id="grid"></div>
 <button class="outline" id="more">Показать ещё</button>
 <p class="note">Цены из меню и публикаций Ирины. Итог зависит от веса, начинки и оформления.</p>
+</section>
+<section id="catalog"><div class="wrap section">
+<h2>Каталог работ</h2>
+<p class="lede">Все фото из альбомов ВКонтакте собраны здесь по разделам. Нажмите на фото, чтобы рассмотреть его ближе и заказать похожий десерт.</p>
+<div id="cats" role="tablist" aria-label="Разделы каталога"></div>
+<div class="gallery" id="gallery"></div>
+<button class="outline" id="moreCat">Показать ещё</button>
+</div></section>
+<section id="process" class="wrap section">
+<h2>Как я работаю</h2>
+<p class="lede">Короткие ролики с моей кухни: как расписываю конфеты, покрываю муссовые торты глазурью и собираю торт.</p>
+<div class="reels" id="reels"></div>
 </section>
 <section id="mix"><div class="wrap split">
 <div class="mixphoto"><img src="img/4428_0.webp" alt="Пять макарон в прозрачном тубусе с лентой"><img class="detail" src="img/4360_0.webp" alt="Клубника со сливками"></div>
@@ -86,5 +98,6 @@
 <div class="map"><img src="img/map.webp" alt="Новобульварная улица, 30, рядом с Шахматным парком"><span>© участники OpenStreetMap</span></div>
 </section></main>
 <footer><div class="wrap line"><span>Крем Карамель · Чита</span><a href="#top">Наверх ↑</a></div></footer>
+<dialog id="photo" aria-label="Фото из каталога"><button class="close" aria-label="Закрыть">×</button><button class="nav prev" aria-label="Предыдущее фото">‹</button><button class="nav next" aria-label="Следующее фото">›</button><figure><img id="big" alt=""><figcaption><span id="pcount"></span><button class="btn" id="want">Хочу похожий</button></figcaption></figure></dialog>
 <dialog id="card" aria-labelledby="cardTitle"><button class="close" aria-label="Закрыть">×</button><div id="inside"></div></dialog>
 </body></html>
