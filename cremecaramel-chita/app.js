@@ -1,86 +1,114 @@
 const $=s=>document.querySelector(s)
-const products=[
- ['velvet','Торты','Красный бархат','2 500 ₽ / кг','4495_2','Внутри вишнёвая начинка и крем-чиз. Сверху свежая клубника, зёрна граната и золотая табличка с поздравлением. На фото торт весом 2 кг.'],
- ['mac','Макарон','Миндальные макарон','150 ₽ / шт.','4480_0','Миндальная мука, бельгийский шоколад и пониженное содержание сахара. Вкусы на выбор — лесные ягоды, кофе с карамелью или клубника со сливками.'],
- ['gift','Конфеты','Конфеты и батончик','1 700 ₽','4226_0','Подарочная коробка с девятью шоколадными конфетами и батончиком ручной росписи.'],
- ['roll','Десерты','Рулет с вишней','2 100 ₽','4483_0','Меренговый рулет с вишнёвой начинкой, шоколадом и ягодами. Можно обсудить другой декор.'],
- ['bento','Торты','Черника-шоколад','2 000 ₽','4486_0','Бенто весом около 1 кг. Два шоколадных бисквита, черничный чизкейк, крем-чиз с шоколадной крошкой и черничное конфи. Сверху свежая голубика.'],
- ['ruby','Конфеты','Розовый трюфель','По запросу','4249_0','Внутри шоколад Ruby, ягодное пюре и сублимированные ягоды. Снаружи розовый шоколад и хрустящие бусины.'],
- ['cup','Десерты','Капкейки','от 220 ₽ / шт.','4340_0','Ванильные капкейки с ягодной начинкой. Можно подобрать оформление к основному торту.'],
- ['tube','Макарон','Пять макарон в тубусе','800 ₽','4428_0','Соберите пять пирожных для подарка. Прозрачная упаковка с лентой входит в стоимость.'],
- ['honey','Торты','Медовик','2 300 ₽ / кг','4462_3','Тонкие медовые коржи с нежным кремом. Орехи можно убрать. Цена за начинку, декор рассчитывается отдельно.'],
- ['tropic','Торты','Тропический торт','2 500 ₽ / кг','4364_0','Ванильный бисквит с кокосовой пропиткой, манговый чизкейк и ананас. От 1,5 кг. На фото разрез высокого торта с двумя слоями чизкейка.'],
- ['nut','Конфеты','Миндальный трюфель','По запросу','4255_0','Конфета ручной работы в обсыпке из шоколадной вермишели. Укажите в пожеланиях, сколько штук хотите заказать.'],
- ['glass','Десерты','Трайфлы','от 300 ₽','4301_0','Бисквит, начинка и крем в порционных стаканчиках. Клубника или шоколад с карамелью и вишней. 200 мл за 300 ₽, 300 мл за 350 ₽.'],
- ['cherry','Торты','Шоколад и вишня','По запросу','4448_0','Шоколад, вишня и карамель. На фото торт весом 1,5 кг с шоколадными подтёками и венком из свежих ягод.'],
- ['snickers','Торты','Сникерс','По запросу','4460_0','Торт в форме сердца с красными бантами, надписью и маленькими сердечками. Вес на фото 1 кг.'],
- ['carrot','Торты','Морковный торт','По запросу','4440_0','Нежно-розовое и голубое оформление для праздника, на котором гости узнают пол малыша. Вес на фото 1,5 кг.'],
- ['choco','Торты','Шоколадный торт','2 500 ₽ / кг','4434_0','Шоколадный бисквит, карамель с обжаренным фундуком и шоколадный крем-чиз. Торт весом 1 кг со свежими ягодами, шоколадом и поздравлением.']
+const rub=n=>n.toLocaleString('ru-RU')+' ₽'
+// Меню Ирины (прайс из MAX 15.12): [название, состав, цена, от кг]
+const MENU=[
+ {id:'biscuit',name:'Бисквитный торт',short:'Бисквитные',pic:'4495_2',unit:'kg',album:'278509310',items:[
+  ['Красный бархат','Классический бисквит красный бархат, вишнёвая начинка, крем-чиз. Ягоды по желанию можно заменить',2500],
+  ['Сникерс','Шоколадный бисквит, сливочная карамель с арахисом, крем-чиз',2400],
+  ['Фисташка-малина','Бисквит с фисташкой, малиновая начинка, крем-чиз с фисташковой пастой',2500],
+  ['Малиновый поцелуй','Ванильный бисквит со сливочно-ягодной пропиткой, ягодная начинка, карамельный крем-чиз',2300],
+  ['Шоколад, вишня, карамель','Шоколадный бисквит, карамельное кремю, вишнёвая начинка, шоколадный крем-чиз',2500,1.5],
+  ['Апельсин-миндаль','Самый вкусный торт в меню. Миндальный бисквит с сиропом на амаретто, хрустящий слой с белым шоколадом, апельсиновая начинка, крем-чиз на белом шоколаде',2600],
+  ['Дубайский шоколад','Шоколадный бисквит, фирменная дубайская начинка, муссовая начинка с фисташкой, шоколадный мусс',3300,1.5],
+  ['Клубничный пломбир','Чизкейк внутри: ванильные коржи, клубничная начинка, прослойка классического чизкейка, крем-чиз с клубникой',2500],
+  ['Шоколадный','Шоколадный бисквит, сливочная карамель с фундуком, шоколадный крем-чиз',2500],
+  ['Орео','Чизкейк внутри: шоколадный бисквит, чизкейк с печеньем Орео, крем-чиз с печеньем Орео',2500,1.5],
+  ['Морковный','Морковный бисквит с кардамоном и жареным арахисом, апельсиновая начинка, мусс на творожном сыре и белом шоколаде',2600],
+  ['Тропический','Кокосовый бисквит, начинка со свежим ананасом, кокосовый крем-чиз',2400]]},
+ {id:'mousse',name:'Муссовый торт',short:'Муссовые',pic:'cat/457244279',unit:'',album:'280300140',note:'Вкусы и цену муссового торта Ирина подберёт под ваш праздник.',items:[['Подобрать вкус с Ириной','Напишите в пожеланиях, что любите: ягоды, шоколад, орехи, цитрус',0]]},
+ {id:'roll',name:'Меренговый рулет',short:'Рулеты',pic:'4483_0',unit:'pc',word:'рулет',album:'280302544',items:[
+  ['Смородина','Меренговый рулет со смородиной',1950],['Малина','Меренговый рулет с малиной',1950],['Вишня','Меренговый рулет с вишней',1950],['Фисташка-малина','Меренговый рулет с фисташкой и малиной',2350]]},
+ {id:'cup',name:'Капкейки',short:'Капкейки',pic:'4340_0',unit:'pc',min:6,album:'280302544',items:[
+  ['Ванильные с ягодной начинкой','',220],['Красный бархат с вишней','',250],['Апельсиновые','',230],['Шоколадные с карамелью','',250]]},
+ {id:'mac',name:'Макарон',short:'Макарон',pic:'4480_0',unit:'pc',min:1,album:'280302962',items:[
+  ['Ассорти','Вкусы на ваш выбор, напишите их в пожеланиях',150],['Кофе-карамель','',150],['Фисташка','',150],['Апельсин-шоколад','',150],['Лесные ягоды','',150],['Клубника со сливками','',150],['Шоколад','',150],['Пять макарон в тубусе','Подарочный тубус с лентой, вкусы соберите в блоке ниже',800,0,'tube']]},
+ {id:'candy',name:'Конфеты',short:'Конфеты',pic:'4226_0',unit:'pc',min:8,album:'280302902',items:[
+  ['Ассорти: трюфели и корпусные конфеты','Шоколадные трюфели и корпусные конфеты ручной работы, коробочки от 8 штук',130]]},
+ {id:'other',name:'Другое',short:'Другое',pic:'4486_0',unit:'',album:'280302544',items:[
+  ['Бенто-торт','Около 1 кг, например черника и шоколад',2000],['Трайфлы','200 мл за 300 ₽, 300 мл за 350 ₽',300,0,0,'от '],['Подарочный набор конфет','Коробка с девятью конфетами и батончиком ручной росписи',1700],['Свой вариант','Опишите в пожеланиях, что хотите заказать',0]]}
 ]
-const form=$('#request'), fields=form.elements, product=fields.product, modal=$('#card')
+const form=$('#request'), fields=form.elements, product=fields.product
 const flavours=['Лесные ягоды','Кофе-карамель','Клубника со сливками']
-const lookup=id=>products.find(p=>p[0]===id)
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Chita'}).format(new Date())
+const priceText=(c,it)=>!it[2]?'Цену назовёт Ирина':(it[5]||'')+rub(it[2])+(c.unit==='kg'?' / кг':c.unit==='pc'&&!it[4]&&c.id!=='roll'?' / шт.':'')+(it[3]?' · от '+String(it[3]).replace('.',',')+' кг':'')
 fields.date.min=today()
 product.add(new Option('Помогите выбрать десерт','help'))
 product.add(new Option('Что есть сегодня?','today'))
-for(const [id,,name] of products)product.add(new Option(name,id))
-let category='Все', expanded=false, picked=null
-for(const cat of ['Все','Торты','Макарон','Конфеты','Десерты']){
- const b=document.createElement('button')
- b.textContent=cat
- b.onclick=()=>{category=cat;expanded=false;render()}
+for(const c of MENU)product.add(new Option(c.name,c.id))
+// Меню по категориям
+let category=MENU[0].id, picked=null
+for(const c of MENU){
+ const b=document.createElement('button');b.setAttribute('role','tab');b.textContent=c.short;b.dataset.m=c.id
+ b.onclick=()=>{category=c.id;renderMenu()}
  $('#tabs').append(b)
 }
-function render(){
- for(const b of $('#tabs').children)b.setAttribute('aria-pressed',b.textContent===category)
- const list=products.filter(p=>category==='Все'||p[1]===category)
- $('#grid').innerHTML=list.slice(0,expanded?list.length:8).map(([id,,name,price,pic])=>
-  `<button class="item" data-p="${id}"><span class="frame"><img alt="" src="img/${pic}.webp"></span><strong>${name}</strong><em>${price}</em><b aria-hidden="true">↗</b></button>`).join('')
- $('#more').hidden=list.length<=8||expanded
+function renderMenu(){
+ const c=MENU.find(m=>m.id===category)
+ for(const b of $('#tabs').children)b.setAttribute('aria-selected',b.dataset.m===category)
+ $('#menuBox').innerHTML=`<figure class="mpic"><img src="img/${c.pic}.webp" alt="${c.name}"><a class="under" href="#catalog" data-cat="${c.album}">Фото работ в каталоге ↓</a></figure><div class="mlist"><h3>${c.name}</h3>${c.note?`<p class="mnote">${c.note}</p>`:''}${c.items.map((it,i)=>`<div class="mrow"><div><strong>${it[0]}</strong>${it[1]?`<small>${it[1]}</small>`:''}</div><em>${priceText(c,it)}</em><button class="pick" data-pick="${c.id}|${i}" aria-label="Выбрать: ${c.name}, ${it[0]}">Выбрать</button></div>`).join('')}</div>`
+ $('#menuBox').querySelector('[data-cat]').onclick=e=>showCat(e.currentTarget.dataset.cat)
 }
-render()
-$('#more').onclick=()=>{expanded=true;render();$('#grid').children[8].focus({preventScroll:true})}
-function openCard(id){
- const [,,name,price,pic,copy]=lookup(id)
- $('#inside').innerHTML=`<img src="img/${id==='velvet'?'4495_1':pic}.webp" alt="${name}"><div><h2 id="cardTitle">${name}</h2><p>${copy}</p><strong>${price}</strong><br><button class="btn" data-choose="${id}">${id==='tube'?'Собрать набор':'Выбрать для заказа'}</button>${id==='mac'?'<p><button class="under" data-choose="tube">Собрать тубус из пяти</button></p>':''}</div>`
- modal.showModal();modal.scrollTop=0
-}
+renderMenu()
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close())
-modal.onclick=e=>{if(e.target===modal)modal.close()}
 const toggleMenu=open=>{$('#menu').classList.toggle('open',open);$('#burger').setAttribute('aria-expanded',open)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)})
 document.addEventListener('click',e=>{
  const b=e.target.closest('button')
  toggleMenu(b===$('#burger')&&!$('#menu').classList.contains('open'))
  if(!b)return
- if(b.dataset.p)openCard(b.dataset.p)
  if('today' in b.dataset)choose('today')
- if(b.dataset.choose){
-  modal.close()
-  if(b.dataset.choose==='tube')jump('mix')
-  else choose(b.dataset.choose)
- }
+ if(b.dataset.pick){const [cid,i]=b.dataset.pick.split('|');const it=MENU.find(m=>m.id===cid).items[i];if(it[4]==='tube')jump('mix');else choose(cid,+i)}
 })
 function jump(id){document.getElementById(id).scrollIntoView()}
-function choose(id){product.value=id;selection();jump('order')}
+function choose(id,item){product.value=id;selection(item);jump('order')}
 function resetStatus(){
  $('#status').textContent=''
  form.querySelector('[type=submit]').hidden=false
 }
-function selection(){
+const cur=()=>MENU.find(m=>m.id===product.value)
+function selection(item){
  resetStatus()
  if(product.value==='today'){fields.date.value=today();fields.date.readOnly=true}
  else{if(fields.date.readOnly)fields.date.value='';fields.date.readOnly=false}
+ const c=cur(), it=fields.filling
+ $('#itemBox').hidden=!c||c.items.length<2&&!c.items[0][2]
+ it.innerHTML=''
+ if(c)c.items.forEach((x,i)=>{if(x[4]!=='tube')it.add(new Option(x[0]+(x[2]?' · '+priceText(c,x):''),i))})
+ if(c&&item!==undefined)it.value=item
+ sizes()
+}
+function sizes(){
+ const c=cur(), s=fields.size, box=$('#sizeBox')
+ box.hidden=!c||!c.unit
+ s.innerHTML=''
+ if(!c||!c.unit){updateSummary();return}
+ const x=c.items[+fields.filling.value||0]
+ if(c.unit==='kg'){
+  $('#sizeLabel').textContent='Вес, кг'
+  for(const k of [1,1.5,2,2.5,3,3.5,4,5,6])if(k>=(x[3]||1))s.add(new Option(String(k).replace('.',',')+' кг',k))
+ }else{
+  $('#sizeLabel').textContent=c.id==='roll'?'Сколько рулетов':'Сколько штук'
+  const base=c.min||1
+  for(const n of c.id==='roll'?[1,2,3]:c.id==='candy'?[8,16,24,32]:c.id==='cup'?[6,9,12,18,24]:[1,5,10,15,20,30])if(n>=base)s.add(new Option(n,n))
+ }
  updateSummary()
 }
-product.onchange=selection
+fields.filling.onchange=sizes
+fields.size.onchange=updateSummary
+product.onchange=()=>selection()
 form.oninput=resetStatus
+function estimate(){
+ const c=cur();if(!c||!c.unit)return ''
+ const x=c.items[+fields.filling.value||0];if(!x[2])return ''
+ const n=+fields.size.value
+ return x[0]+', '+fields.size.selectedOptions[0].text+(c.unit==='kg'?'':' шт.')+' ≈ '+rub(Math.round(x[2]*n))+(c.unit==='kg'?' без декора':'')
+}
 let amounts=[0,0,0]
 const total=()=>amounts.reduce((a,b)=>a+b,0)
 const composition=()=>flavours.map((f,i)=>amounts[i]?f+' × '+amounts[i]:'').filter(Boolean).join(', ')
 function updateSummary(){
- const box=$('#summary')
+ const box=$('#summary'), calc=$('#calc'), e=estimate()
+ calc.hidden=!e;calc.textContent=e?'Примерно: '+e.split(' ≈ ')[1]+(cur().unit==='kg'?'. Ярусный торт +15%, сложный декор отдельно':''):''
  if(product.value==='photo'&&picked){box.hidden=false;box.innerHTML=`<img src="img/cat/${picked.pid}.webp" alt="">${picked.name}, фото ${picked.n} · <a href="#catalog">Выбрать другое</a>`;return}
  box.hidden=product.value!=='tube'
  box.innerHTML=(total()===5?composition()+' · 800 ₽':'Выберите пять макарон')+' · <a href="#mix">Изменить состав</a>'
@@ -101,7 +129,7 @@ function updateMix(){
  updateSummary()
 }
 updateMix()
-$('#addMix').onclick=()=>choose('tube')
+$('#addMix').onclick=()=>{if(![...product.options].some(o=>o.value==='tube'))product.add(new Option('Пять макарон в тубусе','tube'),2);choose('tube')}
   const LEAD_URL = "https://script.google.com/macros/s/AKfycby3_mdaCfx-Kv0MWD1RiwXnmTO47GtAS9zrH0WZsPcyeEGYHIRrXQjAU_EtMCfIypOW/exec";
 form.onsubmit=async e=>{
  e.preventDefault()
@@ -111,7 +139,8 @@ form.onsubmit=async e=>{
  const phone=data.get('phone').replace(/\D/g,'')
  if(!/^[78]\d{10}$/.test(phone)){status.textContent='Укажите 11 цифр номера, начиная с 7 или 8.';fields.phone.focus();return}
  if(data.get('name').trim().length<2){status.textContent='Укажите имя.';fields.name.focus();return}
- const details=['Макет cremecaramel-chita',product.selectedOptions[0].text,product.value==='tube'?composition()+' (800 ₽)':'',product.value==='photo'&&picked?picked.name+', фото https://vk.ru/photo-203485170_'+picked.pid:'',data.get('date'),data.get('how')].filter(Boolean).join(', ')
+ const c0=cur(), it0=c0&&!$('#itemBox').hidden?c0.items[+fields.filling.value||0][0]:''
+ const details=['Макет cremecaramel-chita',product.selectedOptions[0].text,it0,estimate(),product.value==='tube'?composition()+' (800 ₽)':'',product.value==='photo'&&picked?picked.name+', фото https://vk.ru/photo-203485170_'+picked.pid:'',data.get('date'),data.get('how')].filter(Boolean).join(', ')
  const payload={site:location.hostname,name:data.get('name').trim(),phone:data.get('phone'),comment:data.get('comment').replace(/\s+/g,' ').trim(),details,website:data.get('website')}
  send.disabled=true;send.textContent='Отправляем…';status.textContent=''
  try{
@@ -136,7 +165,7 @@ document.querySelectorAll('.hero video').forEach(v=>{
 })
 
 // Каталог по альбомам ВКонтакте
-let cat=CATALOG[0], shown=0, cur=0
+let cat=CATALOG[0], shown=0, pos=0
 const STEP=()=>innerWidth<700?12:16
 CATALOG.forEach(c=>{
  const b=document.createElement('button');b.setAttribute('role','tab');b.dataset.c=c.id
@@ -161,21 +190,21 @@ $('#moreCat').onclick=more
 showCat(cat.id,false)
 const photo=$('#photo')
 function openPhoto(i){
- cur=(i+cat.photos.length)%cat.photos.length
- $('#big').src=`img/cat/${cat.photos[cur]}.webp`;$('#big').alt=`${cat.name}, фото ${cur+1}`
- $('#pcount').textContent=`${cat.name} · ${cur+1} из ${cat.photos.length}`
+ pos=(i+cat.photos.length)%cat.photos.length
+ $('#big').src=`img/cat/${cat.photos[pos]}.webp`;$('#big').alt=`${cat.name}, фото ${pos+1}`
+ $('#pcount').textContent=`${cat.name} · ${pos+1} из ${cat.photos.length}`
  if(!photo.open)photo.showModal()
 }
 $('#gallery').onclick=e=>{const b=e.target.closest('[data-i]');if(b)openPhoto(+b.dataset.i)}
-photo.querySelector('.prev').onclick=()=>openPhoto(cur-1)
-photo.querySelector('.next').onclick=()=>openPhoto(cur+1)
+photo.querySelector('.prev').onclick=()=>openPhoto(pos-1)
+photo.querySelector('.next').onclick=()=>openPhoto(pos+1)
 photo.onclick=e=>{if(e.target===photo)photo.close()}
-photo.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')openPhoto(cur-1);if(e.key==='ArrowRight')openPhoto(cur+1)})
+photo.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')openPhoto(pos-1);if(e.key==='ArrowRight')openPhoto(pos+1)})
 let x0=null
 photo.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true})
-photo.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)openPhoto(cur+(dx<0?1:-1));x0=null})
+photo.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)openPhoto(pos+(dx<0?1:-1));x0=null})
 $('#want').onclick=()=>{
- picked={pid:cat.photos[cur],name:cat.name,n:cur+1}
+ picked={pid:cat.photos[pos],name:cat.name,n:pos+1}
  if(![...product.options].some(o=>o.value==='photo'))product.add(new Option('Как на фото из каталога','photo'),2)
  photo.close();choose('photo')
  if(!fields.comment.value)fields.comment.placeholder='Что изменить в оформлении? Сколько гостей?'
