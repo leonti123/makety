@@ -215,3 +215,10 @@ const REELS=[
  ['456239090','Покрытие глазурью'],['456239098','Шоколадная глазурь'],['456239094','Сборка торта'],['456239114','Муссовый торт с декором']
 ]
 $('#reels').innerHTML=REELS.map(([id,t])=>`<a href="https://vk.ru/clip-203485170_${id}" target="_blank" rel="noopener"><img loading="lazy" src="img/reels/${id}.webp" alt=""><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>${t}</strong></a>`).join('')
+// Видео-ответы: со звуком, одно за раз
+const answerVids=[...document.querySelectorAll('.ans video')]
+answerVids.forEach(v=>{
+ const box=v.parentElement
+ box.querySelector('.aplay').onclick=()=>{answerVids.forEach(o=>{if(o!==v)o.pause()});v.controls=true;box.classList.add('on');v.play().catch(()=>{})}
+ v.addEventListener('play',()=>{answerVids.forEach(o=>{if(o!==v)o.pause()});document.querySelectorAll('.hero video').forEach(h=>h.muted=true)})
+})
