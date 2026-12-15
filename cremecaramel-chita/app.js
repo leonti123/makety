@@ -140,7 +140,7 @@ form.onsubmit=async e=>{
  if(!/^[78]\d{10}$/.test(phone)){status.textContent='Укажите 11 цифр номера, начиная с 7 или 8.';fields.phone.focus();return}
  if(data.get('name').trim().length<2){status.textContent='Укажите имя.';fields.name.focus();return}
  const c0=cur(), it0=c0&&!$('#itemBox').hidden?c0.items[+fields.filling.value||0][0]:''
- const details=['Макет cremecaramel-chita',product.selectedOptions[0].text,it0,estimate(),product.value==='tube'?composition()+' (800 ₽)':'',product.value==='photo'&&picked?picked.name+', фото https://vk.ru/photo-203485170_'+picked.pid:'',data.get('date'),data.get('how')].filter(Boolean).join(', ')
+ const details=['Макет cremecaramel-chita',product.selectedOptions[0].text,estimate()||it0,product.value==='tube'?composition()+' (800 ₽)':'',product.value==='photo'&&picked?picked.name+', фото https://vk.ru/photo-203485170_'+picked.pid:'',data.get('date'),data.get('how')].filter(Boolean).join(', ')
  const payload={site:location.hostname,name:data.get('name').trim(),phone:data.get('phone'),comment:data.get('comment').replace(/\s+/g,' ').trim(),details,website:data.get('website')}
  send.disabled=true;send.textContent='Отправляем…';status.textContent=''
  try{
