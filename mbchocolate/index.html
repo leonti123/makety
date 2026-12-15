@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Шоколадная студия Марины Брянской · Мурманск</title>
+<link rel="icon" href="cacao.svg"><link rel="preload" href="fonts/Brygada1918-n-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body id="top">
+<div class="demo">Демонстрационный макет · Заявки получает Леонтий</div>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="cacao.svg" width="52" height="52" alt=""><span>Марина Брянская<small>Шоколадная студия</small></span></a>
+<nav id="menu"><a href="#catalog">Каталог</a><a href="#studio">О студии</a><a href="#reviews">Отзывы</a><a href="#delivery">Как заказать</a></nav>
+<button id="bag" aria-label="Открыть заказ"><svg width="22" height="24" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16l2 16H2ZM8 12V6a4 4 0 0 1 8 0v6"/></svg><span>Мой заказ</span><b id="num">0</b></button>
+<button id="toggle" aria-expanded="false" aria-controls="menu" aria-label="Меню"><i></i><i></i></button></div></header>
+<main>
+<section class="hero">
+<div class="wrap"><div class="intro">
+<div class="city"><span>✦</span> Мурманск &nbsp;·&nbsp; Отправка по России</div>
+<h1>Трюфели и<br>мендианты</h1>
+<p>Шоколад ручной работы в двух линейках.<br>Выберите, с какой начать.</p>
+<div class="choices"><a href="#catalog" data-mode="0">Без сахара <i>↘</i></a><a href="#catalog" data-mode="1">Классика <i>↘</i></a></div>
+</div></div>
+<div class="cover"><img src="img/box.webp" width="1440" height="1620" fetchpriority="high" alt="Мендианты из трёх видов шоколада с грецким орехом, ягодами и золотистыми семечками"></div>
+</section>
+<section class="wrap section" id="catalog">
+<div class="heading"><h2>Выберите набор</h2><div class="switch"><button data-mode="0" aria-pressed="true">Без сахара</button><button data-mode="1" aria-pressed="false">Классика</button></div></div>
+<p id="note" aria-live="polite"></p>
+<div id="items" class="grid"></div>
+<div class="festive"><h2>Новогодние подарки</h2><p>Фигурки из тёмного, молочного и белого шоколада. Состав уточним при заказе.</p><div class="grid" id="gifts"></div></div>
+</section>
+<section id="studio"><div class="wrap profile">
+<img src="img/marina.webp" alt="Марина Брянская с коробками ручной работы в своей студии" width="880" height="1320">
+<div><h2>Марина Брянская</h2><em>Шоколатье из Мурманска</em>
+<p>Я работаю с бельгийским, итальянским и российским шоколадом. Делаю трюфели, отливаю фигурки и украшаю мендианты ягодами и орехами.</p>
+<p>Люблю трюфель с изюмом в коньяке, а моя мама всегда выбирает классику. Если сомневаетесь, какой вкус подарить, расскажите, что любит ваш человек. Помогу собрать коробочку.</p>
+<a class="line" href="https://vk.ru/mbchocolate" target="_blank" rel="noopener">Студия ВКонтакте ↗</a></div>
+</div></section>
+<section id="reviews" class="wrap section"><div class="heading"><h2>Отзывы</h2><a class="line" href="https://vk.ru/reviews-217617426" target="_blank" rel="noopener">5,0 ★ · 1 отзыв ВКонтакте ↗</a></div><div class="quotes"><blockquote>«Настолько вкусные сочетания, очень внимательно относится к заявке, всё индивидуально и с душой. Красивая упаковка добавляет эксклюзивность».<cite>Елена · 24 апреля 2025</cite></blockquote><blockquote>«А конфеты без сахара, вот даже и не подумаешь, что без сахара, с такой легкой горчинкой класс»<cite>Юлия · 22 июня 2023 · <a class="line" href="https://vk.ru/topic-217617426_49040451" target="_blank" rel="noopener">Обсуждение в ВК ↗</a></cite></blockquote></div></section>
+<section id="delivery"><div class="wrap section"><h2>Как заказать</h2>
+<details open><summary>Когда будет готов набор?</summary><p>Есть готовые коробочки. На индивидуальный заказ нужно от 2 до 7 дней. Если подарок нужен к определённой дате, укажите её в заявке.</p></details>
+<details><summary>Как получить заказ?</summary><p>В Мурманске договоримся о месте и времени передачи. Для отправки по России напишите город в заявке. Срок и стоимость доставки уточню отдельно.</p></details>
+<details><summary>Что входит в состав?</summary><p>В карточке указаны основные ингредиенты. У трюфелей бывают начинки с алкоголем, у мендиантов есть орехи и изюм. Отметка «Без сахара» относится к шоколаду. Перед заказом уточните полный состав конкретного вкуса и подсластитель.</p></details>
+<details><summary>Как выбрать подарок, если не знаю вкусов?</summary><p>Оставьте пожелания в комментарии к заявке. Расскажите, для кого подарок, на какую сумму рассчитываете и какой шоколад предпочитаете.</p></details>
+<button class="solid" id="ask">Попросить подобрать набор</button></div></section>
+</main>
+<footer><div class="wrap"><span>Шоколадная студия Марины Брянской</span><a href="tel:+79113174857">+7 911 317-48-57</a><a href="#top">Наверх ↑</a></div></footer>
+<dialog id="product" aria-labelledby="title"><button class="close" aria-label="Закрыть">×</button><div id="view"></div></dialog>
+<dialog id="order" aria-labelledby="orderTitle"><button class="close" aria-label="Закрыть">×</button>
+<h2 id="orderTitle">Мой заказ</h2><div id="rows"></div>
+<button id="more" class="line">Вернуться в каталог</button>
+<form id="lead">
+<p class="notice">Демо-форма. Заявку получит разработчик Леонтий. Для проверки используйте вымышленные данные.</p>
+<label>Имя<input name="name" required maxlength="45" pattern=".*[а-яА-ЯёЁa-zA-Z].*" title="Введите имя буквами" autocomplete="off"></label>
+<label>Телефон<input name="phone" type="tel" required maxlength="22" placeholder="+7 900 000-00-00" autocomplete="off"></label>
+<label>Город, дата и пожелания<textarea name="comment" rows="2" maxlength="300"></textarea></label>
+<input type="hidden" name="website">
+<div id="error" role="alert" hidden>Не удалось отправить. Попробуйте ещё раз или <a href="https://vk.ru/mbchocolate" target="_blank" rel="noopener">свяжитесь со студией в ВК</a>.</div>
+<button class="solid">Отправить заявку</button></form>
+<p id="sent" role="status" hidden>Спасибо, заявка принята!</p>
+</dialog>
+</body></html>

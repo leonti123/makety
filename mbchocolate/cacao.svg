@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 170" fill="none" stroke="#d7a963" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+<defs>
+<g id="leaf">
+<path d="M0 0Q15-26 46-17Q73-6 89-2Q73-2 53 7Q28 22 0 0ZM0 0Q25-10 48-6L89-2"/>
+<path stroke-width="1.5" d="M11-3Q21-8 26-18M21-5Q32-11 38-18M32-6Q44-11 49-16M45-6L58-12M59-5L68-8M12-3Q16 3 26 10M23-5Q31 5 41 11M34-6Q43 3 52 6M46-6Q52-1 63 2M59-5L71-1"/>
+</g></defs>
+<path d="M42 13Q46 41 81 59L78 65Q39 40 36 14Z"/>
+<use href="#leaf" transform="translate(57 45) rotate(-23) scale(1.13)"/>
+<use href="#leaf" transform="translate(80 60) rotate(10)"/>
+<use href="#leaf" transform="translate(55 47) rotate(112) scale(1.08)"/>
+<g transform="rotate(19 88 64)">
+<path d="M82 61Q94 54 100 65Q117 66 121 84Q137 124 98 157L92 165Q53 142 55 102Q53 78 69 70Q73 61 82 61Z"/>
+<path d="M83 61C53 81 56 135 92 165C133 106 105 63 96 62M87 61C73 80 67 127 92 165C99 133 105 87 90 60"/>
+<path stroke-width="1.4" d="M68 72Q46 121 86 158M82 69Q51 116 89 161M93 64Q90 110 92 157M103 68Q134 110 96 158M113 73Q139 112 102 151M87 72Q74 117 89 144"/>
+</g></svg>
