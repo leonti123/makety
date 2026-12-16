@@ -1,26 +1,27 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Бон Макарон · Макарон и шоколад в Мурманске</title><link rel="stylesheet" href="style.css?v=2">
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Бон Макарон · Макарон и шоколад в Мурманске</title><link rel="stylesheet" href="style.css?v=3">
 <body id="top">
+<div class="demo">Демо-макет · Заявки получает Леонтий</div>
 <header><div class="wrap row"><a class="brand" href="#top"><svg width="40" height="38" viewBox="0 0 42 38" fill="none" stroke="currentColor" stroke-width="1.7"><g transform="rotate(-19 20 20)"><rect x="3" y="16" width="36" height="8" rx="4" fill="#d2c4ed"/><path d="M4 16C4 0 38 0 38 16ZM4 24C4 39 38 39 38 24ZM11 12Q13 9 19 9"/></g></svg>Бон Макарон</a><button class="toggle" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button><nav id="nav"><a href="#menu">Витрина</a><a href="#mix">Свой набор</a><a href="#studio">Мастер-классы</a><a href="#about">Обо мне</a><a href="#faq">Доставка</a></nav><a class="btn" href="#order">Заказать</a></div></header>
 <main><div class="sky"><div class="wrap hero">
 <div class="intro"><small>Мурманск　✦　Студия Заиры</small>
 <h1>Макарон<br><em>со вкусом <br>Севера</em></h1>
 <p>В «Северном ассорти» три вкуса. Морошка с апельсином, брусника с можжевельником и черника с лавандой.</p>
 <div class="actions"><a class="btn" href="#menu">Выбрать подарок ↓</a><a class="btn line" href="#mix">Собрать свой набор</a></div></div>
-<div class="picture"><img src="msg_0.webp" alt="Разноцветные макарон Заиры с розовой посыпкой и ломтиками лайма"><button class="sample" data-open="0" aria-label="Открыть Северное ассорти и посмотреть начинку"><img src="cut.webp" alt="Макарон с морошкой в разрезе"><span>морошка ↗</span></button></div>
+<div class="picture"><img src="msg_0.webp" alt="Разноцветные макарон Заиры с розовой посыпкой и ломтиками лайма"><button class="sample" data-open="0" data-slide="1" aria-label="Открыть Северное ассорти и посмотреть начинку"><img src="cut.webp" alt="Макарон с морошкой в разрезе"><span>морошка ↗</span></button></div>
 </div></div>
 
 <section id="menu" class="wrap">
 <div class="row heading"><div><small>Витрина Бон Макарон</small><h2>Выберите <em>подарок</em></h2></div><select id="budget" aria-label="Цена одного подарка"><option value="0">Любая цена</option><option value="1000">До 1 000 ₽</option><option value="2000">До 2 000 ₽</option><option value="3000">До 3 000 ₽</option></select></div>
 <div id="cats" aria-label="Категории"></div>
-<a class="toMix" href="#mix" hidden>Собрать коробку из 14 классических вкусов · 220 ₽ за штуку ↗</a><div class="grid" id="cards"></div><p id="empty" hidden>По такой цене в категории нет подарков. Попробуйте другой бюджет.</p>
+<a class="toMix" href="#other" hidden>Собрать коробку из 14 классических вкусов · 220 ₽ за штуку ↗</a><div class="grid" id="cards"></div><p id="empty" hidden>По такой цене в категории нет подарков. Попробуйте другой бюджет.</p>
 <button class="btn line" id="more">Показать ещё</button><p id="catalog-note">Сезонные наборы и возможность повтора подтвержу на вашу дату.</p>
 </section>
 <div class="lav"><section id="mix" class="wrap">
 <small>Макарон по вашему вкусу</small><h2>Соберите свой набор</h2>
 <div class="builder">
-<div class="tray"><img src="p7365036.webp" alt="Миндальные макарон Заиры"><div id="box" aria-hidden="true"></div><div class="row"><strong id="count" aria-live="polite"></strong><button class="clear" disabled>Очистить</button></div><div id="amount" aria-live="polite"></div></div>
+<div class="tray"><img src="p7365036.webp" alt="Миндальные макарон Заиры"><div class="selection"><div id="box" aria-hidden="true"></div><div class="row"><strong id="count" aria-live="polite"></strong><button class="clear" disabled>Очистить</button></div><div id="amount" aria-live="polite"></div></div></div>
 <div class="options"><p>Для северных вкусов цену согласуем отдельно. Классические макарон стоят 220 ₽ за штуку, в коробке от шести.</p><div id="flavors"></div>
-<details id="other"><summary>Классика · 14 вкусов по 220 ₽</summary><p>Выберите любое сочетание от шести штук.</p><div id="classic"></div></details><div class="row"><button id="sampleSet" class="btn line">По 2 каждого</button><a class="btn" href="#order">К заявке ↓</a></div></div>
+<details id="other"><summary>Классика · 14 вкусов по 220 ₽</summary><p>Выберите любое сочетание от шести штук.</p><div id="classic"></div></details><div class="row"><button aria-label="Выбрать по два макарон каждого северного вкуса" id="sampleSet" class="btn line">По 2 каждого вкуса</button><a class="btn" href="#order">К заявке ↓</a></div></div>
 </div></section></div>
 <section class="wrap story split"><div class="fruit"><img src="618_3.webp" alt="Баночка шоколадных ягод с ягелем"><img src="berry.webp" alt="Конфета в разрезе с начинкой из пюре морошки"></div>
 <div><small>Из северных ягод</small><h2>Узнаёте <em>морошку?</em></h2><p>Полгода я искала способ повторить в шоколаде каждый бугорок этой ягоды. Внутри тонкой оболочки прячется морошковое пюре, которое я делаю сама.</p><p>В макарон у морошки есть цитрусовая пара. А к утренним сырникам можно взять баночку морошковой карамели.</p><div id="related"></div></div></section>
@@ -37,4 +38,4 @@
 <dialog id="detail" aria-labelledby="productName"><button class="close" aria-label="Закрыть">×</button><div class="inner"><div id="photo"></div><div class="info"><small id="kind"></small><h2 id="productName"></h2><p id="desc"></p><strong id="price"></strong><div id="choose"></div><a class="go" href="#order">Посмотреть заказ ↓</a></div></div></dialog>
 <a id="basket" href="#order" hidden><span></span><strong></strong><span>К заказу →</span></a>
 <footer><a href="#top">Бон Макарон　↑</a></footer>
-<script src="catalog.js?v=2"></script><script src="app.js?v=2"></script></body></html>
+<script src="catalog.js?v=2"></script><script src="app.js?v=3"></script></body></html>

@@ -25,15 +25,19 @@ function catalog(){
 }
 function filters(){limit=8;catalog()}
 $('#budget').onchange=filters
-$('#more').onclick=()=>{limit+=8;catalog()}
-function openItem(i){
+$('#more').onclick=()=>{
+ const next=limit
+ limit+=8;catalog()
+ $$('.preview')[next]?.focus({preventScroll:true})
+}
+function openItem(i,slide=0){
  selected=i
  const [name,price,images,cat,desc]=goods[i]
  $('#productName').textContent=name
  $('#price').textContent=money(price)
  $('#kind').textContent=categories[cat[0]]
  $('#desc').textContent=desc
- $('#photo').innerHTML=img(images[0],name)+(images.length>1?`<div class="thumbs">${images.map((x,j)=>`<button data-photo="${j}" aria-label="Фото ${j+1}" aria-pressed="${!j}">${img(x)}</button>`).join('')}</div>`:'')
+ $('#photo').innerHTML=img(images[slide],name)+(images.length>1?`<div class="thumbs">${images.map((x,j)=>`<button data-photo="${j}" aria-label="Фото ${j+1}" aria-pressed="${j===slide}">${img(x)}</button>`).join('')}</div>`:'')
  $('#choose').innerHTML=controls(i,'Добавить в заказ')
  render();modal.showModal();modal.scrollTop=0
 }
@@ -89,7 +93,7 @@ function render(){
  const classic=classicCount()
  $('#amount').textContent=classic?'Классика · '+classic+' шт. на '+money(classic*220)+(classic<6?' · минимум 6 шт.':''):''
  $('#sampleSet').hidden=$('#other').open
- if(classic>0&&classic<6)rows+='<a href="#mix" class="warn">Добавьте ещё '+(6-classic)+' шт. в классический набор</a>'
+ if(classic>0&&classic<6)rows+='<a href="#other" class="warn">Добавьте ещё '+(6-classic)+' шт. в классический набор</a>'
  $('#summary').innerHTML=rows||'Выберите подарок или опишите заказ в пожеланиях.'
  $('#total').textContent=[sum?(extra?'По указанным ценам ':'Сумма ')+money(sum):'',extra?'Итог согласуем после уточнения заказа':'',!way.closest('label').hidden&&way.value==='Доставка'?'Доставка рассчитывается отдельно':''].filter(Boolean).join('. ')
  hasOrder=!!items.length
@@ -116,7 +120,7 @@ document.addEventListener('click',e=>{
  if(!b||lock)return
  const {cat,open,i,d,photo}=b.dataset
  if(cat!=null){current=+cat;filters();return}
- if(open!=null){openItem(+open);return}
+ if(open!=null){openItem(+open,Number(b.dataset.slide||0));return}
  if(photo!=null){
   $('#photo>img').src=goods[selected][2][photo]+'.webp'
   $$('[data-photo]').forEach(x=>x.setAttribute('aria-pressed',x===b))
