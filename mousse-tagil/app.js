@@ -104,7 +104,7 @@ form.onsubmit=async e=>{
  cart.addEventListener('cancel',lock)
  let ok=false
  try{
-  const res=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:AbortSignal.timeout(24000)})
+  const res=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:AbortSignal.timeout(60000)})
   ok=res.ok&&(await res.json()).ok===true
  }catch{}
  cart.removeEventListener('cancel',lock)
