@@ -1,0 +1,15 @@
+<svg viewBox="0 0 170 100" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="r" x1="0" x2="0.85" y1="0" y2="0.4"><stop stop-color="#750d20"/><stop offset=".2" stop-color="#e13836"/><stop offset=".41" stop-color="#ff6051"/><stop offset=".66" stop-color="#bf1427"/><stop offset="1" stop-color="#750a1c"/></linearGradient>
+<linearGradient id="a"><stop stop-color="#a26427"/><stop offset=".25" stop-color="#ffe4a3"/><stop offset=".55" stop-color="#d19b54"/><stop offset=".85" stop-color="#fff3cd"/><stop offset="1" stop-color="#aa6925"/></linearGradient>
+<g id="loop" fill="url(#r)" stroke="#ffac70" stroke-width=".7">
+<path d="M88 34Q70 83 21 91L33 75 13 68Q60 64 79 31Z"/>
+<path d="M84 34C66 12 30 -9 19 11 11 26 6 50 21 51Q43 56 84 39Z"/>
+<path d="M78 38Q21 23 17 44Q21 64 78 38" fill="#871124"/>
+<path d="M78 38Q46 28 35 18M81 36Q61 19 52 16" fill="none" stroke="#f37454"/>
+</g></defs>
+<circle cx="85" cy="24" r="13" fill="none" stroke="url(#a)" stroke-width="4"/>
+<path d="M64 65V42Q85 31 106 42V65" fill="url(#a)" stroke="#fcd98a"/>
+<use href="#loop"/><use href="#loop" transform="translate(170 0) scale(-1 1)"/>
+<rect x="74" y="23" width="22" height="26" rx="8" fill="url(#r)" stroke="#ff9460"/>
+</svg>

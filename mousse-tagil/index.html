@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#063d34">
+<title>Муссовые десерты Татьяны в Нижнем Тагиле · Новый год</title>
+<link rel="icon" href="img/tree.svg">
+<link rel="preload" as="font" href="fonts/Yeseva-cyrillic.woff2" crossorigin>
+<link rel="preload" as="font" href="fonts/Golos-cyrillic.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="gift" viewBox="0 0 24 24"><path d="M2 8h20v4H2zM4 12v9h16v-9M12 8v13m0-13C2 9 4 2 7 3q3 0 5 5c10 1 8-6 5-5q-3 0-5 5Z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+</svg>
+<div class="demo" id="top">Демонстрационный макет кондитерской</div>
+<main>
+<section class="hero">
+<header class="wrap">
+<div class="brand"><img src="img/tree.svg" alt="" width="43" height="50">Муссовые<br>десерты</div>
+<nav><a href="#collection">Десерты</a><a href="#reviews">Отзывы</a><a href="#contacts">Как забрать</a></nav>
+<button class="basket"><svg><use href="#gift"/></svg>Мой набор <span id="count">0</span></button>
+</header>
+<div class="scene wrap">
+<div class="intro">
+<div class="city"><svg><use href="#pin"/></svg>Нижний Тагил</div>
+<h1>Шишки и<br>мандаринки</h1>
+<p>Муссовые пирожные к Новому году. Соберите в&nbsp;одну коробку шоколадные шишки с&nbsp;фундуком и&nbsp;яркие мандаринки.</p>
+<div class="actions"><a href="#collection" class="button"><svg><use href="#gift"/></svg>Собрать набор</a><button class="reveal" aria-pressed="false">Что внутри?</button></div>
+</div>
+<div class="ornaments">
+<i class="flake one"></i><i class="flake two"></i><i class="flake three"></i>
+<div class="orb first"><div><img src="img/cone.webp" alt="Шоколадные шишки с золотистыми кончиками" fetchpriority="high"></div></div>
+<div class="orb second"><div><img src="img/citrus.webp" alt="Муссовые мандаринки на золотых подложках" fetchpriority="high"></div></div>
+</div>
+</div>
+<svg class="drift" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 21Q180 2 395 41T864 41T1440 30V80H0Z"/></svg>
+</section>
+<section class="wrap collection" id="collection">
+<h2>Соберите свой набор</h2>
+<p class="hint">Посмотрите десерты в разрезе и выберите количество</p>
+<div id="items"></div>
+<div class="orderline"><p>Татьяна подтвердит состав, стоимость и дату выдачи.</p><button class="button order">Перейти к заявке</button></div>
+</section>
+<section id="reviews">
+<div class="wrap">
+<h2>О десертах Татьяны</h2>
+<a class="rating" href="https://vk.ru/reviews-242552449" rel="noopener" target="_blank"><b>★ 5,0</b> 7 отзывов ВКонтакте ↗</a>
+<div class="quotes">
+<figure><blockquote>«Не прошло и недели, заказала две коробочки — одну домой детям и вторую маме. Ведь этим чудесным вкусом очень хочется поделиться именно с родными и любимыми людьми»</blockquote><figcaption>Алёна · 7 ноября</figcaption></figure>
+<figure><blockquote>«Это просто восторг! Начинка — супер, тает во рту. Но больше всего в душу мне запала голубика. Это теперь мой абсолютный фаворит и любимый десерт.»</blockquote><figcaption>Валерия · 20 ноября</figcaption></figure>
+<figure><blockquote>«Корпусные пирожные просто восторг — такие свежие, натуральные и невероятно вкусные! Спасибо огромное, вы делаете чудесный десерт — будем заказывать ещё!»</blockquote><figcaption>Ирина · 28 ноября</figcaption></figure>
+</div>
+</div>
+</section>
+<footer id="contacts">
+<div class="wrap foot">
+<div><h2>Как забрать заказ</h2>
+<p>Самовывоз в Нижнем Тагиле, ГГМ<br>ул. Дружинина, 108</p>
+<a class="phone" href="tel:+79530541210">+7 953 054-12-10</a>
+<a href="https://vk.ru/club242552449" rel="noopener" target="_blank">Группа ВКонтакте ↗</a></div>
+<div><h3>Запись к Новому году</h3>
+<p>Выберите десерты и укажите желаемую дату. Для нескольких подарков напишите в комментарии, как разделить пирожные по коробкам.</p>
+<p>Татьяна принимает заказы по предоплате 50% после согласования деталей.</p>
+<a href="#collection" class="button">Выбрать десерты</a></div>
+</div>
+</footer>
+</main>
+<button class="button floating" hidden></button>
+<dialog id="cart" aria-labelledby="heading">
+<button class="close" aria-label="Закрыть">×</button>
+<h2 id="heading">Мой набор</h2>
+<div id="summary"></div>
+<button class="back">Изменить состав</button>
+<form novalidate>
+<p class="note">Это демо. Заявка придёт только разработчику Леонтию. Для заказа свяжитесь с Татьяной напрямую.</p>
+<input name="website" type="hidden">
+<label>Желаемая дата самовывоза<input name="day" type="date" required></label>
+<div class="pair"><label>Имя<input name="customer" autocomplete="name" maxlength="60" required></label>
+<label>Телефон<input type="tel" name="phone" autocomplete="tel" placeholder="+7 999 000 00 00" maxlength="22" required></label></div>
+<label>Комментарий<textarea name="comment" rows="2" placeholder="Например, разделить на две коробки" maxlength="400"></textarea></label>
+<label class="consent"><input type="checkbox" name="consent" required>Согласен на обработку данных для ответа на заявку</label>
+<div id="error" role="alert"></div>
+<div id="fallback" hidden>Не удалось подтвердить отправку. <a href="#contacts">Контакты Татьяны</a></div>
+<button type="submit" class="button">Отправить заявку</button>
+</form>
+<p id="sent" hidden role="status">Спасибо, заявка принята!</p>
+</dialog>
+</body></html>
