@@ -9,8 +9,8 @@
 <link rel="icon" href="img/tree.svg">
 <link rel="preload" as="font" href="fonts/Yeseva-cyrillic.woff2" crossorigin>
 <link rel="preload" as="font" href="fonts/Golos-cyrillic.woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="app.js?v=3"></script>
 </head>
 <body>
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -22,7 +22,7 @@
 <section class="hero">
 <header class="wrap">
 <div class="brand"><img src="img/tree.svg" alt="" width="43" height="50">Муссовые<br>десерты</div>
-<nav><a href="#collection">Десерты</a><a href="#reviews">Отзывы</a><a href="#contacts">Как забрать</a></nav>
+<nav><a href="#collection">Десерты</a><a href="#assortment">Ассорти</a><a href="#presents">Подарки</a><a href="#cakes">Торты</a><a href="#reviews">Отзывы</a><a href="#contacts">Как забрать</a></nav>
 <button class="basket"><svg><use href="#gift"/></svg>Мой набор <span id="count">0</span></button>
 </header>
 <div class="scene wrap">
@@ -42,8 +42,46 @@
 </section>
 <section class="wrap collection" id="collection">
 <h2>Соберите свой набор</h2>
-<p class="hint">Посмотрите десерты в разрезе и выберите количество</p>
+<div class="shortcuts"><a href="#assortment">Ассорти из 7 вкусов</a><a href="#presents">Подбор по бюджету</a><a href="#cakes">Торты</a></div>
+<p class="hint">Нажмите на фото, чтобы увидеть начинку</p>
 <div id="items"></div>
+</section>
+<section id="assortment">
+<div class="wrap atelier">
+<div class="assortTitle">
+<h2>Семь пирожных<br>в одной коробке</h2>
+<p>Нажмите на пирожное в коробке и выберите ему замену. Любой вкус можно повторить.</p>
+</div>
+<div class="worktop">
+<div id="tray" role="group" aria-label="Состав коробки"></div>
+<button class="restore">Вернуть по одному каждого вкуса</button>
+</div>
+<div class="selection">
+<div id="flavors" role="group" aria-label="Выберите вкус"></div>
+<p id="recipe" aria-live="polite"></p>
+<div class="box line"><div><strong>1 850 ₽</strong> за коробку</div><button class="button addBox">Добавить коробку</button><div id="boxStep" hidden></div></div>
+<p class="terms">Стоимость с заменами уточнит Татьяна.</p>
+<button class="button byBox" hidden></button>
+</div>
+</div></section>
+<section class="wrap" id="presents">
+<div class="package"><img src="img/gift.webp" alt="Подарочный набор с золотистой гирляндой"></div>
+<div class="request">
+<h2>Подарки под ваш бюджет</h2>
+<p>Для коллег, клиентов или учителей. Укажите, сколько нужно подарков и сколько готовы потратить на каждый. Татьяна предложит состав.</p>
+<div class="pair">
+<label>Подарков<input type="number" id="pieces" min="1" max="9999" placeholder="10" inputmode="numeric"></label>
+<label>На один, ₽<input type="number" id="budget" min="1" max="999999" placeholder="1 000" inputmode="numeric"></label>
+</div>
+<label>Кому подарите<input id="recipient" maxlength="80" placeholder="Например, учителям"></label>
+<p id="estimate" aria-live="polite"></p>
+<button class="button requestGift">Попросить подобрать подарки</button>
+<button class="removeGift" hidden>Убрать запрос</button>
+</div></section>
+<section class="wrap" id="cakes">
+<h2>Торты к празднику</h2>
+<p class="hint">Выберите пример. Вес, оформление и цену обсудите с Татьяной.</p>
+<div id="cakeList"></div>
 <div class="orderline"><p>Татьяна подтвердит состав, стоимость и дату выдачи.</p><button class="button order">Перейти к заявке</button></div>
 </section>
 <section id="reviews">
@@ -65,12 +103,16 @@
 <a href="https://vk.ru/club242552449" rel="noopener" target="_blank">Группа ВКонтакте ↗</a></div>
 <div><h3>Запись к Новому году</h3>
 <p>Выберите десерты и укажите желаемую дату. Для нескольких подарков напишите в комментарии, как разделить пирожные по коробкам.</p>
-<p>Татьяна принимает заказы по предоплате 50% после согласования деталей.</p>
+<p>После согласования заказа нужна предоплата 50%. При отмене по объективным причинам Татьяна вернёт её полностью, если ещё не закупила продукты специально для вашего заказа.</p>
 <a href="#collection" class="button">Выбрать десерты</a></div>
 </div>
 </footer>
 </main>
 <button class="button floating" hidden></button>
+<dialog id="example" aria-label="Пример коробки ассорти">
+<button class="closeExample" aria-label="Закрыть фото">×</button>
+<img src="img/box.webp" alt="Мандарин, манго, голубика, малина, сыр, банан и кофейное зерно в коробке Татьяны">
+</dialog>
 <dialog id="cart" aria-labelledby="heading">
 <button class="close" aria-label="Закрыть">×</button>
 <h2 id="heading">Мой набор</h2>
