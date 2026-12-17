@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/yesevaone-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/hero.webp" as="image">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=17">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23E0457B'/%3E%3Cpath d='M16 7c4 3 6 6 6 9a6 6 0 0 1-12 0c0-3 2-6 6-9z' fill='%23fff'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -118,7 +118,7 @@
     <div class="occ">
       <article><h3>Учителю и воспитателю</h3><p>1 сентября, День учителя, выпускные. Букет или коробочка от 1 000 ₽, тюльпан-комплимент 300 ₽.</p></article>
       <article><h3>Маме и бабушке</h3><p>8 Марта, День матери. Коробочки с зефирными цветами от 800 ₽, сердце 1 800 ₽.</p></article>
-      <article><h3>Мужчине</h3><p>Грибочки, шишки и зефирные пельмени в коробке 20 на 20 от 500 ₽.</p></article>
+      <article><h3>Мужчине</h3><p>Коробочка зефирных грибочков от 600 ₽. Ещё можно выбрать шишки или зефирные пельмени.</p></article>
       <article><h3>Ребёнку</h3><p>Зефирные мелки и пластилин от 250 ₽, торт с любимыми героями.</p></article>
       <article><h3>Коллегам</h3><p>Бенто-тортики и трайфлы на корпоратив, одинаковые и в фирменной упаковке.</p></article>
       <article><h3>Жениху и невесте</h3><p>Двухъярусный торт с живыми цветами и трайфлы на сладкий стол.</p></article>
@@ -131,78 +131,25 @@
   <div class="wrap kozuli__in">
     <div class="kozuli__txt">
       <p class="script">северный пряник</p>
-      <h2 id="koz-h">Распишите свою козулю</h2>
+      <h2 id="koz-h">Архангельские козули</h2>
       <p>Козули печёт Элеонора на жжёном сахаре с корицей, гвоздикой, имбирём и кардамоном. Хранятся до года и спокойно переносят почту, поэтому их отправляют родным в другие города.</p>
       <div class="kozuli__prices">
         <div><b>1 800 ₽</b><span>за кг без росписи</span></div>
         <div><b>2 400 ₽</b><span>за кг расписные</span></div>
         <div><b>от 500 ₽</b><span>набор в коробке с лентой</span></div>
       </div>
+      <div class="kozuli__act">
+        <label class="kg">Козули <select id="kozKind"><option>Без росписи</option><option>Расписные</option></select></label>
+        <label class="kg">Вес <select id="kozKg"><option value="0.25">250 г</option><option value="0.5" selected>500 г</option><option value="1">1 кг</option><option value="2">2 кг</option></select></label>
+        <button class="btn btn--glaze" id="kozAdd">Добавить в заявку</button>
+      </div>
+      <p class="kozuli__sum" id="kozSum" aria-live="polite"></p>
+    </div>
       <div class="kozuli__photos">
         <img src="img/c-koz-box.webp" width="640" height="853" loading="lazy" alt="Расписные козули в коробке с лентой">
         <img src="img/c-koz-nabor.webp" width="640" height="853" loading="lazy" alt="Наборы козуль с оленями и узорами">
         <img src="img/c-koz-ves.webp" width="640" height="853" loading="lazy" alt="Козули на вес в коробках">
       </div>
-    </div>
-    <div class="deer">
-      <p class="kozuli__how">Выберите цвет глазури и нажмите на часть оленя. Готовый эскиз уйдёт в заявку вместе с весом.</p>
-      <svg viewBox="0 0 420 360" id="deer" role="group" aria-label="Козуля-олень для росписи">
-        <defs>
-          <filter id="bake" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .17  0 0 0 0 .06  0 0 0 .55 0"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter>
-        </defs>
-        <g class="dough" filter="url(#bake)">
-          <path d="M98 165c-14-7-18-17-10-23 6-2 10 8 12 16z"/>
-          <path d="M318 80c-6-14 0-22 8-18 2 8 0 14-4 17z"/>
-          <path id="body" d="M95 170c0-30 35-40 75-35h80c18 0 28-7 38-25l12-22c3-8 12-12 22-10l23 6c11 3 17 12 13 20-4 8-14 10-22 10l-10 2c-6 19-14 44-26 59-2 25-8 45-18 57v83c0 7-12 7-12 0l-8-70h-10l-2 70c0 7-12 7-12 0l-6-75h-82l-6 75c0 7-12 7-12 0l-4-70-10-2-6 72c0 7-12 7-12 0v-83c-8-12-8-37-5-62z"/>
-          <path class="antler" d="M316 78c-4-20-16-34-30-48M304 54c-8-2-16 2-24 6M296 42c0-10 4-18 10-26M326 76c8-20 20-32 34-40M340 50c8 0 16 4 22 10M350 42c2-10 0-18-4-26"/>
-        </g>
-        <g class="zone" data-z="кайма" tabindex="0" role="button" aria-label="Кайма по краю">
-          <path class="hit" d="M95 170c0-30 35-40 75-35h80c18 0 28-7 38-25l12-22c3-8 12-12 22-10l23 6c11 3 17 12 13 20-4 8-14 10-22 10l-10 2c-6 19-14 44-26 59-2 25-8 45-18 57v83c0 7-12 7-12 0l-8-70h-10l-2 70c0 7-12 7-12 0l-6-75h-82l-6 75c0 7-12 7-12 0l-4-70-10-2-6 72c0 7-12 7-12 0v-83c-8-12-8-37-5-62z" transform="translate(21 18) scale(.9)"/>
-          <path class="ic dots" d="M95 170c0-30 35-40 75-35h80c18 0 28-7 38-25l12-22c3-8 12-12 22-10l23 6c11 3 17 12 13 20-4 8-14 10-22 10l-10 2c-6 19-14 44-26 59-2 25-8 45-18 57v83c0 7-12 7-12 0l-8-70h-10l-2 70c0 7-12 7-12 0l-6-75h-82l-6 75c0 7-12 7-12 0l-4-70-10-2-6 72c0 7-12 7-12 0v-83c-8-12-8-37-5-62z" transform="translate(21 18) scale(.9)"/>
-        </g>
-        <g class="zone" data-z="рога" tabindex="0" role="button" aria-label="Рога">
-          <path class="hit" d="M316 78c-4-20-16-34-30-48M304 54c-8-2-16 2-24 6M296 42c0-10 4-18 10-26M326 76c8-20 20-32 34-40M340 50c8 0 16 4 22 10M350 42c2-10 0-18-4-26"/>
-          <path class="ic" d="M316 78c-4-20-16-34-30-48M304 54c-8-2-16 2-24 6M296 42c0-10 4-18 10-26M326 76c8-20 20-32 34-40M340 50c8 0 16 4 22 10M350 42c2-10 0-18-4-26"/>
-        </g>
-        <g class="zone" data-z="ошейник" tabindex="0" role="button" aria-label="Ошейник">
-          <path class="hit" d="M290 122c10 14 28 16 40 2"/>
-          <path class="ic" d="M290 122c10 14 28 16 40 2"/>
-          <circle class="ic dot" cx="310" cy="134" r="4"/>
-        </g>
-        <g class="zone" data-z="узор на спине" tabindex="0" role="button" aria-label="Узор на спине">
-          <path class="hit" d="M122 158q16-14 32 0t32 0t32 0t32 0"/>
-          <path class="ic" d="M122 158q16-14 32 0t32 0t32 0t32 0"/>
-          <circle class="ic dot" cx="138" cy="166" r="3"/><circle class="ic dot" cx="170" cy="166" r="3"/><circle class="ic dot" cx="202" cy="166" r="3"/><circle class="ic dot" cx="234" cy="166" r="3"/>
-        </g>
-        <g class="zone" data-z="цветок на боку" tabindex="0" role="button" aria-label="Цветок на боку">
-          <circle class="hit" cx="196" cy="200" r="24"/>
-          <path class="ic" d="M196 182c6 0 8 8 0 18-8-10-6-18 0-18zM214 200c0 6-8 8-18 0 10-8 18-6 18 0zM196 218c-6 0-8-8 0-18 8 10 6 18 0 18zM178 200c0-6 8-8 18 0-10 8-18 6-18 0z"/>
-          <circle class="ic dot" cx="196" cy="200" r="4"/>
-        </g>
-        <g class="zone" data-z="копытца" tabindex="0" role="button" aria-label="Копытца">
-          <path class="hit" d="M104 306h10M134 306h10M240 306h10M272 306h10"/>
-          <path class="ic" d="M104 306h10M134 306h10M240 306h10M272 306h10"/>
-        </g>
-        <g class="zone" data-z="глаз и нос" tabindex="0" role="button" aria-label="Глаз и нос">
-          <circle class="hit" cx="345" cy="98" r="16"/>
-          <circle class="ic dot" cx="334" cy="94" r="4.5"/><circle class="ic dot" cx="361" cy="100" r="3.5"/>
-        </g>
-      </svg>
-      <div class="glaze" id="glaze" role="radiogroup" aria-label="Цвет глазури">
-        <button role="radio" aria-checked="true" data-c="#fffaf3" data-n="белая" style="--c:#fffaf3">Белая</button>
-        <button role="radio" aria-checked="false" data-c="#f48fb1" data-n="розовая" style="--c:#f48fb1">Розовая</button>
-        <button role="radio" aria-checked="false" data-c="#8fd3ee" data-n="голубая" style="--c:#8fd3ee">Голубая</button>
-        <button role="radio" aria-checked="false" data-c="#f2c24f" data-n="золотая" style="--c:#f2c24f">Золотая</button>
-        <button role="radio" aria-checked="false" data-c="#9fd08a" data-n="зелёная" style="--c:#9fd08a">Зелёная</button>
-      </div>
-      <div class="kozuli__act">
-        <label class="kg">Вес <select id="kozKg"><option value="0.25">250 г</option><option value="0.5" selected>500 г</option><option value="1">1 кг</option><option value="2">2 кг</option></select></label>
-        <button class="btn btn--glaze" id="kozAdd">Добавить в заявку</button>
-        <button class="linkbtn" id="kozReset">Очистить</button>
-      </div>
-      <p class="kozuli__sum" id="kozSum" aria-live="polite">Пока не расписано. Нажмите на рога, ошейник или узор на спине.</p>
-      <p class="deer__note">Эскиз примерный: Элеонора распишет вручную по вашим цветам</p>
-    </div>
   </div>
   <div class="scallop scallop--bot" aria-hidden="true"></div>
 </section>
@@ -231,14 +178,14 @@
       <label for="guests">Гостей: <output id="gOut">12</output></label>
       <input type="range" id="guests" min="4" max="40" value="12">
       <div class="calc__types" role="radiogroup" aria-label="Торт">
-        <label><input type="radio" name="ct" value="1500" data-n="Медовик" checked><span>Медовик<small>1 500 ₽ за кг</small></span></label>
+        <label><input type="radio" name="ct" value="1800" data-n="Медовик" checked><span>Медовик<small>1 800 ₽ за кг</small></span></label>
         <label><input type="radio" name="ct" value="1800" data-n="Наполеон"><span>Наполеон<small>1 800 ₽ за кг</small></span></label>
         <label><input type="radio" name="ct" value="1800" data-n="Меренговый торт"><span>Меренговый<small>1 800 ₽ за кг</small></span></label>
-        <label><input type="radio" name="ct" value="2500" data-n="Двухъярусный торт"><span>Двухъярусный<small>2 500 ₽ за кг</small></span></label>
+        <label><input type="radio" name="ct" value="1800" data-n="Двухъярусный торт"><span>Двухъярусный<small>1 800 ₽ за кг</small></span></label>
       </div>
       <div class="calc__res">
         <div><span>вес</span><b id="cKg">2 кг</b></div>
-        <div><span>без декора</span><b id="cSum">3 000 ₽</b></div>
+        <div><span>без декора</span><b id="cSum">3 600 ₽</b></div>
       </div>
       <p class="calc__note" id="cNote">Считаем около 150 г на гостя. Ярусный торт от 3 кг.</p>
       <button class="btn" id="cAdd">Добавить торт в заявку</button>
@@ -263,7 +210,8 @@
     <img class="about__pic" src="img/elli-buket.webp" width="720" height="1280" loading="lazy" alt="Элеонора с зефирным букетом для учителя">
     <div class="about__txt">
       <p class="script">Сладкая Элли</p>
-      <h2 id="about-h">Элеонора, кондитер из Варавино</h2>
+      <h2 id="about-h">Элеонора</h2>
+      <p>Район Варавино-Фактория</p>
       <p>Группу Элеонора завела в 2022 году и с тех пор сделала сотни букетов, коробочек и тортов. Каждый зефирный цветок отсаживает вручную: тюльпаны, розы, пионы, гортензии, хризантемы. Пробует новые рецепты: недавно перешла на зефир по классической технологии, он ароматнее и сильнее отдаёт ягодой.</p>
       <blockquote>«Когда я создаю букеты и знаю, что они принесли вам радость, это самая большая награда для меня»</blockquote>
       <ul class="about__facts">
@@ -335,7 +283,7 @@
       <details><summary>За сколько дней заказывать?</summary><p>Букет или коробочку зефира лучше заказать минимум за 2–3 дня, шоколадные горшочки за 3–4 дня. К 1 сентября, Дню учителя и 8 Марта приём заявок открывается заранее: пишите за неделю.</p></details>
       <details><summary>Из чего делается зефир?</summary><p>Из натурального яблочного или ягодного пюре, сахара меньше обычного. Цветы отсаживаются вручную, расцветку можно выбрать.</p></details>
       <details><summary>Бывает ли что-то в наличии на сегодня?</summary><p>Иногда да: готовые коробочки, козули и десерты Элеонора выкладывает в группе с пометкой «в наличии». Спросите в сообщениях, что есть сейчас.</p></details>
-      <details><summary>Как считается цена торта?</summary><p>По весу: медовик 1 500 ₽ за кг, Наполеон и меренговый 1 800 ₽, двухъярусный 2 500 ₽. Сложный декор, фигурки и ягоды оплачиваются отдельно.</p></details>
+      <details><summary>Как считается цена торта?</summary><p>Все торты на вес стоят 1 800 ₽ за кг, включая двухъярусные. Сложный декор, фигурки и ягоды оплачиваются отдельно.</p></details>
       <details><summary>Можно отправить козули в другой город?</summary><p>Да. Козули хранятся до года и хорошо переносят пересылку почтой. Штучный пряник в упаковке от 60 ₽, наборы в коробке с лентой от 500 ₽.</p></details>
       <details><summary>Есть доставка?</summary><p>Есть доставка по городу, стоимость зависит от района. Можно забрать самому в Варавино-Фактории, точный адрес Элеонора пришлёт при заказе.</p></details>
     </div>
@@ -369,7 +317,7 @@
   <div class="wrap contacts__in">
     <div class="contacts__txt">
       <h2 id="c-h">Контакты</h2>
-      <p class="contacts__area">Архангельск, округ Варавино-Фактория. Самовывоз по договорённости, доставка по городу.</p>
+      <p class="contacts__area">Архангельск, район Варавино-Фактория. Самовывоз по договорённости, доставка по городу.</p>
       <a class="contacts__tel" href="tel:+79532692060">+7 953 269-20-60</a>
       <div class="contacts__btns">
         <a class="btn" href="tel:+79532692060">Позвонить</a>
@@ -379,7 +327,7 @@
       <p class="contacts__fast">Отвечает обычно за 15 минут</p>
     </div>
     <div class="map">
-      <img src="img/map.webp" width="900" height="600" loading="lazy" alt="Карта округа Варавино-Фактория в Архангельске">
+      <img src="img/map.webp" width="900" height="600" loading="lazy" alt="Карта района Варавино-Фактория в Архангельске">
       <span class="pin" aria-hidden="true"></span>
       <a class="map__btn" href="https://yandex.ru/maps/?text=%D0%92%D0%B0%D1%80%D0%B0%D0%B2%D0%B8%D0%BD%D0%BE-%D0%A4%D0%B0%D0%BA%D1%82%D0%BE%D1%80%D0%B8%D1%8F%2C%20%D0%90%D1%80%D1%85%D0%B0%D0%BD%D0%B3%D0%B5%D0%BB%D1%8C%D1%81%D0%BA&amp;ll=40.6946%2C64.4994&amp;z=13" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
       <small>© участники OpenStreetMap</small>
@@ -404,6 +352,6 @@
   <button class="dlg__x" data-close aria-label="Закрыть">×</button>
 </dialog>
 
-<script src="app.js"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

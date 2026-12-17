@@ -216,13 +216,7 @@ p{margin:0}
 .kozuli .script{color:var(--gold);font-size:32px;margin-bottom:6px}
 .kozuli h2{color:#fff;margin-bottom:16px}
 .kozuli__txt>p{max-width:34em;color:#f1dccb}
-.kozuli__how{margin-top:14px;font-weight:600;color:#fff}
-.deer .glaze{margin:12px 0 16px}
 .kozuli__prices{margin-top:22px}
-.glaze{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
-.glaze button{display:flex;align-items:center;gap:8px;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.18);color:#fff;border-radius:999px;padding:7px 14px 7px 7px;font:600 14px Manrope,sans-serif;cursor:pointer}
-.glaze button::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
-.glaze button[aria-checked=true]{border-color:var(--gold);background:rgba(242,194,79,.18)}
 .kozuli__prices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
 .kozuli__prices div{border:1.5px dashed rgba(255,250,243,.45);border-radius:16px;padding:12px 14px}
 .kozuli__prices b{display:block;font-family:'Yeseva One',serif;font-weight:400;font-size:24px;color:#fff}
@@ -231,26 +225,9 @@ p{margin:0}
 .kg{display:flex;align-items:center;gap:8px;font-weight:600}
 .kg select{font:600 15px Manrope,sans-serif;padding:10px 12px;border-radius:12px;border:0;background:#fff5ea;color:var(--ginger-d)}
 .kozuli__sum{margin-top:14px;font-size:15px;color:#ffe6b0;min-height:3em}
-.deer{background:radial-gradient(circle at 50% 30%,rgba(255,231,200,.14),transparent 60%);border-radius:30px;padding:10px}
-.deer svg{width:100%;height:auto;overflow:visible}
-.dough path{fill:#b5733d;stroke:#8a4f24;stroke-width:3}
-.dough .antler{fill:none;stroke:#b5733d;stroke-width:13;stroke-linecap:round}
-.zone{cursor:pointer;--g:rgba(255,240,220,.38)}
-.zone .hit{fill:none;stroke:transparent;stroke-width:24;pointer-events:stroke}
-.zone circle.hit{fill:transparent;pointer-events:all}
-.zone .ic{fill:none;stroke:var(--g);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 6;transition:stroke .2s}
-.zone .ic.dot{fill:var(--g);stroke:none}
-.zone .ic.dots{stroke-dasharray:.1 9;stroke-width:5}
-.zone.on .ic{stroke-dasharray:none;filter:drop-shadow(0 1px 0 rgba(0,0,0,.25))}
-.zone.on .ic.dots{stroke-dasharray:.1 9}
-.zone:hover{--g:rgba(255,240,220,.75)}
-.zone.on:hover{filter:brightness(1.08)}
-.zone:focus-visible{outline:none}
-.zone:focus-visible .ic{stroke:var(--gold)}
-.deer__note{font-size:13px;color:#e0c2a8}
-.kozuli__how{margin:0 0 4px}
-.kozuli__photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.kozuli__photos img{aspect-ratio:1;object-fit:cover;border-radius:16px;border:4px solid rgba(255,250,243,.9)}
+.kozuli__photos{display:grid;min-width:0;width:100%;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.kozuli__photos img:first-child{grid-row:span 2;aspect-ratio:3/4;height:100%}
+.kozuli__photos img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;border:4px solid rgba(255,250,243,.9)}
 
 /* cakes */
 .torty__in{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
@@ -419,7 +396,7 @@ p{margin:0}
   .kozuli__txt{display:contents}
   .kozuli .script{order:-3;margin:0}
   .kozuli h2{order:-2;margin:0}
-  .deer{order:-1;margin-bottom:10px}
+  .kozuli__photos{order:-1;max-width:480px;margin:auto}
 }
 @media (max-width:640px){
   body{font-size:16px}

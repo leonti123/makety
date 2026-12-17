@@ -13,12 +13,12 @@ const ITEMS = [
   {id:'box-round', f:'box', t:'Круглая коробочка с окошком', p:'от 800 ₽', d:'Зефирные розы в круглой коробке 18 или 20 см. Цена зависит от размера.'},
   {id:'box-tulip', f:'box', t:'Тюльпаны в коробке', p:'1 200 ₽', old:'1 500 ₽', d:'Тюльпаны из яблочного или ягодного зефира. Коробочка 25 на 17 на 6 см.'},
   {id:'box-hex', f:'box', t:'Шестигранная коробка', p:'от 1 300 ₽', d:'Ассорти зефирных цветов в белой коробке с атласной лентой.'},
-  {id:'box-grib', f:'box', t:'Зефирные грибочки', p:'600 ₽', d:'25 мягких нежных грибочков в коробочке 20 на 20 см. Удивит мужчину и ребёнка, сезон грибов круглый год.'},
+  {id:'box-grib', f:'box', t:'Зефирные грибочки', p:'от 600 ₽', d:'Зефирные грибочки в подарочной коробке. На фото набор большего размера, он стоит дороже.'},
   {id:'box-mel', f:'box', t:'Зефирные мелки', p:'от 250 ₽', d:'Мелки и пластилин из зефира к 1 сентября. Ассорти мелки и пластилин 700 ₽.'},
-  {id:'tort-2yarus', f:'tort', t:'Двухъярусный торт', p:'2 500 ₽ / кг', d:'На юбилей или свадьбу. Начинка по договорённости, декор оплачивается отдельно.', hit:1},
+  {id:'tort-2yarus', f:'tort', t:'Двухъярусный торт', p:'1 800 ₽ / кг', d:'На юбилей или свадьбу. Начинка по договорённости, декор оплачивается отдельно.', hit:1},
   {id:'tort-merengue', f:'tort', t:'Меренговый торт', p:'1 800 ₽ / кг', d:'Меренговые коржи, сливочно-творожный крем, вишня, клубника или малина. Украшение зефиром или ягодами оплачивается отдельно.'},
   {id:'tort-napoleon', f:'tort', t:'Торт Наполеон', p:'1 800 ₽ / кг', d:'Классика с хрустящими коржами и нежным кремом. Элеонора советует попробовать.'},
-  {id:'tort-medovik', f:'tort', t:'Медовик по-другому', p:'1 500 ₽ / кг', d:'Медовый бисквит и крем на сметане, сливках и творожном сыре. Можно кусочками.'},
+  {id:'tort-medovik', f:'tort', t:'Медовик по-другому', p:'1 800 ₽ / кг', d:'Медовый бисквит и крем на сметане, сливках и творожном сыре. Можно кусочками.'},
   {id:'des-pot', f:'des', t:'Шоколадный горшочек', p:'360 ₽', old:'400 ₽', d:'Горшочек из молочного шоколада с бисквитом, ягодным конфи и крем-чиз, сверху зефирная фиалка. Заказ за 3–4 дня.', hit:1},
   {id:'des-bento', f:'des', t:'Муссовый бенто', p:'500 ₽', d:'Шоколадный бисквит, смородиновое конфи, сливочный мусс.'},
   {id:'des-milk', f:'des', t:'Бенто «Молочная девочка»', p:'800 ₽', d:'Маленький торт 400 г с сердечками. Подарок на один чай.'},
@@ -30,7 +30,7 @@ const ITEMS = [
   {id:'ny-snow', f:'ny', t:'Коробочка «Снежинки»', p:'700 ₽', d:'Белые и голубые зефирные снежинки в коробке с окошком и серебряной лентой.'},
   {id:'ny-assorti', f:'ny', t:'Новогоднее ассорти', p:'1 300 ₽', d:'Зефирные розы, шишки и ёлочки в шестигранной коробке с красным бантом.'},
   {id:'ny-bento', f:'ny', t:'Бенто с ёлочкой', p:'960 ₽', d:'Новогодний бенто-тортик 750 г в фирменной коробке. На корпоратив делает одинаковые и в то же время разные.'},
-  {id:'ny-trifle', f:'ny', t:'Новогодние трайфлы', p:'600 ₽', d:'Коробочка из 4 трайфлов с венком из крема и снежинкой. Цена из прошлого сезона, уточните в сообщениях.'},
+  {id:'ny-trifle', f:'ny', t:'Новогодние трайфлы', p:'220 ₽ за стаканчик', d:'Трайфлы с венком из крема и снежинкой. На фото четыре стаканчика.'},
   {id:'koz-ves', f:'koz', t:'Козули на вес', p:'1 800 ₽ / кг', d:'Северный пряник на жжёном сахаре со специями. Расписные 2 400 ₽ за кг, коробочки от 250 г.', hit:1},
   {id:'koz-box', f:'koz', t:'Козули в коробке с лентой', p:'от 500 ₽', d:'Подарочный набор расписных козуль. Хранится до года, можно отправить почтой.'},
   {id:'koz-nabor', f:'koz', t:'Наборы к празднику', p:'от 500 ₽', d:'Несколько коробок с разной росписью: олени, сердечки, снежинки.'},
@@ -45,6 +45,7 @@ const GAL = ['1155_2','1146_0','1135_0','1131_3','1123_0','1110_0','1107_1','109
 const picked = new Map();
 const fabN = $('#fabN');
 function renderPicked(){
+  if(!picked.has('koz-custom')) updateKoz();
   const box = $('#picked');
   if(!picked.size){ box.innerHTML = '<p class="picked__empty">Пока ничего не отмечено. Можно просто описать подарок в пожеланиях.</p>'; fabN.hidden = true; return; }
   box.innerHTML = '<p class="picked__h">В заявке</p>' + [...picked].map(([k,v]) => `<span class="pick">${v}<button type="button" data-rm="${k}" aria-label="Убрать ${v}">×</button></span>`).join('');
@@ -92,7 +93,7 @@ function openItem(id){
   $('#dlgBody').innerHTML = `<img src="img/c-${i.id}.webp" alt="${i.t}" width="640" height="853">
     <div class="dlg__txt"><h3>${i.t}</h3><p class="card__p"><b>${i.p}</b>${i.old?`<s>${i.old}</s>`:''}</p><p>${i.d}</p>
     <button class="btn" data-add="${i.id}" data-close>${picked.has(i.id)?'Убрать из заявки':'Добавить в заявку'}</button>
-    <p class="dlg__hint">Точную цену Элеонора назовёт после уточнения размера и цветов.</p></div>`;
+    <p class="dlg__hint">Точную цену Элеонора назовёт после уточнения деталей заказа.</p></div>`;
   dlg.showModal();
 }
 document.addEventListener('click', e => {
@@ -112,34 +113,22 @@ function renderGal(){
 }
 $('#more').onclick = () => { shown += 12; renderGal(); };
 
-/* kozulya painter */
-let glaze = {c:'#fffaf3', n:'белая'};
-const painted = new Map();
-$('#glaze').onclick = e => {
-  const b = e.target.closest('[data-c]'); if(!b) return;
-  glaze = {c:b.dataset.c, n:b.dataset.n};
-  document.querySelectorAll('#glaze [data-c]').forEach(x => x.setAttribute('aria-checked', x===b));
-};
-function kozSummary(){
-  if(!painted.size) return 'Пока не расписано. Нажмите на рога, ошейник или узор на спине.';
-  return 'Эскиз: ' + [...painted].map(([z,n]) => `${z}: ${n}`).join(', ') + '.';
+/* Козули на вес */
+const kind = $('#kozKind'), weight = $('#kozKg');
+function kozTotal(){
+  const price = kind.selectedIndex ? 2400 : 1800;
+  return rub(price * Number(weight.value));
 }
-function paint(g){
-  const z = g.dataset.z;
-  if(painted.get(z)===glaze.n){ painted.delete(z); g.style.removeProperty('--g'); g.classList.remove('on'); }
-  else { painted.set(z, glaze.n); g.style.setProperty('--g', glaze.c); g.classList.add('on'); }
-  $('#kozSum').textContent = kozSummary();
+function updateKoz(){
+  $('#kozSum').textContent = 'Итого ' + kozTotal();
 }
-document.querySelectorAll('#deer .zone').forEach(g => {
-  g.addEventListener('click', () => paint(g));
-  g.addEventListener('keydown', e => { if(e.key==='Enter'||e.key===' '){ e.preventDefault(); paint(g); } });
-});
-$('#kozReset').onclick = () => { painted.clear(); document.querySelectorAll('#deer .zone').forEach(g => { g.classList.remove('on'); g.style.removeProperty('--g'); }); $('#kozSum').textContent = kozSummary(); };
+kind.onchange = weight.onchange = updateKoz;
+updateKoz();
 $('#kozAdd').onclick = () => {
-  const kg = $('#kozKg').selectedOptions[0].textContent;
-  const txt = painted.size ? `Козули расписные ${kg}, 2 400 ₽ / кг (${[...painted].map(([z,n]) => z+': '+n).join(', ')})` : `Козули без росписи ${kg}, 1 800 ₽ / кг`;
-  picked.set('koz-custom', txt); renderPicked();
-  $('#kozSum').textContent = 'Добавлено в заявку. ' + kozSummary();
+  const txt = 'Козули ' + kind.value.toLowerCase() + ' ' + weight.selectedOptions[0].textContent + ', ' + kozTotal();
+  picked.set('koz-custom', txt);
+  renderPicked();
+  $('#kozSum').textContent = 'В заявке · ' + txt;
 };
 
 /* cake calculator */
