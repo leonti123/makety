@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Давай Мебель — кухни и шкафы на заказ в Красноярске</title>
 <link rel="preload" href="fonts/manrope-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2"><script defer src="app.js?v=2"></script>
 </head><body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -14,7 +14,7 @@
 </defs></svg>
 <header><div class="wrap">
 <a class="brand" href="#home"><svg><use href="#logo"/></svg>Давай Мебель</a>
-<nav><a href="#projects">Проекты</a><a href="#about">О нас</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+<nav><a href="#projects">Проекты</a><a href="#prices">Цены</a><a href="#about">О нас</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
 <a class="tel" href="tel:+79029249514" aria-label="Позвонить Ивану"><svg><use href="#phone"/></svg><span>+7 902 924-95-14</span></a>
 <a class="talk" href="#request">Обсудить проект<svg><use href="#arrow"/></svg></a>
 <button id="menu" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg></button>
@@ -23,7 +23,7 @@
 <section class="hero"><div class="wrap">
 <div class="intro"><div class="city"><svg><use href="#pin"/></svg>Красноярск и край</div>
 <h1>Кухни и шкафы<br><span>на заказ<svg viewBox="0 0 300 18" preserveAspectRatio="none"><path d="M2 9h296M8 1v16M292 1v16M2 15 14 3M286 15l12-12"/></svg></span></h1>
-<p>Спроектируем мебель под ваши размеры, изготовим в своей мастерской и установим с подключением техники.</p>
+<p>Обставим одну комнату или всю квартиру. Сделаем мебель по вашим размерам, установим и подключим технику.</p>
 <div class="actions"><a class="btn" href="#request">Узнать стоимость <svg><use href="#arrow"/></svg></a><a href="#projects">Наши работы <svg class="down"><use href="#arrow"/></svg></a></div>
 </div>
 <div class="scene">
@@ -40,19 +40,29 @@
 <div><svg viewBox="0 0 40 40"><path d="M7 31H2V7h22v24H15m9-17h8l6 9v8h-4m-10 0h2m1-17v9h11"/><circle cx="11" cy="31" r="4"/><circle cx="30" cy="31" r="4"/></svg>Доставка<br>и монтаж</div>
 </div>
 <section class="wrap block" id="projects"><div class="title"><h2>Проекты у заказчиков</h2><div id="filters"></div></div>
-<div class="cards"></div>
+<div class="cards"></div><button id="more" class="talk"></button>
+</section>
+<section id="prices"><div class="wrap block">
+<h2>Сколько стоит мебель</h2>
+<p>Примеры из нашего каталога ВК. Выберите мебель, которая вам нравится, и укажите свои размеры для расчёта.</p>
+<div id="kinds"></div><div id="offers"></div>
+</div>
 </section>
 <section class="wrap split" id="about">
 <img src="img/5370-0.webp" alt="Иван с заказчиками на новой кухне">
 <div><h2>Меня зовут Иван</h2><p>Я сам приезжаю на замер. На месте обсудим, куда поставить технику, как откроются дверцы и где удобнее хранить вещи.</p>
 <details open><summary>Что подготовить к расчёту?</summary>Для начала хватит примерной длины стен. Если размеров пока нет, выберите похожий проект и расскажите, что хотите изменить.</details>
-<details><summary>Сколько стоит мебель?</summary>В каталоге ВК есть кухни от 98 000 ₽ и шкафы от 23 000 ₽. Стоимость вашего проекта зависит от размеров, материалов, наполнения и фурнитуры.</details>
+<details><summary>Сколько стоит мебель?</summary>В каталоге ВК есть кухни от 89 000 ₽ и шкафы от 19 000 ₽. Стоимость вашего проекта зависит от размеров, материалов, наполнения и фурнитуры.</details>
 <details><summary>Как проходит заказ?</summary>Дизайнер подготовит бесплатный 3D-проект. Согласуем детали, стоимость и сроки в договоре. Изготовим мебель, доставим, установим и подключим технику. На все изделия даём гарантию.</details>
 </div></section>
-<section id="reviews" class="wrap block"><div><h2>Отзывы</h2><a href="https://vk.ru/reviews-73446024" target="_blank" rel="noopener">Все отзывы в ВК ↗</a></div>
-<blockquote>«Ребята молодцы, минусов нет, одни плюсы. Цены разумные. Материалы хорошие. По срокам всё чётко, день в день»<cite>Роман · отзыв в ВК</cite></blockquote></section>
+<section id="reviews" class="wrap block"><div><h2>Отзывы заказчиков</h2><a href="https://vk.ru/reviews-73446024" target="_blank" rel="noopener">Отзывы в ВК ↗</a></div>
+<div class="voices">
+<blockquote>«Заключив договор с Давай Мебель, мне больше не пришлось беспокоиться ни о чём! Я не искала раковину, фурнитуру и пр.»<cite>Надежда · 25 января 2021</cite></blockquote>
+<blockquote>«Очень удобная кухня, в ней очень много шкафов и полочек, куда поместится все наше богатство»<cite>Юля · 6 февраля 2024</cite></blockquote>
+<blockquote>«Если есть вопросы, всегда подскажут, расскажут, вместе находите правильное решение, а это на мой взгляд важно»<cite>Роман · 28 февраля 2024</cite></blockquote>
+</div></section>
 <section id="request"><div class="wrap order">
-<div><h2>Обсудим вашу мебель?</h2><p>Выберите похожий проект или опишите идею. Если уже знаете размеры, укажите их на схеме.</p>
+<div><h2>Обсудим вашу мебель?</h2><p>Выберите похожий проект или опишите идею. Если знаете размеры, укажите их в карточке мебели.</p>
 <div id="chosen"></div></div>
 <form novalidate><div class="pair"><label>Ваше имя<input name="name" autocomplete="given-name" maxlength="60" required></label><label>Телефон<input type="tel" placeholder="+7" name="phone" autocomplete="tel" required maxlength="20"></label></div>
 <label>Что хотите сделать?<textarea name="comment" rows="3" maxlength="500" placeholder="Например, угловую кухню с местом под посудомойку"></textarea></label>
