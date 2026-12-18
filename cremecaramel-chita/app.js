@@ -49,6 +49,11 @@ function renderMenu(){
  $('#menuBox').querySelector('[data-cat]').onclick=e=>showCat(e.currentTarget.dataset.cat)
 }
 renderMenu()
+$('#fillings a[href="#shop"]').onclick=()=>{
+ category='biscuit'
+ renderMenu()
+ $('#tabs').scrollLeft=0
+}
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close())
 const toggleMenu=open=>{$('#menu').classList.toggle('open',open);$('#burger').setAttribute('aria-expanded',open)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)})
