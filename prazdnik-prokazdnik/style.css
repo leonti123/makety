@@ -388,7 +388,7 @@ legend,.chosen-h,.quick-h{font-weight:600;font-size:14px;color:var(--deep);margi
 .del-in{display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:center}
 .del-text>p{margin:16px 0 20px;color:var(--muted)}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}
-.facts div{background:var(--pearl);border-radius:14px;padding:12px 14px}
+.facts div{background:var(--pearl);border-radius:14px;padding:12px 14px}.facts .wide{grid-column:1/-1}
 .facts dt{font-size:12.8px;color:var(--muted)}
 .facts dd{margin:2px 0 0;font-weight:600;color:var(--deep);line-height:1.35}
 .contacts{display:flex;flex-direction:column;gap:8px}
