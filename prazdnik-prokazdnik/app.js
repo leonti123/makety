@@ -247,7 +247,7 @@ form.onsubmit=async e=>{
   const r=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:AbortSignal.timeout(60000)});
   if(!r.ok||!(await r.json()).ok)throw Error();
   form.reset();$('#fdate').value=$('#pdate').value;$('#ftime').value=$('#ptime').value;
-  statusBox.textContent='Спасибо, заявка принята! Ульяна или Елена скоро свяжутся с вами.';
+  statusBox.textContent='Спасибо, заявка принята! Ульяна скоро свяжется с вами.';
  }catch{
   statusBox.innerHTML='Не получилось отправить заявку. Данные остались в форме. <a href="tel:+79128719419">Позвоните Ульяне</a> или <a href="https://vk.ru/im?sel=-208532951" target="_blank" rel="noopener">напишите во ВКонтакте</a>.';
  }finally{form.inert=false;send.disabled=false}
