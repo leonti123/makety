@@ -41,7 +41,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.14;letter-spacin
 .burger i{display:block;width:20px;height:2px;background:var(--ivory);border-radius:2px}
 
 /* горошек-мотив */
-.dots-bg{position:absolute;inset:0;background:url(img/dots.svg);pointer-events:none;mask-image:linear-gradient(90deg,#000, #0005 17%,#0005 41%,#000 60%)}
+.dots-bg{position:absolute;inset:0;background:url(img/dots.svg?v=1912) 0 0/412px 600px;pointer-events:none}
 
 /* hero */
 .hero{position:relative;background:var(--ink);color:var(--ivory);overflow:hidden}
@@ -301,7 +301,7 @@ dialog::backdrop{background:rgba(46,40,35,.7);backdrop-filter:blur(3px)}
   .bubbles{max-width:380px;margin:0 auto;aspect-ratio:1.38}
   .b-main{width:60%}
   .b-2{width:34%}
-  .dots-bg{background-size:320px auto;mask-image:linear-gradient(#0005 35%,#000 58%,#0006)}
+
   .hero-cta{order:1}
   .hero-in .lead{order:2;text-wrap:pretty}
   .perks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
