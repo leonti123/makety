@@ -24,14 +24,16 @@ const MENU=[
   ['Смородина','Меренговый рулет со смородиной',2100],['Малина','Меренговый рулет с малиной',2100],['Вишня','Меренговый рулет с вишней',2100],['Фисташка-малина','Меренговый рулет с фисташкой и малиной',2350]]},
  {id:'cup',name:'Капкейки',short:'Капкейки',pic:'cup2',works:['457243955','457243177','457242516','457242515','457242220','457241865'],unit:'pc',min:6,album:'280302544',items:[
   ['Ванильные с ягодной начинкой','',220],['Красный бархат с вишней','',250],['Апельсиновые','',230],['Шоколадные с карамелью','',250]]},
- {id:'gift',name:'Подарочный набор',short:'Подарочный набор',pic:'cat/457243121',unit:'',album:'283421800',works:['457243121','457242855','457242854','457242603','457242513','457242512'],items:[
+ {id:'gift',name:'Подарочный набор',short:'Подарочный набор',pic:'gift-sets',unit:'',album:'283421800',works:['max-g3','max-g1','457243121','457242855','457242854','457242603'],items:[
   ['Подарочный набор десертов','Макарон, конфеты, капкейки и другие десерты в одной коробке, состав по согласованию с Ириной',0],['Подарочный набор конфет','Коробка с девятью конфетами и батончиком ручной росписи',1700]]},
  {id:'glass',name:'Торт в стакане',short:'Торт в стакане',pic:'cat/457241692',unit:'pc',min:1,album:'280302544',works:['457241695','457241693','457241692','457241691','457241517','457243176'],items:[
   ['Торт в стакане 200 мл','',300],['Торт в стакане 300 мл','',350]]},
- {id:'cheese',name:'Чизкейк',short:'Чизкейк',pic:'cat/457243355',unit:'',album:'291395714',works:['457243356','457243355','457242142','457242083','457241147','457241146'],items:[
-  ['Чизкейк','Вкус и размер Ирина подберёт под ваш праздник',0]]},
+ {id:'cheese',name:'Чизкейк',short:'Чизкейк',pic:'cat/457243355',unit:'size',sizes:[['Маленький 14 см',2000],['Средний 16 см',2500],['Большой 18 см',3000]],album:'291395714',works:['457243356','457243355','457242142','457242083','457241147','457241146'],note:'Маленький 14 см от 2 000 ₽, средний 16 см от 2 500 ₽, большой 18 см от 3 000 ₽.',items:[
+  ['Классический','',2000,0,0,'от '],['Апельсиновый','',2000,0,0,'от '],['Фисташка-малина','',2000,0,0,'от '],['Сникерс','',2000,0,0,'от '],['Кокос-вишня','',2000,0,0,'от '],['Черника-шоколад','',2000,0,0,'от '],['Орео','',2000,0,0,'от ']]},
  {id:'zefir',name:'Зефир',short:'Зефир',pic:'cat/457242579',unit:'',album:'284847476',works:['457242579','457242493','457240496','457240495','457240494','457239918'],items:[
-  ['Зефир','Вкусы и количество по согласованию с Ириной',0]]}
+  ['Зефир','Вкусы и количество по согласованию с Ириной',0]]},
+ {id:'other',name:'Другие десерты',short:'Другие десерты',pic:'eskimo',unit:'',album:'280302544',works:['max-eskimo','457243389','457243388','457243390','457242136','457243954'],items:[
+  ['Пирожное эскимо','Пирожное на палочке в шоколадной глазури с росписью',0]]}
 ]
 const form=$('#request'), fields=form.elements, product=fields.product
 const flavours=['Лесные ягоды','Кофе-карамель','Клубника со сливками']
@@ -102,6 +104,9 @@ function sizes(){
  if(c.unit==='kg'){
   $('#sizeLabel').textContent='Вес, кг'
   for(const k of [1,1.5,2,2.5,3,3.5,4,5,6])if(k>=(x[3]||1))s.add(new Option(String(k).replace('.',',')+' кг',k))
+ }else if(c.unit==='size'){
+  $('#sizeLabel').textContent='Размер'
+  for(const [t,p] of c.sizes)s.add(new Option(t+' · от '+rub(p),p))
  }else{
   $('#sizeLabel').textContent=c.id==='roll'?'Сколько рулетов':'Сколько штук'
   const base=x[3]||c.min||1
@@ -122,6 +127,7 @@ function estimate(){
  const c=cur();if(!c||!c.unit)return ''
  const x=c.items[+fields.filling.value||0];if(!x[2])return ''
  const n=+fields.size.value
+ if(c.unit==='size')return x[0]+', '+c.sizes.find(z=>z[1]===n)[0].toLowerCase()+' ≈ от '+rub(n)
  return x[0]+', '+fields.size.selectedOptions[0].text+(c.unit==='kg'?'':' шт.')+' ≈ '+rub(Math.round(x[2]*n))+(c.unit==='kg'?' без декора':'')
 }
 let amounts=[0,0,0]
@@ -161,7 +167,7 @@ form.onsubmit=async e=>{
  if(!/^[78]\d{10}$/.test(phone)){status.textContent='Укажите 11 цифр номера, начиная с 7 или 8.';fields.phone.focus();return}
  if(data.get('name').trim().length<2){status.textContent='Укажите имя.';fields.name.focus();return}
  const c0=cur(), it0=c0&&!$('#itemBox').hidden?c0.items[+fields.filling.value||0][0]:''
- const details=['Макет cremecaramel-chita',product.selectedOptions[0].text,estimate()||it0,product.value==='tube'?composition()+' (800 ₽)':'',product.value==='photo'&&picked?picked.name+', фото https://vk.ru/photo-203485170_'+picked.pid:'',data.get('date'),data.get('how')].filter(Boolean).join(', ')
+ const details=['Макет cremecaramel-chita',product.selectedOptions[0].text,estimate()||it0,product.value==='tube'?composition()+' (800 ₽)':'',product.value==='photo'&&picked?picked.name+', фото '+(picked.pid.startsWith('max-')?'с сайта img/cat/'+picked.pid+'.webp':'https://vk.ru/photo-203485170_'+picked.pid):'',data.get('date'),data.get('how')].filter(Boolean).join(', ')
  const payload={site:location.hostname,name:data.get('name').trim(),phone:data.get('phone'),comment:data.get('comment').replace(/\s+/g,' ').trim(),details,website:data.get('website')}
  send.disabled=true;send.textContent='Отправляем…';status.textContent=''
  try{
