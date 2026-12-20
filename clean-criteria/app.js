@@ -1,4 +1,8 @@
 (() => {
+  function selection(text=''){
+    const box=document.querySelector('.chosen');
+    box.textContent=text;box.hidden=!text;
+  }
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const fmt = n => n.toLocaleString('ru-RU').replace(/ /g, ' ');
   const C = {r: 'var(--r)', y: 'var(--y)', g: 'var(--g)', b: 'var(--b)'};
@@ -13,7 +17,7 @@
 
   /* ---------- services ---------- */
   const SVC = [
-    {t: 'Регулярная уборка', p: 80, u: '₽/м²', c: 'b', hit: 'Чаще всего заказывают', calc: 'reg',
+    {t: 'Регулярная уборка', p: 80, u: '₽/м²', c: 'b', calc: 'reg',
       li: ['Пыль на открытых поверхностях', 'Полы, зеркала, сантехника', 'Кухня снаружи, вынос мусора']},
     {t: 'Генеральная лайт', p: 150, u: '₽/м²', c: 'g', calc: 'lite',
       li: ['42 пункта чек-листа', 'Кухня и санузел снаружи, швы, налёт', 'Фото- и видеоотчёт']},
@@ -158,14 +162,19 @@
     new IntersectionObserver(es => { es.forEach(e => { if (e.target.id === 'calcRes') resIn = e.isIntersecting; else formIn = e.isIntersecting; }); upd(); }).observe($('.calc__form'));
     new IntersectionObserver(es => { es.forEach(e => { resIn = e.isIntersecting; }); upd(); }).observe($('#calcRes'));
   }
-  $('#toForm').addEventListener('click', () => {
+  const day=$('#form').elements.day;
+  day.min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+  $('#kind').onchange=()=>selection();
+  $('#farea').oninput=()=>selection();
+  $('#toForm').addEventListener('click', e => {
+    if (!area.value || !area.checkValidity()){e.preventDefault();area.value=area.value||'';area.required=true;area.reportValidity();return;}
     const r = calc();
     $('#kind').value = r.t.k; $('#farea').value = r.a;
-    $('#comment').value = `Расчёт на сайте: ${r.lines.map(l => l[0]).join(', ')}. Итого от ${fmt(r.sum)} ₽`;
+    selection(`Расчёт: ${r.lines.map(l => l[0]).join(', ')}. Итого от ${fmt(r.sum)} ₽`);
   });
 
-  function pickKind(k) { if (k) $('#kind').value = k; $('#zayavka').scrollIntoView(); }
-  $$('[data-pick]').forEach(a => a.addEventListener('click', () => { $('#kind').value = a.dataset.pick; }));
+  function pickKind(k) { selection(); if (k) $('#kind').value = k; $('#zayavka').scrollIntoView(); }
+  $$('[data-pick]').forEach(a => a.addEventListener('click', () => { selection(); $('#kind').value = a.dataset.pick; }));
 
   /* ---------- hero report animation (one moment on load) ---------- */
   const items = $$('#actList li'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -198,17 +207,19 @@
   const form = $('#form'), err = $('#err'), btn = $('#submit');
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (btn.disabled || btn.hidden) return;
     const f = form.elements;
     if (f.name.value.trim().length < 2) return err.textContent = 'Укажите имя';
     if (f.phone.value.replace(/\D/g, '').length !== 11) return err.textContent = 'Проверьте номер телефона';
     if (!f.consent.checked) return err.textContent = 'Отметьте согласие на обработку данных';
     err.textContent = ''; $('#fallback').hidden = true;
-    const details = ['Макет clean-criteria', `Услуга: ${f.kind.value}`, f.area.value.trim() && `Площадь: ${f.area.value.trim()} м²`, f.where.value.trim() && `Район: ${f.where.value.trim()}`, `Связь: ${f.via.value}`].filter(Boolean).join(', ');
+    if(!f.area.checkValidity() || !day.checkValidity()) return err.textContent='Проверьте площадь и дату';
+    const details = ['Макет clean-criteria',day.value && 'Дата: '+day.value, `Услуга: ${f.kind.value}`, f.area.value.trim() && `Площадь: ${f.area.value.trim()} м²`, f.where.value.trim() && `Район: ${f.where.value.trim()}`, `Связь: ${f.via.value}`, $('.chosen').textContent].filter(Boolean).join(', ');
     btn.disabled = true; btn.textContent = 'Отправляем...';
     let sent = false;
     try {
       const res = await fetch(LEAD_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, signal: AbortSignal.timeout(20000),
-        body: JSON.stringify({site: location.hostname, name: f.name.value.trim(), phone: f.phone.value, details, comment: f.comment.value.trim(), website: f.website.value})});
+        body: JSON.stringify({site: location.hostname, name: f.name.value.trim(), phone: f.phone.value, details, comment: f.comment.value.trim().replace(/\s+/g,' '), website: f.website.value})});
       sent = (await res.json()).ok === true;
     } catch (x) {}
     btn.disabled = false; btn.textContent = 'Отправить заявку';

@@ -8,8 +8,8 @@
 <meta name="description" content="Уборка квартир, домов и офисов по чек-листу из 42–61 пункта. Генеральная, регулярная, после ремонта, мойка окон и мойка под давлением. СПб, ЛО, Гатчина.">
 <link rel="preload" href="fonts/geologica-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geologica-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/faces.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fonts/faces.css?v=2012">
+<link rel="stylesheet" href="style.css?v=2012">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112'%3E%3Cpath d='M50 4C40 18 12 48 12 72a38 38 0 0 0 76 0C88 48 60 18 50 4Z' fill='%23EAF2F8' stroke='%2318283A' stroke-width='7'/%3E%3Cpath d='M36 52v40M64 52 40 72l24 20' fill='none' stroke='%2318283A' stroke-width='11'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -37,7 +37,7 @@
   </defs>
 </svg>
 
-<div class="demo">Макет сайта для группы «Критерий чистоты». Заявки с формы приходят в тестовый чат</div>
+<div class="demo">Демо · Тестовые заявки получает разработчик</div>
 
 <header class="top" id="top">
   <div class="wrap top__in">
@@ -53,7 +53,7 @@
       <a href="#zona">Зона выезда</a>
       <a href="#voprosy">Вопросы</a>
     </nav>
-    <a class="top__tel" href="tel:+79936451753"><svg><use href="#i-phone"/></svg><span>+7 993 645-17-53</span></a>
+    <a class="top__tel" aria-label="Позвонить" href="tel:+79936451753"><svg><use href="#i-phone"/></svg><span>+7 993 645-17-53</span></a>
     <a class="btn btn--sm top__cta" href="#zayavka">Заказать уборку</a>
     <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   </div>
@@ -83,18 +83,18 @@
   </svg>
   <div class="wrap hero__grid">
     <div class="hero__text">
-      <p class="hero__where"><svg><use href="#i-pin"/></svg>Санкт-Петербург, Ленинградская область, Гатчина</p>
-      <h1>Уборка по <span class="nw">чек-листу,</span> а не на глаз</h1>
-      <p class="hero__lead">Квартиры, дома и офисы. Генеральная, регулярная и после ремонта. По каждому пункту чек-листа присылаем фото- и видеоотчёт, вы видите, что сделано.</p>
+      <p class="hero__where"><svg><use href="#i-pin"/></svg>Петербург, Гатчина и область</p>
+      <h1>Уборка по <span class="nw">чек-листу</span> с фотоотчётом</h1>
+      <p class="hero__lead">От кухонных фасадов до швов в ванной. Выберите комнаты и сравните, что входит в два варианта генеральной уборки.</p>
       <div class="hero__btns">
         <a class="btn btn--sun" href="#raschet">Рассчитать уборку</a>
-        <a class="btn btn--glass" href="tel:+79936451753"><svg><use href="#i-phone"/></svg>Позвонить</a>
+        <a class="btn btn--glass" href="#chek-list">Чек-лист</a>
       </div>
       <ul class="chips">
         <li><b>от 80 ₽</b> за м² регулярная уборка</li>
         <li><b>42–61</b> пункт в чек-листе</li>
         <li><b>4 цвета</b> маркировки инвентаря</li>
-        <li><b>−20%</b> первым 10 клиентам</li>
+        <li><b>от 350 ₽</b> за м² мойки окон</li>
       </ul>
     </div>
 
@@ -103,7 +103,7 @@
       <div class="act__card">
         <div class="act__head">
           <div>
-            <p class="act__ttl">Отчёт об уборке</p>
+            <p class="act__ttl">Пример отчёта</p>
             <p class="act__sub">Генеральная лайт, квартира 54 м²</p>
           </div>
           <span class="act__count"><b id="actN">0</b>/42</span>
@@ -210,7 +210,7 @@
   <div class="wrap">
     <div class="sec__head">
       <h2><i class="dots" aria-hidden="true"></i>Расчёт стоимости</h2>
-      <p>Ориентировочная цена по прайсу. Окончательную назовём после фото, обычно она совпадает.</p>
+      <p>Ориентировочная цена по прайсу. Окончательную назовём после фото, когда оценим объём работы.</p>
     </div>
     <div class="calc">
       <div class="calc__form">
@@ -221,7 +221,7 @@
           <label for="area">Площадь, м²</label>
           <div class="area">
             <input type="range" id="areaR" min="15" max="250" value="54" aria-label="Площадь ползунком">
-            <input type="number" id="area" min="5" max="2000" value="54" inputmode="numeric">
+            <input type="number" id="area" aria-label="Площадь в квадратных метрах" min="5" max="2000" value="54" inputmode="numeric">
           </div>
         </div>
         <fieldset class="calc__add">
@@ -233,8 +233,8 @@
         <p class="calc__lbl">Ориентировочно</p>
         <p class="calc__sum"><span>от</span> <b id="sum">0</b> ₽</p>
         <ul class="calc__lines" id="lines"></ul>
-        <p class="calc__promo">Первым 10 клиентам скидка 20%. Напишите слово «Чистота» в сообщения группы</p>
-        <a class="btn btn--light btn--block" href="#zayavka" id="toForm">Отправить расчёт и выбрать дату</a>
+        <p class="calc__promo">Предварительный расчёт. Уточним объём работ и согласуем стоимость перед выездом.</p>
+        <a class="btn btn--light btn--block" href="#zayavka" id="toForm">Перенести расчёт в заявку</a>
       </div>
     </div>
   </div>
@@ -366,7 +366,7 @@
         <span class="post__art post__art--start" aria-hidden="true"><svg viewBox="0 0 160 90"><text x="80" y="58" text-anchor="middle" font-size="40" font-weight="800" fill="#fff" font-family="Geologica,sans-serif">−20%</text></svg></span>
         <span class="post__date">5 октября</span>
         <b>Мы запустили клининг</b>
-        <span>Первым десяти клиентам скидка 20% на любую уборку, напишите «Чистота» в сообщения группы.</span>
+        <span>При запуске предлагали скидку первым десяти клиентам. Уточните, действует ли акция сейчас.</span>
       </a>
     </div>
   </div>
@@ -383,10 +383,10 @@
         <li><a href="https://vk.me/clean_criteria" target="_blank" rel="noopener"><svg><use href="#i-vk"/></svg><span>Сообщения группы ВК<small>vk.ru/clean_criteria</small></span></a></li>
         <li><a href="mailto:clean-criterion@yandex.ru"><svg><use href="#i-mail"/></svg><span>clean-criterion@yandex.ru<small>для офисов и счетов</small></span></a></li>
       </ul>
-      <div class="promo"><svg><use href="#i-tags"/></svg><p><b>Скидка 20% на первую уборку</b>первым десяти клиентам. Напишите «Чистота» в сообщения группы</p></div>
+
     </div>
 
-    <form class="fl" id="form" novalidate>
+    <form class="fl" id="form" novalidate><div class="chosen" hidden></div>
       <div class="fl__row">
         <label>Имя<input name="name" autocomplete="name" required></label>
         <label>Телефон<input name="phone" id="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></label>
@@ -397,7 +397,7 @@
         </select>
       </label>
       <div class="fl__row">
-        <label>Площадь, м²<input name="area" id="farea" inputmode="numeric" placeholder="54"></label>
+        <label>Площадь, м²<input name="area" type="number" min="1" max="2000" id="farea" inputmode="numeric" placeholder="54"></label>
         <label>Город или район<input name="where" placeholder="Гатчина, Пушкин, Невский р-н"></label>
       </div>
       <div class="fl__via">
@@ -409,12 +409,13 @@
           <label><input type="radio" name="via" value="MAX"><span>MAX</span></label>
         </div>
       </div>
+      <label>Желаемая дата<input name="day" type="date"></label>
       <label>Комментарий<textarea name="comment" id="comment" rows="3" placeholder="Например: 2 окна, духовка, нужна уборка в субботу"></textarea></label>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="consent"><input type="checkbox" name="consent" checked><span>Согласен на обработку персональных данных для ответа на заявку</span></label>
       <button class="btn btn--block" id="submit" type="submit">Отправить заявку</button>
       <p class="fl__err" id="err" role="alert"></p>
-      <p class="fl__ok" id="sent" hidden>Спасибо, заявка принята! Перезвоним в ближайшее время.</p>
+      <p class="fl__ok" id="sent" hidden>Спасибо, заявка принята! Тест отправлен разработчику.</p>
       <p class="fl__fail" id="fallback" hidden>Не получилось отправить. Напишите нам в <a href="https://vk.me/clean_criteria" target="_blank" rel="noopener">сообщения группы</a> или позвоните <a href="tel:+79936451753">+7 993 645-17-53</a>.</p>
     </form>
   </div>
@@ -431,6 +432,6 @@
 
 <a class="calc-float" id="calcFloat" href="#calcRes"><span>Итого</span> от <b id="sumF">0</b> ₽</a>
 <a class="fab" href="tel:+79936451753" aria-label="Позвонить"><svg><use href="#i-phone"/></svg></a>
-<script src="app.js"></script>
+<script src="app.js?v=2012"></script>
 </body>
 </html>

@@ -1,4 +1,8 @@
 (() => {
+  function selection(text=''){
+    const box=document.querySelector('.chosen');
+    box.textContent=text;box.hidden=!text;
+  }
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const D = window.DATA;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -10,6 +14,7 @@
   });
   nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
 
+  document.addEventListener('keydown',e=>{if(e.key==='Escape' && nav.classList.contains('open')){burger.click();burger.focus()}});
   /* services */
   $('#svcGrid').innerHTML = D.services.map(s => `
     <button class="card" type="button" data-svc="${s.id}">
@@ -46,8 +51,9 @@
   let tx = 0; const gal = $('.dlg__gal');
   gal.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive: true});
   gal.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1)); });
-  $('#dlgOrder').addEventListener('click', () => { dlg.close(); if (ctx && ctx.what) setWhat(ctx.what); });
+  $('#dlgOrder').addEventListener('click', () => { dlg.close(); if (ctx){setWhat(ctx.what || 'Пока не знаю, нужна консультация');selection('Пример: '+ctx.title+' · фото '+(cur+1));} });
 
+  $('#form').elements.what.onchange=()=>selection();
   const WHAT = {classic: 'Матовый или сатиновый потолок', shadow: 'Теневой профиль', float: 'Парящий потолок', lines: 'Световые линии', track: 'Магнитные треки', curtain: 'Скрытый карниз или ниша', bath: 'Потолок в ванной', house: 'Загородный дом'};
   const setWhat = v => { const sel = $('#form').elements.what; [...sel.options].forEach(o => { if (o.text === v) sel.value = v; }); };
   document.addEventListener('click', e => {
@@ -177,7 +183,7 @@
   draw();
   $('#sceneSend').addEventListener('click', () => {
     const f = $('#form').elements;
-    f.comment.value = 'Хочу так: ' + st.items.join(', ').toLowerCase().replace('eurokraab', 'EuroKRAAB');
+    selection('Выбранный вариант: '+st.items.join(', '));
     setWhat(st.lines !== 'none' ? 'Световые линии' : st.edge === 'float' ? 'Парящий потолок' : st.edge === 'shadow' ? 'Теневой профиль' : st.track ? 'Магнитные треки' : 'Матовый или сатиновый потолок');
   });
 
@@ -199,17 +205,18 @@
   const form = $('#form'), err = $('#err'), btn = $('#submit');
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (btn.disabled || btn.hidden) return;
     const f = form.elements;
     if (f.name.value.trim().length < 2) return err.textContent = 'Укажите имя';
     if (f.phone.value.replace(/\D/g, '').length !== 11) return err.textContent = 'Проверьте номер телефона';
     if (!f.consent.checked) return err.textContent = 'Отметьте согласие на обработку данных';
     err.textContent = ''; $('#fallback').hidden = true;
-    const details = ['Макет everest-potolki', `Что: ${f.what.value}`, f.where.value.trim() && `Где: ${f.where.value.trim()}`, `Связь: ${f.via.value}`].filter(Boolean).join(', ');
+    const details = ['Макет everest-potolki', `Что: ${f.what.value}`, f.where.value.trim() && `Где: ${f.where.value.trim()}`, `Связь: ${f.via.value}`, $('.chosen').textContent].filter(Boolean).join(', ');
     btn.disabled = true; btn.textContent = 'Отправляем...';
     let ok = false;
     try {
       const res = await fetch(LEAD_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, signal: AbortSignal.timeout(20000),
-        body: JSON.stringify({site: location.hostname, name: f.name.value.trim(), phone: f.phone.value, details, comment: f.comment.value.trim(), website: f.website.value})});
+        body: JSON.stringify({site: location.hostname, name: f.name.value.trim(), phone: f.phone.value, details, comment: f.comment.value.trim().replace(/\s+/g,' '), website: f.website.value})});
       ok = (await res.json()).ok === true;
     } catch (x) {}
     btn.disabled = false; btn.textContent = 'Отправить заявку';

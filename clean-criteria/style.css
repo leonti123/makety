@@ -427,3 +427,24 @@ li.done .box svg{opacity:1;transform:none}
   *,*::before,*::after{transition:none!important;animation:none!important}
   html{scroll-behavior:auto}
 }
+
+  .chosen{padding:14px 16px;border:1px solid currentColor;border-radius:12px;font-size:15px;line-height:1.5;overflow-wrap:anywhere;grid-column:1/-1}
+  .chosen[hidden]{display:none}
+  .hero .chips{box-shadow:none}
+  @media(max-width:970px){.hero .chips{display:none}.hero{padding:28px 0 36px}.hero__btns{gap:10px}.hero__where{margin-bottom:13px}.hero__lead{margin:14px 0 18px;font-size:16px}}
+
+.hero h1{max-width:15ch;font-size:clamp(36px,4.4vw,61px)}
+.hero .chips{display:flex;flex-wrap:wrap;gap:20px 30px}
+.hero .chips li{padding:0;background:none;border:0;backdrop-filter:none}
+.hero .chips li:last-child{display:none}
+.act__card{max-width:450px}
+@media(max-width:970px){.hero .chips{display:none}.hero__grid{gap:20px}.hero h1{font-size:clamp(30px,8.8vw,42px)}.hero__btns .btn{padding-inline:13px;font-size:14px;min-height:48px}.act{padding:6px 0}.act__card{padding:16px}.act__drop{display:none}.act__list li{font-size:13px}.act__legend{margin-top:12px}.act__list{margin:8px 0}.fab{display:none}}
+
+.calc,.calc__form,.calc fieldset,.area input,.calc__res,.card,.form,.fl>*,.fl select{min-width:0}
+.calc .add>span:first-child,.tp span,.hero h1,.fl,.card{overflow-wrap:anywhere}
+.calc__res{isolation:isolate}.calc__res::after{pointer-events:none}
+@media(max-width:540px){.calc__types{grid-template-columns:repeat(2,minmax(0,1fr))}.tp span{padding:10px 6px;font-size:13px}.calc__res{padding:18px}.calc__form{padding:13px}.add{font-size:13px}.card{padding:24px 18px}.act__card{overflow:hidden}}
+
+@media(max-width:970px){.calc__res{position:relative;top:auto} .calc__res::after{right:0;top:0;width:85px;height:95px;opacity:.5}}
+@media(max-width:365px){.wrap{width:calc(100% - 24px)}.act__list li{font-size:12px}.act__card{padding:12px}.card{padding-inline:13px}}
+@media(max-width:365px){.cl__sheet,.cl__aside,.cl__body,.cl__body>*{min-width:0}.cl__sheet{padding:10px}.room{font-size:12px;padding:7px}.cl__body{grid-template-columns:minmax(0,1fr)}.cl__list li{overflow-wrap:anywhere}}

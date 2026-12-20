@@ -8,12 +8,12 @@
 <meta name="description" content="Натяжные потолки со световыми линиями, теневым профилем, парящей подсветкой и скрытыми карнизами. Бесплатный замер в день обращения, цена фиксируется в договоре, гарантия на полотно 10 лет.">
 <link rel="preload" href="fonts/ns-cyrillic-5421.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/rw-cyrillic-8034.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/faces.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fonts/faces.css?v=2012">
+<link rel="stylesheet" href="style.css?v=2012">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316232E'/%3E%3Cpath d='M5 23 16 9l11 14M10 23l6-7.5 6 7.5' fill='none' stroke='%23F3E3BF' stroke-width='2.2'/%3E%3C/svg%3E">
 </head>
 <body>
-<div class="demo">Макет сайта для Everest. Заявки с формы приходят в тестовый чат</div>
+<div class="demo">Демо · Тестовые заявки получает разработчик</div>
 
 <header class="top" id="top">
   <div class="wrap top__in">
@@ -34,7 +34,7 @@
         <a href="https://vk.me/everest_potolki">Написать в VK</a>
       </div>
     </nav>
-    <a class="top__tel" href="tel:+79110118848"><span>+7 911 011-88-48</span><small>замер бесплатно</small></a>
+    <a class="top__tel" aria-label="Позвонить" href="tel:+79110118848"><span>+7 911 011-88-48</span><small>замер бесплатно</small></a>
     <a class="btn btn--ink top__cta" href="#order">Бесплатный замер</a>
     <a class="top__call" href="tel:+79110118848" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
     <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
@@ -46,13 +46,10 @@
   <div class="topo topo--hero" aria-hidden="true"></div>
   <div class="wrap hero__in">
     <div class="hero__text">
-      <p class="hero__where">Санкт-Петербург и область: Пушкин, Колпино, Славянка, Шушары, Павловск, Гатчина</p>
-      <h1>Натяжные потолки с продуманным светом</h1>
-      <p class="hero__lead">Теневой профиль, световые линии, парящая подсветка и скрытые карнизы. Мастер приезжает на замер с образцами в день обращения, называет цену, и она не меняется до конца работы.</p>
-      <div class="hero__btns">
-        <a class="btn btn--ink" href="#order">Записаться на замер</a>
-        <a class="btn btn--line" href="#scenes">Подобрать свет</a>
-      </div>
+      <p class="hero__where">Санкт-Петербург и Ленобласть</p>
+      <h1>Натяжные потолки со световыми линиями</h1>
+      <p class="hero__lead">Прямые линии, контур или рисунок под углом, как в этом коридоре. Соберите свой вариант и посмотрите, как изменится свет в комнате.</p>
+      <div class="hero__btns"><a class="btn btn--ink" href="#scenes">Подобрать свет</a><a class="btn btn--line" href="#order">Вызвать замерщика</a></div>
       <ul class="chips">
         <li><b>★ 5,0</b><span>в отзывах VK</span></li>
         <li><b>с 2016</b><span>монтируем потолки</span></li>
@@ -325,7 +322,7 @@
       </ul>
       <p class="order__hours">Замер бесплатный, по СПб и Ленинградской области.</p>
     </div>
-    <form class="form fl" id="form" novalidate>
+    <form class="form fl" id="form" novalidate><div class="chosen" hidden></div>
       <label><span>Имя</span><input name="name" autocomplete="name" required></label>
       <label><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
       <label><span>Что нужно</span>
@@ -353,7 +350,7 @@
       <label class="wide consent"><input type="checkbox" name="consent" checked><span>Согласен на обработку персональных данных для ответа на заявку</span></label>
       <p class="err wide" id="err" role="alert"></p>
       <button class="btn btn--gold wide" id="submit" type="submit">Отправить заявку</button>
-      <p class="sent wide" id="sent" hidden>Спасибо, заявка принята! Перезвоним в течение дня.</p>
+      <p class="sent wide" id="sent" hidden>Спасибо, заявка принята! Тест отправлен разработчику.</p>
       <p class="fallback wide" id="fallback" hidden>Не получилось отправить. Напишите нам <a href="https://vk.me/everest_potolki">в сообщения VK</a> или позвоните <a href="tel:+79110118848">+7 911 011-88-48</a>.</p>
     </form>
   </div>
@@ -391,6 +388,6 @@
 </dialog>
 
 <script src="data.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2012"></script>
 </body>
 </html>
