@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Дмитрий Кучков · Ремонт квартир и отделка домов в Санкт-Петербурге</title>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/onest-normal-cyrillic.woff2">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<script defer src="app.js"></script>
+<script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -19,7 +19,7 @@
 <div class="demo">Демонстрационный макет · Заявки получает разработчик</div>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="mark.svg" alt="" width="45" height="45">Дмитрий Кучков</a>
-<nav id="nav"><a href="#work">Работы</a><a href="#services">Услуги и цены</a><a href="#reviews">Отзывы</a><a href="#contact">Контакты</a></nav>
+<nav id="nav"><a href="#work">Работы</a><a href="#master">О мастере</a><a href="#services">Услуги и цены</a><a href="#reviews">Отзывы</a><a href="#contact">Контакты</a></nav>
 <a href="tel:+79216536328" class="tel" aria-label="Позвонить Дмитрию +7 921 653-63-28"><svg><use href="#call"/></svg><span>+7 921 653-63-28</span></a>
 <a class="social" aria-label="Группа ВКонтакте" href="https://vk.ru/rem_spb_rf" target="_blank" rel="noopener"><svg><use href="#vk"/></svg></a>
 <button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><span></span></button>
@@ -27,18 +27,18 @@
 <main>
 <section class="hero paper">
 <div class="intro">
-<img class="sketch" src="drawing.svg" alt="">
+<img class="sketch" src="fire.svg" alt="">
 <div class="city"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Санкт-Петербург</div>
 <h1>Ремонт квартир<br>и отделка домов</h1>
-<p>Ремонтирую квартиры целиком и по комнатам. Укладываю плитку, делаю ниши и&nbsp;полки из керамогранита.</p>
-<button class="cta" id="start">Обсудить ремонт <svg class="up"><use href="#arr"/></svg></button>
+<p>Беру квартиры в ремонт целиком. Укладываю плитку, облицовываю камины и&nbsp;делаю полки из керамогранита.</p>
+<button class="cta" id="start">Подобрать услуги <svg class="up"><use href="#arr"/></svg></button>
 <a class="go" href="#work"><svg><use href="#arr"/></svg>Смотреть работы</a>
 </div>
 <div class="stage">
-<img id="mainPic" src="img/133.webp" alt="Ванная с тремя нишами" fetchpriority="high">
-<button id="point"><span>+</span><b>Встроенные ниши</b></button>
+<img id="mainPic" src="img/85-2.webp" alt="Клинкерная облицовка камина перед затиркой" fetchpriority="high">
+<button id="point"><span>+</span><b>Клинкер у топки</b></button>
 <div class="caption">
-<button id="inspect"><small>01 / 03</small><span>Совмещённый санузел</span></button>
+<button id="inspect"><small>01 / 03</small><span>Камин в гостиной</span></button>
 <div class="arrows"><button aria-label="Предыдущий объект" class="prev"><svg><use href="#arr"/></svg></button><button aria-label="Следующий объект" class="next"><svg><use href="#arr"/></svg></button></div>
 </div></div>
 </section>
@@ -47,8 +47,23 @@
 <div id="gallery"></div>
 <button class="more" id="more"></button>
 </section>
+<section id="master" class="paper">
+<div class="wrap bio">
+<img src="img/124-0.webp" alt="Дмитрий Кучков" width="960" height="1280">
+<div>
+<h2>Дмитрий Кучков</h2>
+<p>Занимаюсь ремонтом квартир и отделкой загородных домов в Петербурге. Работаю с плиткой, клинкером и керамогранитом.</p>
+<p>Ещё до укладки рассчитываю, как пойдут ряды над дверью и где сойдутся швы на углах. В мастерской режем керамогранит для полок, а на объекте подгоняем детали под нишу.</p>
+<button id="corner">Рассмотреть угол у двери <svg class="up"><use href="#arr"/></svg></button>
+</div></div></section>
+<section class="wrap block" id="process">
+<div class="heading"><h2>Как делаю полку в&nbsp;ванной</h2></div>
+<div class="steps">
+<div class="stepPhoto"><img src="img/134-3.webp" id="progressPic" alt="Основание полки в нише"></div>
+<div><div id="steps"></div><button id="shelf" class="cta">Обсудить такую полку <svg class="up"><use href="#arr"/></svg></button></div>
+</div></section>
 <section id="services"><div class="wrap block split">
-<div><h2>Услуги и цены</h2><p>Здесь указаны ориентиры. Для оценки выберите работу, укажите размеры и&nbsp;напишите, что уже сделано на объекте.</p><p>Если нужен ремонт целиком, можно описать сразу несколько задач.</p><button class="cta" id="whole">Ремонт целиком <svg class="up"><use href="#arr"/></svg></button>
+<div><h2>Услуги и цены</h2><p>Выберите одну услугу из списка или соберите несколько в одну заявку. В заявке появится подсказка, какие размеры нужны для оценки.</p><p>Цены указаны для ориентира. Итог зависит от объёма работ и состояния помещения.</p><button class="cta" id="whole">Выбрать несколько услуг <svg class="up"><use href="#arr"/></svg></button>
 <button id="technique"><img src="img/81-0.webp" alt="Нанесение отделочного покрытия"><span>Как получается эффект песка <svg class="up"><use href="#arr"/></svg></span></button></div>
 <div id="prices"></div>
 </div></section>
@@ -72,13 +87,23 @@
 </div>
 <div class="desc"><h2 id="jobTitle"></h2><p id="jobDesc"></p><div id="thumbs"></div><p id="frame" aria-live="polite"></p><button class="cta" id="like">Хочу так же <svg class="up"><use href="#arr"/></svg></button></div>
 </div></dialog>
+<dialog id="plan" aria-labelledby="planTitle">
+<button class="close" aria-label="Закрыть подбор">×</button>
+<h2 id="planTitle">Что планируете?</h2>
+<p class="notice">Выберите одну или несколько работ. Цены ориентировочные, точную стоимость мастер уточнит по размерам.</p>
+<p class="presetLabel">Готовые наборы работ</p><div id="rooms" aria-label="Варианты для разных помещений"></div>
+<div id="options"></div>
+<div class="summary"><div><strong id="count" aria-live="polite"></strong><button id="reset">Сбросить</button></div>
+<button id="apply" class="cta">К заявке <svg><use href="#arr"/></svg></button></div>
+</dialog>
 <dialog id="ask" aria-labelledby="askTitle">
 <button class="close" aria-label="Закрыть форму">×</button>
 <h2 id="askTitle">Обсудить ремонт</h2>
 <p class="notice">Демо-форма. Заявку получит разработчик Леонтий. Для связи с Дмитрием <a href="tel:+79216536328">позвоните мастеру</a>.</p>
 <form id="lead" novalidate>
 <div id="sample" hidden><img alt="" width="55" height="60"><span></span><button type="button" aria-label="Убрать пример">×</button></div>
-<label>Что нужно сделать<select name="service" id="service"></select></label>
+<div id="selection"><div><strong>Выбранные работы</strong><button id="edit" type="button">Изменить</button></div>
+<ul id="costs"></ul><p id="measure"></p></div>
 <div class="pair"><label>Объект<select name="place"><option>Квартира</option><option>Дом</option><option>Другой объект</option></select></label><label>Площадь, м²<input type="text" inputmode="decimal" name="area" maxlength="9" placeholder="Если известна"></label></div>
 <label>Пожелания<textarea name="comment" rows="2" maxlength="500" placeholder="Район, размеры, сроки или детали работ"></textarea></label>
 <div class="pair"><label>Ваше имя<input name="name" autocomplete="given-name" required maxlength="45" placeholder="Имя"></label><label>Телефон<input type="tel" name="phone" autocomplete="tel" required maxlength="22" placeholder="+7 900 000-00-00"></label></div>

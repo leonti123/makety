@@ -18,7 +18,7 @@ const services=[
 ]
 const groups=['Все','Санузлы','Клинкер','Комнаты','Детали']
 const works=[
- ['Камин в гостиной',2,1,'Клинкер на стене и вокруг топки','Клинкер уложен на термоклей. На втором снимке видна облицовка до затирки швов.',[127,'85-2'],55],
+ ['Камин в гостиной',2,1,'Клинкер на стене и вокруг топки','Клинкер уложен на термоклей. На первом фото хорошо виден шаг рядов до затирки. На втором можно посмотреть, как светлые швы меняют вид готовой стены.',['85-2',127],51],
  ['Ванная с нишами',1,1,'Три ниши и фигурный рисунок плитки','В перегородке у ванны три полки с золотистой окантовкой. Рисунок пола повторяется узкой полосой на стенах. В конце серии можно рассмотреть раскладку плитки до укладки.',[133,134,136,135,'89-2','89-0'],48],
  ['Покраска с эффектом песка',3,4,'Нанесение покрытия и готовая фактура','В боковом свете хорошо виден рельеф. На снимках можно сравнить покрытие во время нанесения и после отделки угла.',['81-2','81-0','81-3'],41],
  ['Полка из керамогранита',4,8,'От каркаса до стыка двух плоскостей','Заготовки для полок режем в мастерской. На объекте подгоняем их по ширине ниши. В серии видны каркас, основание и кромка крупным планом.',['134-4','134-3','134-2','134-7','132-0'],50],
@@ -52,17 +52,19 @@ for(const el of document.querySelectorAll('dialog')){
  })
 }
 let slide=0
-const featured=[[1,'Встроенные ниши',34,32,40],[0,'Облицовка камина',42,51,50],[4,'Световые линии',24,23,22]]
+const featured=[[0,'Клинкер у топки',34,39,48],[1,'Встроенные ниши',34,32,40],[4,'Световые линии',24,23,22]]
 function show(n){
  slide=(n+featured.length)%featured.length
  const [idx,tip,left,top,pos]=featured[slide],w=works[idx]
+ $('.sketch').src=['fire.svg','drawing.svg','light.svg'][slide]
  const pic=$('#mainPic')
  pic.src=img(w[5][0]);pic.alt=w[0];pic.style.objectPosition='50% '+pos+'%'
  $('#point b').textContent=tip
  $('#point').style.left=left+'%';$('#point').style.top=top+'%'
  $('#inspect small').textContent='0'+(slide+1)+' / 03'
- $('#inspect span').textContent=slide===0?'Совмещённый санузел':w[0]
+ $('#inspect span').textContent=w[0]
 }
+show(0)
 on('.stage .prev',()=>show(slide-1))
 on('.stage .next',()=>show(slide+1))
 for(const el of ['#inspect','#point'])on(el,()=>openWork(featured[slide][0]))
@@ -87,8 +89,8 @@ function gallery(){
  for(let idx of list.slice(0,all?list.length:6)){
   const [name,,,sub,,photos,pos]=works[idx],b=document.createElement('button')
   b.className='card'
-  b.innerHTML='<span class="cover"><img alt="" src="'+img(photos[0])+'" style="object-position:50% '+pos+'%"><i>'+arrow+'</i>'+(photos.length>1?'<em>'+photos.length+' фото</em>':'')+'</span><strong>'+name+'</strong><small>'+sub+'</small>'
-  b.onclick=()=>openWork(idx)
+  b.innerHTML='<span class="cover"><img alt="" src="'+img(idx===0?127:photos[0])+'" style="object-position:50% '+pos+'%"><i>'+arrow+'</i>'+(photos.length>1?'<em>'+photos.length+' фото</em>':'')+'</span><strong>'+name+'</strong><small>'+sub+'</small>'
+  b.onclick=()=>{openWork(idx);if(idx===0)setFrame(1)}
   grid.append(b)
  }
  more.hidden=list.length<=6
@@ -119,7 +121,7 @@ function setFrame(k){
 function move(d){setFrame((frame+d+job[5].length)%job[5].length)}
 on('.viewer .next',()=>move(1));on('.viewer .prev',()=>move(-1));swipe('.viewer',move)
 services.forEach(([name,desc,price],i)=>{
- fields.service.add(new Option(name,name))
+
  if(i===0||!desc)return
  const b=document.createElement('button')
  b.className='service'
@@ -127,34 +129,127 @@ services.forEach(([name,desc,price],i)=>{
  b.onclick=()=>request(i)
  $('#prices').append(b)
 })
-let example='',busy=false
-function clearSample(){example='';$('#sample').hidden=true}
-function resetDetails(){
- fields.area.value='';fields.comment.value=''
- fields.place.selectedIndex=fields.service.selectedIndex===11?1:0
- clearSample()
- $('#error').textContent=''
-}
-fields.service.onchange=resetDetails
+const measures=[
+ 'площадь и число комнат','размеры стен или пола и формат плитки','длину и ширину поддона','площадь стен и состояние основания','площадь и желаемую фактуру','размеры потолка и число светильников','количество и размеры проёмов','размеры и тип конструкции','ширину и глубину ниши','площадь пола','расположение сантехники','размер и тип дома','краткое описание задачи'
+]
+const plan=$('#plan')
+const preset=[
+ ['Ванная',[1,8,10]],['Жилая комната',[3,5,9]],['Прихожая',[1,4,6]]
+]
+let selected=[],draft=[],example='',sampleService=null,busy=false
+const money=i=>services[i][2]||'По запросу'
+let placeChosen=false
+fields.place.onchange=()=>{placeChosen=true}
+function clearSample(){example='';sampleService=null;$('#sample').hidden=true}
 on('#sample button',clearSample)
+function renderDraft(sort=false){
+ const list=Array.from(document.querySelectorAll('#options button'))
+ for(const el of list)el.setAttribute('aria-pressed',draft.includes(+el.dataset.id))
+ if(sort){
+  const rank=el=>draft.includes(+el.dataset.id)?draft.indexOf(+el.dataset.id):draft.length+(+el.dataset.id)
+  $('#options').replaceChildren(...list.sort((a,b)=>rank(a)-rank(b)))
+ }
+ document.querySelectorAll('#rooms button').forEach((el,i)=>{
+  const choices=preset[i][1]
+  el.setAttribute('aria-pressed',choices.length===draft.length&&choices.every(k=>draft.includes(k)))
+ })
+ $('#count').textContent='Выбрано работ: '+draft.length
+ $('#apply').disabled=$('#reset').disabled=!draft.length
+}
+preset.forEach(([name,ids])=>{
+ const b=document.createElement('button')
+ b.textContent=name
+ b.onclick=()=>{draft=[...ids];renderDraft(true)}
+ $('#rooms').append(b)
+})
+services.forEach(([name],i)=>{
+ const btn=document.createElement('button')
+ btn.dataset.id=i
+ btn.innerHTML='<i aria-hidden="true"></i><span>'+name+'</span><small>'+money(i)+'</small>'
+ btn.onclick=()=>{
+  if(draft.includes(i))draft=draft.filter(k=>k!==i)
+  else draft.push(i)
+  renderDraft()
+ }
+ $('#options').append(btn)
+})
+function pick(){
+ if(busy){if(!ask.open)ask.showModal();return}
+ draft=ask.open?[...selected]:[]
+ renderDraft(true)
+ plan.showModal()
+ plan.scrollTop=0
+}
+function recap(){
+ const ids=selected.map(i=>measures[i])
+ $('#costs').innerHTML=selected.map(i=>'<li><span>'+services[i][0]+'</span><b>'+money(i)+'</b></li>').join('')
+ $('#measure').textContent='Для оценки укажите '+ids.join(', ')+'.'
+}
+on('#apply',()=>{
+ const edit=ask.open
+ plan.close()
+ if(!edit){request(draft);return}
+ if(!draft.includes(sampleService))clearSample()
+ selected=[...draft]
+ if(!placeChosen&&!example)fields.place.selectedIndex=selected.includes(11)?1:0
+ recap()
+ $('#error').textContent=''
+ ask.scrollTop=0
+})
+on('#edit',pick)
+on('#reset',()=>{draft=[];renderDraft(true);plan.scrollTop=0})
 function request(i,photo=false){
  if(!busy){
- fields.service.selectedIndex=i
- resetDetails()
+ placeChosen=false
+ selected=Array.isArray(i)?[...i]:[i]
+ fields.place.selectedIndex=selected.includes(11)?1:0
+ fields.area.value='';fields.comment.value=''
+ $('#error').textContent=''
+ clearSample()
  if(photo){
+  sampleService=job[2]
   $('#sample').hidden=false
   $('#sample img').src=img(job[5][frame])
   const label=job[0]+', фото '+(frame+1)
   $('#sample span').textContent=label
   example=label+' '+new URL(img(job[5][frame]),location.href).href
-  if([137,127].includes(job[5][0]))fields.place.selectedIndex=1
+  if([137,'85-2'].includes(job[5][0]))fields.place.selectedIndex=1
  }
+ recap()
  form.hidden=false;$('#sent').hidden=true
  }
  ask.showModal();ask.scrollTop=0
 }
 on('#like',()=>{project.close();request(job[2],true)})
-for(const b of ['#start','#whole','#end'])on(b,()=>request(0))
+on('#start',pick);on('#whole',pick);on('#end',()=>request(0))
+on('#corner',()=>{openWork(6);setFrame(2)})
+const steps=[
+ ['Каркас','Закрепляю профиль между стенками ниши. Он задаёт высоту полки и служит опорой для плитки.',1],
+ ['Примерка','Подгоняю заготовку из керамогранита по ширине ниши и проверяю, как она прилегает к стенкам.',0],
+ ['Стык на кромке','Совмещаю рисунок на верхней и лицевой частях. На фото видно, как светлая прожилка переходит через ребро.',3]
+]
+let stage=0
+function chooseStep(n){
+ stage=n
+ const pic=$('#progressPic')
+ pic.src=img(works[3][5][steps[n][2]])
+ pic.alt=steps[n][0]+'. Полка из керамогранита'
+ document.querySelectorAll('#steps button').forEach((b,k)=>{
+  b.setAttribute('aria-pressed',k===n)
+  b.querySelector('small').hidden=k!==n
+ })
+}
+steps.forEach(([title,desc],k)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<span>0'+(k+1)+'</span><strong>'+title+'</strong><small>'+desc+'</small>'
+ b.onclick=()=>chooseStep(k)
+ $('#steps').append(b)
+})
+chooseStep(0)
+swipe('.stepPhoto',d=>chooseStep((stage+d+steps.length)%steps.length))
+on('#shelf',()=>{
+ job=works[3];frame=steps[stage][2];request(8,true)
+})
 const LEAD_URL = "https://script.google.com/macros/s/AKfycby3_mdaCfx-Kv0MWD1RiwXnmTO47GtAS9zrH0WZsPcyeEGYHIRrXQjAU_EtMCfIypOW/exec"
 const clean=s=>s.trim().replace(/\s+/g,' ')
 form.addEventListener('submit',async e=>{
@@ -167,7 +262,7 @@ form.addEventListener('submit',async e=>{
  if(area&&(!/^\d{1,5}([.,]\d{1,2})?$/.test(area)||+area.replace(',','.')<=0))return invalid(fields.area,'Укажите площадь числом больше нуля или оставьте поле пустым.')
  if(!/\p{L}.*\p{L}/u.test(name))return invalid(fields.name,'Введите имя, минимум две буквы.')
  if(!/^\+?[\d\s()–-]+$/.test(phone)||!/^([78])?\d{10}$/.test(phone.replace(/\D/g,'')))return invalid(fields.phone,'Проверьте номер. Например, +7 900 000-00-00.')
- const details=['Макет rem-spb-rf',fields.service.value,fields.place.value,area&&area+' м²',example].filter(Boolean).join(', ')
+ const details=['Макет rem-spb-rf',selected.map(i=>services[i][0]).join(" + "),fields.place.value,area&&area+' м²',example].filter(Boolean).join(', ')
  const payload={site:location.hostname,name,phone,details,comment:clean(fields.comment.value),website:fields.website.value}
  err.textContent='';busy=true
  const send=$('#lead [type=submit]')
