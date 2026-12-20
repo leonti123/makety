@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Дмитрий Кучков · Ремонт квартир и отделка домов в Санкт-Петербурге</title>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/onest-normal-cyrillic.woff2">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="call" viewBox="0 0 24 24"><path d="M6 3H4Q1 3 3 9q3 9 12 12 6 2 6-1v-3l-5-3-2.5 2.5a15 15 0 0 1-6-6L10 8 7 3Z"/></symbol>
+<symbol id="vk" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 5h4c.3 5.3 2.5 8.3 5 9V5h3.8v5.5c2.4-.2 4.7-3.1 5.2-5.5h3.8a11 11 0 0 1-5.2 7 11 11 0 0 1 5.9 7h-4.2c-.8-2.6-3-4.9-5.5-5v5C5.7 19 1.4 14 1 5Z"/></symbol>
+</svg>
+<div class="demo">Демонстрационный макет · Заявки получает разработчик</div>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="mark.svg" alt="" width="45" height="45">Дмитрий Кучков</a>
+<nav id="nav"><a href="#work">Работы</a><a href="#services">Услуги и цены</a><a href="#reviews">Отзывы</a><a href="#contact">Контакты</a></nav>
+<a href="tel:+79216536328" class="tel" aria-label="Позвонить Дмитрию +7 921 653-63-28"><svg><use href="#call"/></svg><span>+7 921 653-63-28</span></a>
+<a class="social" aria-label="Группа ВКонтакте" href="https://vk.ru/rem_spb_rf" target="_blank" rel="noopener"><svg><use href="#vk"/></svg></a>
+<button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><span></span></button>
+</div></header>
+<main>
+<section class="hero paper">
+<div class="intro">
+<img class="sketch" src="drawing.svg" alt="">
+<div class="city"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Санкт-Петербург</div>
+<h1>Ремонт квартир<br>и отделка домов</h1>
+<p>Ремонтирую квартиры целиком и по комнатам. Укладываю плитку, делаю ниши и&nbsp;полки из керамогранита.</p>
+<button class="cta" id="start">Обсудить ремонт <svg class="up"><use href="#arr"/></svg></button>
+<a class="go" href="#work"><svg><use href="#arr"/></svg>Смотреть работы</a>
+</div>
+<div class="stage">
+<img id="mainPic" src="img/133.webp" alt="Ванная с тремя нишами" fetchpriority="high">
+<button id="point"><span>+</span><b>Встроенные ниши</b></button>
+<div class="caption">
+<button id="inspect"><small>01 / 03</small><span>Совмещённый санузел</span></button>
+<div class="arrows"><button aria-label="Предыдущий объект" class="prev"><svg><use href="#arr"/></svg></button><button aria-label="Следующий объект" class="next"><svg><use href="#arr"/></svg></button></div>
+</div></div>
+</section>
+<section class="wrap block" id="work">
+<div class="heading"><h2>Мои работы</h2><div id="filters"></div></div>
+<div id="gallery"></div>
+<button class="more" id="more"></button>
+</section>
+<section id="services"><div class="wrap block split">
+<div><h2>Услуги и цены</h2><p>Здесь указаны ориентиры. Для оценки выберите работу, укажите размеры и&nbsp;напишите, что уже сделано на объекте.</p><p>Если нужен ремонт целиком, можно описать сразу несколько задач.</p><button class="cta" id="whole">Ремонт целиком <svg class="up"><use href="#arr"/></svg></button>
+<button id="technique"><img src="img/81-0.webp" alt="Нанесение отделочного покрытия"><span>Как получается эффект песка <svg class="up"><use href="#arr"/></svg></span></button></div>
+<div id="prices"></div>
+</div></section>
+<section class="wrap block" id="reviews">
+<div class="heading"><h2>Отзывы клиентов</h2><a href="https://vk.ru/album-206268149_294948760" target="_blank" rel="noopener">Альбом отзывов в ВК <svg class="up"><use href="#arr"/></svg></a></div>
+<div class="quotes">
+<blockquote>Оперативно оценил работу и необходимые материалы, выполнил все качественно и быстро. […] Работой довольны, будем рекомендовать мастера и обращаться вновь</blockquote>
+<blockquote>Очень отзывчивый и доброжелательный мастер. Приехал в обговорённые сроки, без лишних слов выполнил все, что было необходимо. Спасибо большое</blockquote>
+<blockquote>Быстро, толково. Дмитрий пришел, посмотрел фронт работ, посоветовал лучшее решение (повесить велосипед на стену и не потратить кучу денег), подобрал и купил материал</blockquote>
+</div></section>
+</main>
+<footer class="paper" id="contact"><div class="wrap block"><div><h2>Дмитрий Кучков</h2><p>Ремонт и строительство в Санкт-Петербурге</p>
+<a href="tel:+79216536328">+7 921 653-63-28</a><a href="https://vk.ru/im/convo/-206268149" target="_blank" rel="noopener"><svg><use href="#vk"/></svg>Написать в ВК</a></div>
+<button class="cta" id="end">Обсудить ремонт <svg class="up"><use href="#arr"/></svg></button></div></footer>
+<dialog id="project" aria-labelledby="jobTitle">
+<button class="close" aria-label="Закрыть работу">×</button>
+<div class="inside">
+<div class="viewer">
+<img id="fullPic" alt="">
+<div class="arrows"><button class="prev" aria-label="Предыдущее фото"><svg><use href="#arr"/></svg></button><button class="next" aria-label="Следующее фото"><svg><use href="#arr"/></svg></button></div>
+</div>
+<div class="desc"><h2 id="jobTitle"></h2><p id="jobDesc"></p><div id="thumbs"></div><p id="frame" aria-live="polite"></p><button class="cta" id="like">Хочу так же <svg class="up"><use href="#arr"/></svg></button></div>
+</div></dialog>
+<dialog id="ask" aria-labelledby="askTitle">
+<button class="close" aria-label="Закрыть форму">×</button>
+<h2 id="askTitle">Обсудить ремонт</h2>
+<p class="notice">Демо-форма. Заявку получит разработчик Леонтий. Для связи с Дмитрием <a href="tel:+79216536328">позвоните мастеру</a>.</p>
+<form id="lead" novalidate>
+<div id="sample" hidden><img alt="" width="55" height="60"><span></span><button type="button" aria-label="Убрать пример">×</button></div>
+<label>Что нужно сделать<select name="service" id="service"></select></label>
+<div class="pair"><label>Объект<select name="place"><option>Квартира</option><option>Дом</option><option>Другой объект</option></select></label><label>Площадь, м²<input type="text" inputmode="decimal" name="area" maxlength="9" placeholder="Если известна"></label></div>
+<label>Пожелания<textarea name="comment" rows="2" maxlength="500" placeholder="Район, размеры, сроки или детали работ"></textarea></label>
+<div class="pair"><label>Ваше имя<input name="name" autocomplete="given-name" required maxlength="45" placeholder="Имя"></label><label>Телефон<input type="tel" name="phone" autocomplete="tel" required maxlength="22" placeholder="+7 900 000-00-00"></label></div>
+<input type="hidden" name="website">
+<div id="error" role="alert"></div>
+<button type="submit" class="cta">Отправить заявку <svg class="up"><use href="#arr"/></svg></button>
+</form>
+<p id="sent" hidden role="status">Спасибо, заявка принята!</p>
+</dialog>
+</body></html>
