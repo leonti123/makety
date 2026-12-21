@@ -4,8 +4,8 @@
 <title>100 шаров в Смоленске · Воздушные шары и оформление праздников</title>
 <link rel="preload" href="fonts/delagothicone-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg">
-<script defer src="catalog.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2"><link rel="icon" href="mark.svg">
+<script defer src="catalog.js?v=2"></script><script defer src="balloons.js?v=2"></script><script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -61,27 +61,60 @@ M246 604C164 579 171 453 248 445C337 436 361 563 258 600L252 603L249 612L243 608
 <div><svg class="icon" viewBox="0 0 32 32"><path d="M2 23V6h17v17H10m9-12h6l5 8v4h-3m-6 0h-3M1 12h9M1 17h6"/><circle cx="7" cy="24" r="3"/><circle cx="24" cy="24" r="3"/></svg><span><b>Доставка от 350 ₽</b>по Смоленску</span></div>
 </div>
 <section class="wrap section" id="catalog">
-<div class="line"><h2>Шары и декор</h2><div class="search"><input id="query" type="search" placeholder="Найти в каталоге" aria-label="Поиск по каталогу"><select id="sort" aria-label="Порядок товаров"><option>По умолчанию</option><option>Сначала дешевле</option><option>Сначала дороже</option></select></div></div>
-<div id="tabs"></div><div id="grid" class="products"></div><button id="more" class="secondary"></button>
+<div class="line"><h2>Шары и декор</h2><div class="search"><input id="query" type="search" placeholder="Найти в каталоге" aria-label="Поиск по каталогу"><select id="type" aria-label="Категория"></select><select id="sort" aria-label="Порядок товаров"><option>По умолчанию</option><option>Сначала дешевле</option><option>Сначала дороже</option></select></div></div>
+<div id="tabs"></div><div id="viewMode"><button id="photoMode">С фото <span></span></button><button id="priceMode">Весь прайс <span></span></button></div><div id="grid" class="products"></div><div class="catalogEnd"><button id="more" class="secondary"></button><button id="rest" class="link"></button></div>
 </section>
-<section class="blue" id="works"><div class="wrap section"><div class="line"><h2>Наши работы</h2><div class="arrows"><button data-dir="-1" aria-label="Назад">←</button><button data-dir="1" aria-label="Вперёд">→</button></div></div><p>Выберите фото, чтобы обсудить похожее оформление для своего праздника.</p><div id="rail"></div></div></section>
+<section class="blue" id="works">
+<div class="wrap section">
+<div class="line"><h2>Наши работы</h2><div class="arrows"><button data-dir="-1" aria-label="Назад">←</button><button data-dir="1" aria-label="Вперёд">→</button></div></div>
+<p>Выберите фото, чтобы обсудить похожее оформление для своего праздника.</p>
+<div id="rail"></div></div></section>
 <section class="wrap section" id="reviews">
-<div class="line"><h2>Отзывы о мастерской</h2><a class="link" href="https://vk.ru/reviews-152938960" target="_blank" rel="noopener">★ 5,0 из 5 · 4 отзыва в магазине ВК</a></div>
+<div class="score">
+<h2>Отзывы<br>о мастерской</h2>
+<a href="https://vk.ru/reviews-152938960" target="_blank" rel="noopener"><b>5,0</b><span><span class="stars" aria-hidden="true">★★★★★</span><br>4 отзыва в магазине ВК ↗</span></a>
+<svg class="love" viewBox="0 0 390 514" aria-hidden="true">
+<defs><clipPath id="hearts"><path d="M181 40C88 -3 56 65 144 165Q131 195 154 245C70 189 54 363 149 375Q163 375 175 357L200 412Q260 393 282 316C344 243 326 193 270 206Q295 147 233 153C307 62 273-2 181 40Z"/></clipPath></defs>
+<path d="M151 373 192 482 206 406M185 383 196 511" stroke="#99633f" stroke-width="2" fill="none"/>
+<image href="img/p2.webp" width="390" height="520" clip-path="url(#hearts)"/>
+</svg>
+</div>
 <div class="quotes">
 <article><p>Очень порадовало, что можно доставку на раннее утро заказать! Помогли онлайн определиться с выбором, спасибо большое за прекрасные шары!</p><b>Анна</b><a href="https://vk.ru/topic-152938960_40375703" target="_blank" rel="noopener">Обсуждение ВК, ноябрь 2020 ↗</a></article>
 <article><p>Отдельно хотим отметить оперативность, аккуратность и слаженную работу вашей команды на всех этапах сотрудничества.</p><b>Марина</b><small>Юбилей Дворца творчества, ноябрь 2025</small></article>
 <article><p>Отличная работа! Спасибо огромное, все оперативно, профессионально.</p><b>Юлия</b><small>Магазин ВК, март 2026</small></article>
 </div></section>
-<section class="wrap info" id="delivery"><div><h2>Доставка<br>по Смоленску</h2><p>По предварительному заказу привезём шары в любое время суток.</p>
+<section class="wrap info" id="delivery">
+<div class="delivery">
+<h2>Доставка<br>по Смоленску</h2>
+<p>По предварительному заказу привезём шары в любое время суток.</p>
 <div class="rates"><span>С 8 до 20<b>350 ₽</b></span><span>С 21 до 8<b>500 ₽</b></span></div>
-<p>С 20 до 21 часа, по области и для крупных фигур и арок стоимость уточним отдельно.</p></div>
+<p>С 20 до 21 часа, по области и для крупных фигур и арок стоимость уточним отдельно.</p>
+</div>
+
 <div class="faq">
 <details open><summary>Когда подтвердят заказ?</summary><p>Оставьте дату и пожелания в заявке. Мастерская свяжется с вами, чтобы уточнить цвета, состав и время доставки. Заказ оформлен после подтверждения.</p></details>
 <details><summary>Что входит в стоимость?</summary><p>Пакет для перевозки и грузики дарим. Шары обрабатываем для долгого полёта, а хромированные ещё и полируем. Доставку считаем отдельно, если в описании не указано иное.</p></details>
 <details><summary>Есть ли гарантия на шары?</summary><p>Да, на первые сутки полёта. Если обнаружится брак, заменим шар. Гарантия не действует, если он лопнул из-за жары, прямых солнечных лучей или потока воздуха от кондиционера.</p></details>
 <details><summary>Как оплатить заказ?</summary><p>Переводом на карту или на расчётный счёт. Подробности согласуем при подтверждении заказа.</p></details>
 </div></section>
-<footer id="contacts"><div class="wrap line"><div><h2>100 шаров</h2><p>Смоленск, ул. 25 Сентября, 64, 2 этаж</p></div><div><a href="tel:+79621946636">+7 962 194-66-36</a><a href="https://vk.ru/sto_sharov_smolensk" target="_blank" rel="noopener">Группа ВКонтакте ↗</a></div><button data-build class="primary">Собрать свой набор</button></div></footer>
+<footer id="contacts">
+<div class="wrap contacts">
+<div class="address">
+<h2>Мастерская<br>100 шаров</h2>
+<p>Смоленск, ул. 25 Сентября, 64<br>2 этаж</p>
+<a href="tel:+79621946636"><svg class="icon"><use href="#phone"/></svg> +7 962 194-66-36</a>
+<a href="https://vk.ru/sto_sharov_smolensk" target="_blank" rel="noopener">Группа ВКонтакте ↗</a>
+<button data-build class="primary">Собрать свой набор <svg class="icon"><use href="#right"/></svg></button>
+</div>
+<div class="map">
+<img src="img/map.webp" alt="Дом 64 на улице 25 Сентября, у перекрёстка с улицей Шкадова" width="740" height="454">
+<span class="marker"><svg class="icon"><use href="#pin"/></svg>100 шаров</span>
+<a class="primary" href="https://yandex.ru/maps/?rtext=~54.774022%2C32.094491&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут ↗</a>
+<small>© участники OpenStreetMap</small>
+</div>
+</div>
+</footer>
 </main>
 <dialog id="modal" aria-labelledby="modalTitle"><button class="x" aria-label="Закрыть"><svg class="icon"><use href="#close"/></svg></button><div id="panel"></div></dialog>
 </body></html>

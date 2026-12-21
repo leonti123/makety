@@ -21,23 +21,48 @@ modal.onclick=e=>{if(e.target===modal)close()}
 $('.x').onclick=close
 function price(x){return x.price?(x.i==89?'≈ ':'')+money(x.price)+(x.i===9?' / м':''):'По запросу'}
 const normalize=s=>s.toLowerCase().replaceAll('ё','е')
+let priceMode=false
 function render(reset=true){
  if(reset)limit=8
  const search=normalize($('#query').value.trim()),sort=$('#sort').selectedIndex
  const list=products.filter(x=>(cat=='Все'||x.tags.includes(cat))&&normalize([x.name,x.desc,...x.tags].join(' ')).includes(search))
  if(sort)list.sort((a,b)=>a.price&&b.price?(a.price-b.price)*(sort===1?1:-1):b.price-a.price)
  $$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===cat))
- const cards=list.slice(0,limit)
- $('#grid').innerHTML=cards.map(x=>`<button class="card ${x.img?'':'compact'}" data-item="${x.i}">${x.img?`<span class="pic"><img loading="lazy" src="${x.img}" alt="" onload="this.classList.toggle('wide',this.naturalWidth/this.naturalHeight>0.9||this.naturalWidth/this.naturalHeight<0.62)"></span>`:''}<strong>${x.name}</strong><small>${x.i===9?'Монтаж и доставка + 2 000 ₽':x.tags[0]}</small><span class="cost">${price(x)}<i aria-hidden="true">+</i></span></button>`).join('')||'<div class="empty">Ничего не нашли. Попробуйте другое название или <button class="link" id="reset">сбросьте фильтры</button></div>'
- $('#more').hidden=list.length<=limit
- if(!$('#more').hidden)$('#more').textContent=`Показать ещё ${Math.min(12,list.length-limit)} из ${list.length-limit}`
- if($('#reset'))$('#reset').onclick=()=>{cat='Все';$('#query').value='';render()}
+ $('#type').value=cat
+ const photos=list.filter(x=>x.img)
+ const compact=priceMode||!photos.length
+ $('#photoMode').disabled=!photos.length
+ $('#photoMode').setAttribute('aria-pressed',!compact)
+ $('#priceMode').setAttribute('aria-pressed',compact)
+ $('#photoMode span').textContent=photos.length
+ $('#priceMode span').textContent=list.length
+ const shown=compact?list:photos,cards=compact?shown:shown.slice(0,limit)
+ $('#grid').classList.toggle('asList',compact)
+ $('#grid').innerHTML=cards.map(x=>{
+ const pic=x.img?`<span class="pic"><img loading="lazy" src="${x.img}" alt="" onload="this.classList.toggle('wide',this.naturalWidth/this.naturalHeight>0.93||this.naturalWidth/this.naturalHeight<0.58)">${!compact&&x.caption?'<em>Пример</em>':''}</span>`:''
+ const cost=`<span class="cost">${price(x)}<i aria-hidden="true">+</i></span>`
+ const sub=x.i===9?'Монтаж и доставка + 2 000 ₽':x.caption||x.tags[0]
+ if(!compact)return `<button class="card" data-item="${x.i}">${pic}<strong>${x.name}</strong><small>${sub}</small>${cost}</button>`
+ return `<button class="card priceLine" data-item="${x.i}"><span class="explain"><strong>${x.name}</strong><small>${esc(x.desc)}</small></span>${cost}</button>`
+ }).join('')||'<div class="empty">Ничего не нашли. Попробуйте другое название или <button class="link" id="reset">сбросьте фильтры</button></div>'
+ $('#more').hidden=compact||shown.length<=limit
+ if(!$('#more').hidden)$('#more').textContent=`Показать ещё ${Math.min(12,shown.length-limit)} из ${shown.length-limit}`
+ $('#rest').hidden=compact||photos.length===list.length
+ $('#rest').textContent='Все позиции в прайсе · '+list.length
+ $('#rest').onclick=()=>{priceMode=true;render();$('#viewMode').scrollIntoView()}
+
+ if($('#reset'))$('#reset').onclick=()=>{priceMode=false;cat='Все';$('#query').value='';render()}
 }
+$('#type').innerHTML=['Все',...categories].map(t=>'<option value="'+t+'">'+(t==='Все'?'Все категории':t)+'</option>').join('')
+$('#type').onchange=e=>{cat=e.target.value;$('#query').value='';render()}
+$('#photoMode').onclick=()=>{priceMode=false;render()}
+$('#priceMode').onclick=()=>{priceMode=true;render()}
 $('#tabs').innerHTML=['Все',...categories].map(t=>`<button>${t}</button>`).join('')
 $('#tabs').onclick=e=>{if(e.target.tagName=='BUTTON'){cat=e.target.textContent;$('#query').value='';render()}}
-$('#sort').onchange=$('#query').oninput=()=>render()
-$('.pitch a').onclick=()=>{cat='Наборы и фонтаны';$('#query').value='';render()}
-$('nav a').onclick=()=>{cat='Все';$('#query').value='';render()}
+$('#sort').onchange=()=>render()
+$('#query').oninput=()=>{if($('#query').value.trim())priceMode=true;render()}
+$('.pitch a').onclick=()=>{priceMode=false;cat='Наборы и фонтаны';$('#query').value='';render()}
+$('nav a').onclick=()=>{priceMode=false;cat='Все';$('#query').value='';render()}
 $('#more').onclick=()=>{let index=limit;limit+=12;render(false);$$('.card')[index]?.focus({preventScroll:true})}
 render()
 const rail=$('#rail')
@@ -59,7 +84,7 @@ function detail(x,index=-1){
  let n=old?.qty||1
  show(`<div class="detail ${x.img?'':'bare'}">${x.img?`<img src="${x.img}" alt="${x.name}">`:''}<div class="fields">
  <h3 id="modalTitle">${x.name}</h3>
- <b class="amount">${price(x)}</b>
+ <b class="amount">${price(x)}</b>${x.caption?`<small class="photoNote">${x.caption}</small>`:''}
  <p>${ref?'Сделаем похожую композицию. Напишите, что хотите изменить, и мы уточним стоимость.':esc(x.desc||'Состав и оформление уточним при подтверждении.')}</p>
  ${digit?`<label>Число на праздник<input id="number" inputmode="numeric" maxlength="3" value="${old?.num||'6'}"></label>`:''}
  ${x.i===3?`<label>Вариант<select id="foil">${['Сердце','Звезда','Сердце с надписью','Звезда с надписью'].map((f,i)=>`<option ${i===old?.foil?'selected':''}>${f}</option>`).join('')}</select></label>`:''}
@@ -80,22 +105,11 @@ function detail(x,index=-1){
  if(foil)foil.onchange=update
  $$('[data-step]').forEach(b=>b.onclick=()=>{n=Math.max(1,n+Number(b.dataset.step));update()});update()
 }
-const colors=[['Синий','#1158e0'],['Золото','#d49a34'],['Серебро','#94a7c0'],['Розовый','#ed6aa7'],['Сиреневый','#9a65d3'],['Красный','#ed354a'],['Мята','#29bfa6']]
+const colors=[['Синий','#1158e0'],['Золотой','#d49a34'],['Серебристый','#94a7c0'],['Розовый','#ed6aa7'],['Сиреневый','#9a65d3'],['Красный','#ed354a'],['Мятный','#29bfa6']]
 const kinds=[0,1,53,2,90].map((id,j)=>({id,label:['Латекс','Хром','Конфетти','Сердце','Звезда'][j],p:lookup(id).price}))
-function preview(num,c,counts){
- const arr=counts.flatMap((n,i)=>Array(Math.min(n,24)).fill(i)).slice(0,24),len=arr.length
- const shades=[colors[c][1],'#ffda88','#fff',colors[c][1],'#9cdcff']
- let size=Math.min(36,94/Math.sqrt(len||1))
- let balloons=arr.map((k,i)=>{
- const a=i*2.4,r=Math.sqrt(i)*size*.75,x=100+Math.cos(a)*r,y=114+Math.sin(a)*r
- let shape=k===3?'<path d="M0 29C-60-15-20-42 0-19C22-42 58-15 0 29"/>':k===4?'<path d="M0-32L10-10 33-9 16 6 21 29 0 17-21 29-16 6-33-9-10-10Z"/>':'<ellipse rx="25" ry="30"/>'
- return `<path stroke="#7899b8" fill="none" d="M${x} ${y}L101 245"/><g transform="translate(${x} ${y}) scale(${size/25})" fill="url(#g${k})">${shape}<ellipse cx="-11" cy="-13" rx="4" ry="7" fill="#ffffffb0"/>${k===2?'<path stroke="#d7a045" stroke-dasharray="2 7" stroke-width="4" d="M-17 1h34l-28 9h20"/>':''}</g>`
- }).join('')
- return `<svg viewBox="0 0 410 245" role="img" aria-label="Схема набора на ${num}"><defs>${shades.map((s,i)=>`<radialGradient id="g${i}" cx=".35" cy=".29" r=".75"><stop stop-color="#fff"/><stop offset=".35" stop-color="${s}"/><stop offset=".86" stop-color="${s}"/><stop offset="1" stop-color="#426384"/></radialGradient>`).join('')}<linearGradient id="foilNum" x2="0" y2="1"><stop stop-color="${shades[0]}"/><stop offset=".26" stop-color="#fff"/><stop offset=".4" stop-color="${shades[0]}"/><stop offset=".85" stop-color="${shades[0]}"/><stop offset="1" stop-color="#163159"/></linearGradient></defs>${balloons}<text x="${len?298:205}" y="161" font-family="Dela" font-size="${[110,144,98,65][num.length]}" text-anchor="middle" fill="url(#foilNum)" stroke="${shades[0]}" stroke-width="3">${num}</text></svg>`
-}
 function builder(index=-1){
  const old=cart[index];let color=old?.color||0,counts=old?.counts.slice()||[3,2,1,1,1]
- show(`<h3 id="modalTitle">Свой набор</h3><div class="build"><div class="model"><div id="preview"></div><small>Схема набора · до 24 шаров на рисунке</small></div>
+ show(`<h3 id="modalTitle">Свой набор</h3><div class="build"><div class="model"><canvas id="preview" width="900" height="600" role="img"></canvas><small id="previewText"></small></div>
  <div class="fields"><div class="line"><label for="num">Возраст</label><input id="num" maxlength="3" inputmode="numeric" value="${old?.num||$('#age').value||6}"><small>800 ₽ за цифру<br>Высота 102 см</small></div>
  <b id="color"></b><div class="swatches">${colors.map(([t,h],i)=>`<button aria-label="${t}" data-color="${i}" style="background:${h}"></button>`).join('')}</div>
  <div class="counts">${kinds.map(({label,p},j)=>`<div class="line"><b>${label}</b><small>${money(p)}</small>${counter(counts[j],label,j)}</div>`).join('')}</div>
@@ -109,7 +123,11 @@ function builder(index=-1){
  $('#color').textContent='Цвет цифр · '+colors[color][0]
  $$('[data-color]').forEach((b,j)=>b.setAttribute('aria-pressed',j===color))
  $$('.counter').forEach((el,j)=>{el.querySelector('b').textContent=counts[j];el.firstChild.disabled=!counts[j]})
- $('#preview').innerHTML=preview(num,color,counts)
+ const total=counts.reduce((s,n)=>s+n,0)
+ const canvas=$('#preview')
+ arrangement(canvas,num,color,counts)
+ canvas.setAttribute('aria-label','Число '+num+'. '+variant)
+ $('#previewText').textContent=total>24?'Схема первых 24 шаров из '+total:'Пример сочетания цветов'
  $('#add').textContent=(old?'Сохранить':'В корзину')+' · '+money(price)
  $('#add').disabled=!num
  $('#add').onclick=()=>{ $('#age').value=num;put({i:-1,qty:old?.qty||1,price,name:'Набор с числом '+num,num,color,counts,variant},index)}
@@ -132,9 +150,10 @@ function summary(x){return x.qty+(x.i===9?' м':' шт.')+' · '+price({...x,pri
 function showCart(){
  $('#quantity').textContent=cart.reduce((s,x)=>s+x.qty,0)
  show(`<div class="fields"><h3 id="modalTitle">Ваш заказ</h3>
- ${cart.length?cart.map((x,j)=>`<div class="row">${x.img?`<img src="${x.img}" alt="">`:`<span class="badge">${x.num||'✦'}</span>`}<div><b>${x.name}</b><p>${esc(subtitle(x))}</p><b>${summary(x)}</b>
+ ${cart.length?cart.map((x,j)=>`<div class="row">${x.img?`<img src="${x.img}" alt="">`:x.i===-1?'<canvas class="setIcon" width="252" height="168"></canvas>':`<span class="badge">${x.num||'✦'}</span>`}<div><b>${x.name}</b><p>${esc(subtitle(x))}</p><b>${summary(x)}</b>
  <div class="controls"><button class="link" data-edit="${j}">Изменить</button><button data-remove="${j}">Убрать</button></div></div></div>`).join('')+`<b>${tally()}</b><small>Итог с учётом доставки и пожеланий мастерская подтвердит отдельно.</small>${button('Оставить заявку','next')}`:'<p>Корзина пока пуста. Соберите свой набор или выберите готовую работу.</p>'+button('Собрать набор','buildNew')}
  <a class="link" href="#catalog" id="continue">Вернуться в каталог</a></div>`)
+ $$('.setIcon').forEach((el,j)=>{const a=cart.filter(x=>x.i===-1)[j];arrangement(el,a.num,a.color,a.counts)})
  if($('#next'))$('#next').onclick=checkout
  if($('#buildNew'))$('#buildNew').onclick=()=>builder()
  $('#continue').onclick=close
@@ -179,7 +198,7 @@ function checkout(){
  if(!/^\+?[\d\s()\-]+$/.test(phone)||!/^(?:7|8)?\d{10}$/.test(phone.replace(/\D/g,'')))return invalid('phone','Проверьте номер. Укажите 10 цифр или 11 с семёркой или восьмёркой.')
  if(!el.namedItem('date').validity.valid)return invalid('date','Проверьте дату праздника.')
  if(!el.namedItem('time').validity.valid)return invalid('time','Уточните время.')
- const details=clean(['Макет sto-sharov-smolensk',...cart.map(x=>[x.name,x.i>123?'фото '+x.i:'',subtitle(x),summary(x)].filter(Boolean).join(' / ')),tally(),customer.date,customer.time,customer.method].filter(Boolean).join(', '))
+ const details=clean(['Макет sto-sharov-smolensk',...cart.map(x=>[x.name,x.i>123?'фото '+(x.source||x.i):'',subtitle(x),summary(x)].filter(Boolean).join(' / ')),tally(),customer.date,customer.time,customer.method].filter(Boolean).join(', '))
  const data={site:location.hostname,name,phone,details,comment:clean(customer.comment),website:customer.website}
  busy=true;err.textContent='';$('#fallback').hidden=true
  for(const b of modal.querySelectorAll('button,input,textarea,select'))b.disabled=true
