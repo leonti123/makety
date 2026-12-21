@@ -263,3 +263,5 @@ dialog:has(form) .close{position:absolute;right:0;top:0;float:none}
  .actions a,.actions .primary{white-space:nowrap}
  .actions .primary{padding:12px 9px}
 }
+
+#choose{margin-bottom:14px}

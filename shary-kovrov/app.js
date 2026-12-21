@@ -108,7 +108,7 @@ function refresh(){
 }
 const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽'
 function photoText(p){
- return p[1].startsWith('Наклейка «')?p[1].slice(10,-1).replace(', с сердечком',' ♡'):p[0]==='9477036'?'Ваша надпись':''
+ return p[0]==='9477036'?'Ваша надпись':''
 }
 function inscription(value){
  const words=value.split(' ').flatMap(w=>w.match(/.{1,14}/gu)||[]),lines=[]
@@ -125,15 +125,12 @@ function inscription(value){
  <text x="130" y="${149-(lines.length-1)*size*.57}" transform="rotate(-6 130 150)" font-size="${size}" fill="#442633" text-anchor="middle">${lines.map((l,i)=>`<tspan x="130" dy="${i?size*1.14:0}">${esc(l)}</tspan>`).join('')}</text></svg>`
 }
 const gallery=[
- ['graduation','Выпускной в детском саду','Золотые цифры, пастельные колонны и звёзды над сценой. Год можно изменить.','895'],
+ ['love','Для любимых','Большое сердце с надписью и фонтан из красных сердец.','858'],
+ ['gold','Чёрный с золотом','Два фонтана с золотой и серебряной звёздами.','873'],
  ['party','Девичник','Кольцо с бриллиантом, фонтаны из сердец и шары под потолком.','899'],
- ['clouds','Встреча малыша','Сонные облака, серебряные звёзды и нежно-голубые шары.','942'],
- ['meadow','Ромашки и божьи коровки','Зелёная гирлянда с цветами, листочками и длинными нитями из белых шаров.','898'],
- ['flight','Праздник с самолётом','Оформление зала и фотозоны в голубых и серебристых тонах.','895'],
- ['seven','Семь лет','Яркая семёрка, бирюзовый фонтан и розовые шарики на стене.','900'],
- ['love','День влюблённых','Большое сердце с надписью и фонтан из красных сердец.','858'],
- ['star','Звезда выпускника','Звезда с надписью «До свидания, детский сад!» для выпускной фотозоны.','895'],
- ['curtains','Выпускной со звёздами','Красные колонны с золотыми звёздами, цифры и шары под потолок.','895']
+ ['lion','Львёнок в короне','Золотой львёнок и фонтан в тёплых оранжевых тонах.','901'],
+ ['ivory','Шоколад и айвори','Сердца, большой светлый шар и фонтан в шоколадных оттенках.','940'],
+ ['corgi','Корги','Два фонтана из белых, золотых и оранжевых шаров. Между ними — корги.','934']
 ]
 const reel=$('.reel')
 reel.innerHTML=gallery.map(([pic,title],i)=>`<button data-work="${i}"><img src="img/${pic}.webp" alt=""><span>${title}<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></span></button>`).join('')
@@ -150,8 +147,8 @@ function work(n){
  const i=(n+gallery.length)%gallery.length,[pic,title,caption]=gallery[i]
  openModal(`<div class="detail galleryView"><img src="img/${pic}.webp" alt="${title}"><div>
  <div class="turns"><button data-next="${i-1}" aria-label="Назад">←</button><span>${i+1} / ${gallery.length}</span><button data-next="${i+1}" aria-label="Вперёд">→</button></div>
- <h2 id="heading">${title}</h2><p>${caption}</p><p class="note">Подберём размер и цвета под ваш зал. Стоимость уточним по телефону.</p>
- <button class="primary" data-example="${i}">Хочу такое оформление</button></div></div>`,true)
+ <h2 id="heading">${title}</h2><p>${caption}</p><p class="note">Подберём цвета и количество шаров. Стоимость уточним по телефону.</p>
+ <button class="primary" data-example="${i}">Хочу такой набор</button></div></div>`,true)
 }
 function award(){
  openModal('<h2 id="heading">Сделано в Коврове</h2><img class="diploma" src="img/prize.webp" alt="Вручение грамоты победителя премии 2026 года">')
@@ -175,7 +172,7 @@ function render(){
  let p=products[i];return (group<0||p[3].includes(group))&&query.split(' ').every(q=>norm([p[1],...p[3].map(k=>groups[k]),p[5]].join(' ')).includes(q))})
  if(sort)list.sort((i,j)=>{let a=price(products[i]),b=price(products[j]);return !a||!b?!!b-!!a:sort===1?a-b:b-a})
  else list.sort((a,b)=>Number(!!(products[b][4]||photoText(products[b])))-Number(!!(products[a][4]||photoText(products[a]))))
- if(!sort&&(query||group===11))list.sort((a,b)=>{const rank=i=>norm(products[i][1])===query?2:products[i][0]==='9477036'?1:0;return rank(b)-rank(a)})
+ if(!sort&&(query||group===groups.indexOf('Надписи')))list.sort((a,b)=>{const rank=i=>norm(products[i][1])===query?2:products[i][0]==='9477036'?1:0;return rank(b)-rank(a)})
  $('#amount').textContent='Найдено '+list.length
  if(!query&&!sort&&group===-1){
    const personal=list.findIndex(i=>products[i][0]==='9477036')
@@ -191,7 +188,7 @@ function detail(i){
  let p=products[i],[id,t,c,k,pic,d]=p,hero=['goat','corgi','lion','bear','money'].indexOf(pic)
  const text=photoText(p),custom=id==='9477036'
  const media=pic?`<img src="img/${pic}.webp" alt="${esc(t)}">`:text?`<div id="letter">${inscription(text)}</div>`:''
- const msg=text?'Шар в цену не входит. На фото пример надписи. Шрифт и цвет согласуем.':k.includes(7)?'Стоимость оформления зависит от размера и места установки.':!pic&&k.includes(10)?'Рисунок и доступные цвета подтвердим при заказе.':'Состав и наличие подтвердим по телефону.'
+ const msg=text?'Выберите гелиевый шар отдельно. Здесь указана стоимость надписи. Шрифт и цвет согласуем.':!pic&&k.includes(groups.indexOf('Шары поштучно'))?'Рисунок и доступные цвета подтвердим при заказе.':'Состав и наличие подтвердим по телефону.'
  openModal(`<div class="${media?'detail':''}">${media}<div><h2 id="heading">${esc(t)}</h2><strong class="price">${c||'Стоимость по запросу'}</strong>${d?'<p>'+d+'</p>':''}${custom?'<label class="personal">Текст на шаре<textarea rows="2" id="message" maxlength="48" required placeholder="С днём рождения, Маша!"></textarea></label>':''}<p class="note">${msg}</p><button class="primary" data-add="${i}">Добавить в заказ</button>${hero>=0?`<button class="outline" data-change="${hero}">Собрать с этой фигуркой</button>`:''}</div></div>`,!!media)
  if(custom)$('#message').oninput=e=>{e.target.setCustomValidity('');$('#letter').innerHTML=inscription(clean(e.target.value)||text)}
 }
@@ -209,9 +206,9 @@ function badge(){
  let n=order.reduce((a,b)=>a+b.qty,0)
  $('.basket b').textContent=n;document.body.classList.toggle('hasOrder',n>0);$('.basket').setAttribute('aria-label','Открыть заказ, позиций '+n)
 }
-function add(t,id,c='',pic='',set=null,quote=false){
+function add(t,id,c='',pic='',set=null){
  let found=order.find(r=>r.id===id&&r.t===t)
- if(found)found.qty++;else order.push({t,id,c,qty:1,pic,set,quote})
+ if(found)found.qty++;else order.push({t,id,c,qty:1,pic,set})
  cart()
 }
 function cart(){
@@ -223,38 +220,37 @@ function estimate(){
  let amount=0,unknown=0,minimum=false
  for(const item of order){
   const value=valueOfPrice(item.c)
-  if(!value||item.c.includes('за м')||item.quote)unknown+=item.qty
+  if(!value)unknown+=item.qty
   else {amount+=value*item.qty;minimum ||= item.c.startsWith('от ')}
  }
  const local=fields.delivery.value==='По Коврову'
- const fee=!local?null:amount>=3000?0:unknown||minimum?null:200
- const full=!unknown&&!minimum&&fee!==null
+ const fee=!local?null:amount>=3000?0:unknown||minimum?null:300
+ const shipping=!local?'Уточним':fee===0?'Бесплатно':'от 300 ₽'
  const known=(minimum?'от ':'')+money(amount)
- return {amount,unknown,fee,full,known,label:full?'Предварительно '+money(amount+fee):amount?'По известным ценам '+known:'Стоимость по запросу'}
+ const total=order.length&&fee!==null&&!unknown?((minimum||fee>0?'от ':'')+money(amount+fee)):''
+ const label=(!local?'Стоимость доставки уточним':fee===0?'Бесплатная доставка':'Доставка '+shipping)+(local&&(fee===null||!order.length)?' (при заказе от 3 000 ₽ бесплатно)':'')+(total?', предварительно '+total:amount?', по известным ценам '+known:'')
+ return {amount,unknown,fee,known,shipping,total,label}
 }
 function totals(){
  const target=$('#total')
  if(!target)return
- target.hidden=!order.length
- const {amount,unknown,fee,full,known}=estimate()
+ const {amount,unknown,fee,known,shipping,total}=estimate()
  const local=fields.delivery.value==='По Коврову'
- const shipping=fee===null?'Уточним':fee===0?'Бесплатно':money(fee)
- const rest=local&&amount<3000?(fee===null?'По Коврову 200 ₽, от 3 000 ₽ бесплатно.':'До бесплатной доставки '+money(3000-amount)):''
- target.innerHTML=`<div><span>${unknown?'По известным ценам':'Товары'}</span><b>${amount?known:'Уточним'}</b></div>
+ const rest=local&&amount<3000?(fee===null||!order.length?'При заказе от 3 000 ₽ по Коврову бесплатно.':'До бесплатной доставки '+money(3000-amount)):''
+ target.innerHTML=`${order.length?`<div><span>${unknown?'По известным ценам':'Товары'}</span><b>${amount?known:'Уточним'}</b></div>`:''}
  ${unknown?`<div><span>Отдельный расчёт</span><b>${unknown} шт.</b></div>`:''}
  <div><span>Доставка</span><b>${shipping}</b></div>
- ${full?`<div class="grand"><strong>Предварительно</strong><strong>${money(amount+fee)}</strong></div>`:''}
+ ${total?`<div class="grand"><strong>Предварительно</strong><strong>${total}</strong></div>`:''}
  ${rest?'<small>'+rest+'</small>':''}
  ${unknown?'<small>В сумму не входят позиции с индивидуальным расчётом.</small>':''}`
 }
 fields.delivery.addEventListener('change',totals)
 function row(r,i){
  const {t,c,qty,pic,set}=r
- const inscriptionText=t.match(/^(?:Надпись на шар|Наклейка) «(.+)»$/)?.[1]
+ const inscriptionText=t.match(/^Надпись на шар «(.+)»$/)?.[1]
  const icon=inscriptionText?inscription(inscriptionText):pic?`<img src="img/${pic}.webp" alt="">`:set?preview(set):''
- const rate=c&&!r.quote&&!c.includes('за м')
- const subtotal=rate&&qty>1?(c.startsWith('от ')?'от ':'')+money(valueOfPrice(c)*qty):''
- return `<div class="basketrow">${icon?'<div class="mini">'+icon+'</div>':''}<div class="cartTitle"><b>${esc(t)}</b><span>${c||'Цена по запросу'}${subtotal?' × '+qty+' = '+subtotal:''}${r.quote||c.includes('за м')?' · расчёт отдельно':''}</span></div><div class="counter"><button data-delta="-1" data-i="${i}" aria-label="${qty===1?'Удалить':'Уменьшить'} ${esc(t)}">${qty===1?'×':'−'}</button>${qty}<button data-delta="1" data-i="${i}" aria-label="Добавить ещё ${esc(t)}">+</button></div></div>`
+ const subtotal=c&&qty>1?(c.startsWith('от ')?'от ':'')+money(valueOfPrice(c)*qty):''
+ return `<div class="basketrow">${icon?'<div class="mini">'+icon+'</div>':''}<div class="cartTitle"><b>${esc(t)}</b><span>${c||'Цена по запросу'}${subtotal?' × '+qty+' = '+subtotal:''}</span></div><div class="counter"><button data-delta="-1" data-i="${i}" aria-label="${qty===1?'Удалить':'Уменьшить'} ${esc(t)}">${qty===1?'×':'−'}</button>${qty}<button data-delta="1" data-i="${i}" aria-label="Добавить ещё ${esc(t)}">+</button></div></div>`
 }
 function rows(){
  badge()
@@ -267,7 +263,7 @@ form.onsubmit=async e=>{
  if(name.length<2||!/[а-яёa-z]/i.test(name))fields.name.setCustomValidity('Введите имя')
  if(!/^[+\d ()-]+$/.test(phone)||!/^([78])?\d{10}$/.test(phone.replace(/\D/g,'')))fields.phone.setCustomValidity('Проверьте номер телефона')
  if(!form.reportValidity())return
- let details=['Макет shary-kovrov',...order.map(r=>r.t+' ('+r.id+') × '+r.qty+(r.c?' · '+r.c:'')),v.day&&'Дата '+v.day.split('-').reverse().join('.'),v.hour&&'Время '+v.hour,v.delivery,order.length&&estimate().label].filter(Boolean).join(', ')
+ let details=['Макет shary-kovrov',...order.map(r=>r.t+' ('+r.id+') × '+r.qty+(r.c?' · '+r.c:'')),v.day&&'Дата '+v.day.split('-').reverse().join('.'),v.hour&&'Время '+v.hour,v.delivery,estimate().label].filter(Boolean).join(', ')
  let btn=form.querySelector('button'),warning=form.querySelector('.warn')
  if(details.length>3000){warning.textContent='Разделите заказ на две заявки.';return}
  sending=true;warning.textContent='';btn.disabled=true;btn.textContent='Отправляем…';form.inert=true;$('#rows').inert=true;$('.close').disabled=true
@@ -300,7 +296,7 @@ document.addEventListener('click',e=>{
  if('next'in d)work(+d.next)
  if('shift'in d)shift(+d.shift)
  if('award'in d)award()
- if('example'in d){const [pic,title,,post]=gallery[+d.example];add('Оформление «'+title+'»','пост '+post,'',pic)}
+ if('example'in d){const [pic,title,,post]=gallery[+d.example];add('Набор «'+title+'»','пост '+post,'',pic)}
  if('hero'in d){settings.hero=+d.hero;if(!dialog.open){saved=null;settings.colors=[[0,1],[1,5],[1,0],[3,5],[6,1]][settings.hero];settings.num=5;}show();if(dialog.open)refresh();$(dialog.open?'#people [aria-pressed=true]':'#heroes [aria-pressed=true]').focus({preventScroll:true})}
  if('num'in d){settings.num=+d.num;refresh();$('.numbers [aria-pressed=true]').focus({preventScroll:true})}
  if('color'in d){
@@ -316,13 +312,13 @@ document.addEventListener('click',e=>{
  if('id'in d)detail(+d.id)
  if('change'in d){settings={hero:+d.change,num:5,colors:[[0,1],[1,5],[1,0],[3,5],[6,1]][+d.change]};saved=null;builder()}
  if('add'in d){
-   let [id,t,c,k,pic]=products[d.add]
+   let [id,t,c,,pic]=products[d.add]
    if(id==='9477036'){
      const input=$('#message'),txt=clean(input.value)
      if(!txt){input.setCustomValidity('Введите текст для надписи');input.reportValidity();return}
      t+=' «'+txt+'»'
    }
-   add(t,id,c,pic,null,id==='8233450'||k.includes(7)&&!k.includes(10)&&!k.includes(3)&&!k.includes(0))
+   add(t,id,c,pic)
  }
  if('cart'in d)cart()
  if('delta'in d){if(!(order[d.i].qty+=+d.delta))order.splice(+d.i,1);rows()}
