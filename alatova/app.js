@@ -14,14 +14,49 @@ function menuOpen(show){
 }
 burger.onclick=()=>menuOpen(!nav.classList.contains('open'))
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menuOpen(false)})
+const prompts=['Собрать торт','Собрать коробку','Собрать коробку','Выбрать бенто','Выбрать начинку','Выбрать начинку','Выбрать вкус','Выбрать набор','Выбрать вкус','Выбрать набор']
 function render(cat=0){
   $('#tabs').innerHTML=['Все','Торты','Моти и макарон','Другие'].map((t,i)=>`<button data-cat="${i}" aria-pressed="${i===cat}">${t}</button>`).join('')
-  $('#products').innerHTML=menu.map((p,i)=>cat&&cat!==p.group?'':`<button class="product" data-open="${i}">${photo(i===0?'heart':p.pics[0][0],p.name)}<strong>${p.name}</strong><small>${p.hint}</small><b>${p.price}</b></button>`).join('')
-  $('#products button[data-open="0"]')?.setAttribute('data-pic','1')
+  const products=$('#products')
+  products.dataset.filter=cat
+  products.innerHTML=menu.map((p,i)=>{
+    if(cat&&cat!==p.group)return ''
+    const img=i===0?'heart':p.pics[0][0]
+    const featured=i<3
+    return `<button class="product ${featured?'signature':''}" data-open="${i}" data-pic="${i===0?1:0}">
+      <span class="cover"><img src="img/${img}.webp" alt="">${featured?`<span class="ribbon">${p.hint.split(' · ')[0]}</span>`:''}</span>
+      <span class="info"><strong>${p.name}</strong><small>${featured?['Оформление на выбор · от 1,5 кг','4, 6, 9 или 12 штук','От 5 штук · 200 ₽ за штуку'][i]:p.hint}</small>
+      <b>${p.price}</b><span class="go">${prompts[i]}${svg('arrow')}</span></span></button>`
+  }).join('')
 }
 render()
-$('#taste').innerHTML=[['slice','Молочный ломтик',0,9],['carrot','Морковный',9,13],['ice','Шоколадное мороженое',13,21]].map(([img,alt,a,b])=>
-  `<div class="tier"><img src="img/${img}.webp" alt="${alt} в разрезе"><h3>${a===13?'Премиум':a?'От 2 кг':'От 1,5 кг'}</h3><p>${a===13?'От 2 кг · 2 200':'2 000'} ₽/кг</p>${fillings.slice(a,b).map(([name],i)=>`<button data-open="0" data-f="${a+i}">${name}${svg('arrow')}</button>`).join('')}</div>`).join('')
+const cuts=[
+ ['slice','Молочный ломтик',[5]],['summer','Ягодный мусс',[2,3]],['ice','Шоколадное мороженое',[13]],
+ ['stripe','Ягодная прослойка',[2,7]],['carrot','Морковный',[12]],['dark','Тёмные коржи',[4,16]]
+]
+const styles=[
+ ['Все 21',fillings.map((_,k)=>k)],['Шоколадные',[0,4,5,6,7,9,13,15,16,18]],['С ягодами и фруктами',[2,3,7,10,14,19]],
+ ['Орехи и кокос',[4,9,12,16,19,20]],['Нежные и сливочные',[1,2,5,8,10,11,13,17,19,20]]
+]
+const rateText=k=>(k<9?'от 1,5 кг':'от 2 кг')+' · '+rub(k<13?2000:2200)+'/кг'
+$('#taste').innerHTML=`<div class="cuts">${cuts.map(([img,n],i)=>`<button data-cut="${i}" aria-label="Увеличить разрез · ${n}"><img src="img/${img}.webp" alt="${n}"><span>${svg('plus')}</span></button>`).join('')}</div>
+  <div class="filters tabs">${styles.map(([t],i)=>`<button data-style="${i}" aria-pressed="${i===0}">${t}</button>`).join('')}</div>
+  <div id="variants">${fillings.map(([name,desc],k)=>`<article><button data-open="0" data-f="${k}"><span><strong>${name}</strong><small>${rateText(k)}</small></span>${svg('arrow')}</button><p>${desc}</p></article>`).join('')}</div>`
+document.querySelectorAll('[data-style]').forEach((el,j)=>el.onclick=()=>{
+  document.querySelectorAll('[data-style]').forEach((b,k)=>b.setAttribute('aria-pressed',j===k))
+  document.querySelectorAll('#variants article').forEach((v,k)=>v.hidden=!styles[j][1].includes(k))
+})
+function openCut(j){
+  const [img,title,similar]=cuts[j]
+  const matched=similar.length===1
+  const actions=similar.map(k=>`<button class="pair" data-open="0" data-f="${k}"><span>${matched?'Выбрать начинку':fillings[k][0]}<small>${rateText(k)}</small></span>${svg('arrow')}</button>`).join('')
+  show(`<div class="cutDetail"><img src="img/${img}.webp" alt="${title}">
+  <div><h2 id="dialogTitle">${title}</h2><p>${matched?fillings[similar[0]][1]:'Пример из моего альбома. Если вам нравится такой разрез, посмотрите похожие начинки.'}</p>
+  ${actions}<div class="browse"><button data-prev aria-label="Предыдущий разрез">${svg('arrow')}</button><span>${j+1} из ${cuts.length}</span><button data-next aria-label="Следующий разрез">${svg('arrow')}</button></div></div></div>`,'cut')
+  $('[data-prev]').onclick=()=>openCut((j+cuts.length-1)%cuts.length)
+  $('[data-next]').onclick=()=>openCut((j+1)%cuts.length)
+}
+document.querySelectorAll('[data-cut]').forEach((el,j)=>el.onclick=()=>openCut(j))
 $('#works').innerHTML=works.map(([key,title],i)=>`<button data-pic="${i}" data-open="0" class="work">${photo(key,title,'arrow')}${title}</button>`).join('')
 function gallery(expanded){
   document.querySelectorAll('.work').forEach((el,i)=>el.hidden=!expanded&&i>=(innerWidth<=1020?4:5))
@@ -64,37 +99,156 @@ document.addEventListener('click',e=>{
 })
 const opts=(values,sel)=>values.map((name,i)=>`<option value="${i}" ${sel===i?'selected':''}>${name}</option>`).join('')
 const input=(id,label,type,min,max,value,step=1)=>`<div><label for="${id}">${label}</label><input id="${id}" type="${type}" min="${min}" max="${max}" step="${step}" value="${value}" required></div>`
+// Координаты центров разрезов в фотографиях Екатерины
+const bitePhotos=[
+  {0:['fruit',22,82,3.3],1:['mochicuts',76,81,3.3],2:['dubai',55,55,1.8],3:['lotus',48,58,1.9],
+   4:['milk',47,56,1.5],5:['fruit',74,33,3.5],6:['blackcurrant',50,55,1.9],7:['nuts',50,52,1.5],11:['cherry',50,62,1.7],8:['apricot',52,59,1.9],
+   10:['straw',53,60,1.65],12:['fruit',74,81,3.2],13:['fruit',24,33,3.3],14:['raspberrycut',50,55,1.9],
+   15:['mochicuts',76,30,3.2],16:['crisp',50,51,1.65],17:['citrus',50,53,1.5],18:['double',50,50,1.45]},
+  {3:['macuts',54,30,3.7],6:['macuts',66,62,3.7],8:['macuts',31,42,3.6]}
+]
+const shades=[
+ ['b67540','9e5633','a4793c','c59467','f0c4ae','ed9455','b85a95','afbe80','dbe488','99bd85','ec8c96','c54c66','ffd273','dd7461','ffdaa8','dfb681','accbe7','ffe88f','f5ebd7'],
+ ['80432b','ffc765','ba8760','ad623e','d89747','ffe4b2','afcb60','ec6973','b169aa','f6e5cb','90c999','f8db6b','b493ca']
+]
+function buildBox(i,edit){
+  const old=cart[edit],p=menu[i],isMochi=i===1,names=p.flavors,colors=shades[i-1]
+  let size=old?.size??(isMochi?1:0),extra=old?.extra??isMochi
+  let pieces=old?[...old.mix]:[]
+  const max=()=>p.counts[size]
+  const price=()=>isMochi&&!extra?p.costs[size]:max()*200
+  const flavorCount=k=>pieces.filter(v=>v===k).length
+  const color=k=>'--tone:#'+colors[k]
+  function circle(k){
+    const img=bitePhotos[i-1][k]
+    if(!img)return `<span class="bonbon" style="${color(k)}"><i></i></span>`
+    const [file,x,y,z]=img
+    return `<span class="sample"><img src="img/${file}.webp" alt="" style="width:${z*100}%;transform:translate(-${x}%,-${y}%)"></span>`
+  }
+  show(`<div class="builder ${isMochi?'mo':'ma'}">
+    <div class="packing">
+      <h2 id="dialogTitle">${p.name}</h2>
+      <div class="packsize"><strong>Штук в коробке</strong><div id="sizes" class="choices">${p.counts.map((n,k)=>`<button data-id="${k}">${n}</button>`).join('')}</div></div>
+      <div class="trayWrap"><div id="tray"></div></div>
+      <div class="trayStatus"><b id="progress" role="status"></b><button id="empty">Сбросить</button></div>
+      <p class="fine">Нажмите на пирожное в коробке, чтобы убрать его. Наличие уточню на вашу дату.</p>
+    </div>
+    <div class="pick">
+      <div class="scrollPick">
+        <h3>Соберите коробку</h3>
+        <p class="fine">Добавляйте вкусы по одному. На свободные места я подберу ассорти. Цвета на схеме условные.</p>
+        <div class="boxExample"><img id="big" src="" alt=""><div>${isMochi?
+        '<strong>Моти с открыткой</strong><label class="consent"><input type="checkbox" id="extra">Декор из шоколада и ягод</label>':
+        '<strong>Миндальные макарон</strong><p class="fine">Диаметр 4,5–5 см · 200 ₽ за штуку</p>'}</div></div>
+        <div class="pickList">${names.map((n,k)=>`<div class="tasteRow" style="${color(k)}">
+          <button data-index="${k}" aria-label="Добавить · ${n}">${circle(k)}<span>${n}</span></button>
+          <div class="step"><button data-less="${k}" aria-label="Убрать · ${n}">−</button><b>0</b><button data-plus="${k}" aria-label="Ещё одно · ${n}">+</button></div></div>`).join('')}
+        </div>
+        <label for="note">${isMochi?'Подпись на открытке и пожелания':'Пожелания'}</label><textarea id="note" rows="2" maxlength="160" placeholder="По желанию">${safe(old?.note||'')}</textarea>
+      </div>
+      <div class="finishBox"><button id="repeat" class="textlink">Повторить вкусы до полной коробки</button><button class="btn" id="add"></button></div>
+    </div>
+  </div>`,'item')
+  const bigPhoto=()=>isMochi?(extra?'mochi':'plain'):'macaron'
+  const tray=$('#tray'),rows=[...document.querySelectorAll('.tasteRow')]
+  function paint(){
+    const n=max(),rest=n-pieces.length,cols=({4:2,5:5,6:3,9:3,10:5,12:4,15:5,25:5,36:6})[n]
+    tray.dataset.count=n
+    tray.style.setProperty('--cols',cols)
+    tray.style.setProperty('--rows',n/cols)
+    tray.classList.toggle('dressed',extra)
+    tray.innerHTML=Array.from({length:n},(_,j)=>{
+      const k=pieces[j]
+      if(k==null)return '<span class="free" aria-hidden="true">✧</span>'
+      return `<button class="bonbon" style="${color(k)}" data-slot="${j}" aria-label="Убрать ${names[k]}, место ${j+1}" title="${names[k]}"><i></i></button>`
+    }).join('')
+    $('#big').src='img/'+bigPhoto()+'.webp'
+    $('#big').alt=isMochi?(extra?'Моти с декором':'Классические моти'):'Набор макарон'
+    $('#progress').textContent=pieces.length?(rest?'Выбрано '+pieces.length+' из '+n+' · ассорти '+rest:'Коробка собрана · '+n+' из '+n):'Ассорти · '+n+' шт.'
+    $('#empty').disabled=!pieces.length
+    const repeat=$('#repeat')
+    repeat.disabled=!rest||!pieces.length
+    repeat.textContent=!rest?'Чтобы заменить вкус, уберите один':!pieces.length?'Выберите вкусы или оставьте ассорти':'Повторить вкусы до полной коробки'
+    $('#add').textContent=(old?'Сохранить':pieces.length?'Добавить в заказ':'Добавить ассорти')+' · '+rub(price())
+    document.querySelectorAll('#sizes button').forEach((el,k)=>el.setAttribute('aria-pressed',k===size))
+    rows.forEach((row,k)=>{
+      const count=flavorCount(k)
+      row.classList.toggle('picked',count>0)
+      row.querySelector('b').textContent=count
+      row.querySelector('[data-less]').disabled=!count
+      row.querySelector('[data-plus]').disabled=!rest
+      row.querySelector('[data-index]').disabled=!rest
+    })
+  }
+  function append(k){if(pieces.length<max()){pieces.push(k);paint()}}
+  function remove(j){if(j>=0){pieces.splice(j,1);paint()}}
+  tray.onclick=e=>{
+    const slot=e.target.closest('button')
+    if(!slot)return
+    const at=+slot.dataset.slot
+    remove(at)
+    ;(tray.children[Math.min(at,pieces.length-1)]||$('#add')).focus({preventScroll:true})
+  }
+  rows.forEach((row,k)=>{
+    row.querySelector('[data-index]').onclick=row.querySelector('[data-plus]').onclick=()=>append(k)
+    row.querySelector('[data-less]').onclick=()=>remove(pieces.lastIndexOf(k))
+  })
+  document.querySelectorAll('#sizes button').forEach((el,k)=>el.onclick=()=>{
+    size=k
+    pieces=pieces.slice(0,max())
+    paint()
+  })
+  $('#empty').onclick=()=>{pieces=[];paint()}
+  $('#repeat').onclick=()=>{
+    const chosen=pieces.slice()
+    if(chosen.length)while(pieces.length<max())pieces.push(chosen[pieces.length%chosen.length])
+    paint()
+  }
+  if(isMochi){
+    $('#extra').checked=extra
+    $('#extra').onchange=e=>{extra=e.target.checked;paint()}
+  }
+  $('#add').onclick=()=>{
+    const lines=[max()+' шт.']
+    if(isMochi)lines.push(extra?'с оформлением':'без оформления')
+    for(const k of new Set(pieces))lines.push(names[k]+' × '+flavorCount(k))
+    if(pieces.length<max())lines.push('Ассорти × '+(max()-pieces.length))
+    const entry={i,size,extra,mix:[...pieces],lines,img:bigPhoto(),price:price(),note:clean($('#note').value)}
+    if(old)cart[edit]=entry
+    else cart.push(entry)
+    refresh();checkout()
+  }
+  paint()
+}
 function product(i,pic=0,f=0,edit=-1){
   returnToCart=edit>=0
-  const old=cart[edit],p=menu[i],cake=i===0||i===4,mix=i===1||i===2
+  if(i===1||i===2)return buildBox(i,edit)
+  const old=cart[edit],p=menu[i],cake=i===0||i===4
   let custom=old?.custom||false
-  let size=old?.size??(i===1?1:0),extra=old?.extra??(i===1)
-  let mixSet=new Set(old?.mix||[])
+  let size=old?.size??0,extra=old?.extra??false
   const options=(list,id,sel)=>`<div class="choices" id="${id}">${list.map((n,j)=>`<button type="button" aria-pressed="${j===sel}" data-id="${j}">${n}</button>`).join('')}</div>`
   const names=i===0?fillings.map(v=>v[0]):p.flavors
   const minimum=()=>i===0&&f>=9?2:1.5
   const rate=()=>i===4||f>=13?2200:2000
-  const mainPhoto=()=>i===1&&!extra?'plain':p.pics[pic][0]
+  const mainPhoto=()=>p.pics[pic][0]
   show(`<div class="item"><div class="visual"><img id="big" src="img/${mainPhoto()}.webp" alt="${p.name}">
     ${p.pics.length>1?`<div class="thumbs">${p.pics.map(([k,a],j)=>`<button type="button" data-thumb="${j}" aria-pressed="${j===pic}"><img src="img/${k}.webp" alt="${a}"></button>`).join('')}</div><small id="caption"></small>`:''}</div>
     <form class="params"><h2 id="dialogTitle">${p.name}</h2><p class="description">${p.desc}</p>
     ${i===0||i===3?'<label class="consent"><input type="checkbox" id="custom">Хочу свой вариант оформления</label>':''}
-    ${names&&!mix?`<label for="flavor">Начинка</label><div class="selectWrap"><span id="chosen" aria-hidden="true">${names[f]}</span><select id="flavor">${opts(names,f)}</select></div>`:''}
+    ${names?`<label for="flavor">Начинка</label><div class="selectWrap"><span id="chosen" aria-hidden="true">${names[f]}</span><select id="flavor">${opts(names,f)}</select></div>`:''}
     ${i===0?'<p class="fine" id="explain"></p>':''}
     ${cake?`<div class="line">${input('guests','Гостей','number',1,999,old?.guests||8)}${input('weight','Вес, кг','number',minimum(),999,old?.weight||minimum(),.1)}</div><p id="estimate" class="fine"></p>`:''}
     ${i===8?input('units','Количество, шт.','number',4,999,old?.units||4):''}
-    ${p.sizes||mix?`<div class="label">${mix?'Штук в коробке':'Вариант'}</div>${options(mix?p.counts:p.sizes,'sizes',size)}`:''}
-    ${i===1?'<label class="consent"><input type="checkbox" id="extra">Украсить шоколадом и ягодами</label>':''}
+    ${p.sizes?`<div class="label">Вариант</div>${options(p.sizes,'sizes',size)}`:''}
     ${i===3?'<label class="consent"><input type="checkbox" id="extra">Сложный рисунок или печать (+200 ₽)</label>':''}
-    ${mix?`<div class="label">Какие вкусы положить?</div><p class="fine">Выберите любимые или оставьте ассорти. Состав и наличие на сегодня уточню при подтверждении.</p><div id="mix" class="choices"><button type="button" data-index="-1">Ассорти</button>${names.map((n,j)=>`<button type="button" data-index="${j}">${n}</button>`).join('')}</div><p role="status" id="limit" class="fine"></p>`:''}
-    <label for="note">${i===1?'Подпись на открытке и пожелания':cake||i===3?'Надпись и пожелания к оформлению':'Пожелания'}</label><textarea id="note" rows="2" maxlength="160" placeholder="По желанию">${safe(old?.note||'')}</textarea>
+    <label for="note">${cake||i===3?'Надпись и пожелания к оформлению':'Пожелания'}</label><textarea id="note" rows="2" maxlength="160" placeholder="По желанию">${safe(old?.note||'')}</textarea>
     <div class="bottom"><button class="btn" type="submit" id="add"></button></div></form></div>`,'item')
   const weight=$('#weight'),guests=$('#guests')
   function choose(){
     $('#big').src='img/'+mainPhoto()+'.webp'
     if($('#caption')){
-      $('#caption').textContent=custom?'Свой вариант · фото для примера':i===1&&!extra?'Классические моти':p.pics[pic][1]
-      document.querySelectorAll('[data-thumb]').forEach((b,j)=>b.setAttribute('aria-pressed',!custom&&j===pic&&(i!==1||extra)))
+      $('#caption').textContent=custom?'Свой вариант · фото для примера':p.pics[pic][1]
+      document.querySelectorAll('[data-thumb]').forEach((b,j)=>b.setAttribute('aria-pressed',!custom&&j===pic))
     }
   }
   function update(){
@@ -105,14 +259,6 @@ function product(i,pic=0,f=0,edit=-1){
       $('#estimate').textContent='На '+count+' чел. ориентир '+kg(count*.15)+' – '+kg(count*.2)+'. Минимум '+kg(minimum())+' по '+rub(rate())+'/кг. Декор отдельно.'+(v>=4?' Доставка в подарок.':'')
       price=weight.validity.valid?Math.round(v*rate()):0
       lines.push(kg(v),count+' чел.')
-    }else if(mix){
-      const count=p.counts[size]
-      price=i===1&&!extra?p.costs[size]:count*200
-      lines.push(count+' шт.')
-      if(i===1)lines.push(extra?'с оформлением ('+p.pics[pic][1]+')':'без оформления')
-      lines.push(mixSet.size?Array.from(mixSet,j=>names[j]).join(' + '):'Ассорти')
-      document.querySelectorAll('[data-index]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.index===-1?!mixSet.size:mixSet.has(+b.dataset.index)))
-      $('#limit').textContent=mixSet.size===count?'Выбрано максимум вкусов для этой коробки. Снимите один, чтобы заменить.':''
     }else if(i===8){
       price=null;lines.push($('#units').value+' шт.')
     }else{
@@ -121,9 +267,9 @@ function product(i,pic=0,f=0,edit=-1){
       if(extra)lines.push('рисунок или печать')
     }
     if(i===0||i===3)lines.unshift(custom?'Свой вариант оформления':p.pics[pic][1])
-    if(!mix&&names)lines.unshift(names[f])
+    if(names)lines.unshift(names[f])
     $('#add').textContent=(old?'Сохранить':'Добавить в заказ')+(price?' · '+rub(price):'')
-    return {i,pic,f,custom,size,extra,mix:[...mixSet],weight:weight?.value,guests:guests?.value,units:$('#units')?.value,note:clean($('#note').value),img:mainPhoto(),price,lines}
+    return {i,pic,f,custom,size,extra,weight:weight?.value,guests:guests?.value,units:$('#units')?.value,note:clean($('#note').value),img:mainPhoto(),price,lines}
   }
   function recommend(){if(guests.validity.valid)weight.value=Math.max(minimum(),Math.round(+guests.value*1.75)/10)}
   if(cake){
@@ -147,20 +293,11 @@ function product(i,pic=0,f=0,edit=-1){
   document.querySelectorAll('[data-thumb]').forEach((b,j)=>b.onclick=()=>{
     pic=j
     if($("#custom")){custom=false;$("#custom").checked=false}
-    if(i===1){extra=true;$('#extra').checked=true}
     choose();update()
   })
   document.querySelectorAll('#sizes button').forEach((b,j)=>b.onclick=()=>{
     size=j
-    if(mix&&mixSet.size>p.counts[j])mixSet=new Set([...mixSet].slice(0,p.counts[j]))
     document.querySelectorAll('#sizes button').forEach((el,n)=>el.setAttribute('aria-pressed',n===j))
-    update()
-  })
-  document.querySelectorAll('[data-index]').forEach(b=>b.onclick=()=>{
-    const k=+b.dataset.index
-    if(k===-1)mixSet.clear()
-    else if(mixSet.has(k))mixSet.delete(k)
-    else if(mixSet.size<p.counts[size])mixSet.add(k)
     update()
   })
   choose();update()
