@@ -4,8 +4,8 @@
 <title>Воздушное Настроение • Воздушные шары в Коврове</title>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#fffaf5">
 <link rel="icon" href="img/logo.jpg"><link rel="preload" href="img/goat.webp" as="image">
-<link rel="stylesheet" href="style.css">
-<script defer src="catalog.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="catalog.js?v=2"></script><script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -22,7 +22,7 @@
 <div class="demo">Демо сайта · Тестовые заявки получит разработчик</div>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="img/logo.jpg" alt="">Воздушное<br>Настроение</a>
-<nav><a href="#catalog">Каталог</a><button data-build>Конструктор</button><a href="#delivery">Доставка</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+<nav><a href="#catalog">Каталог</a><button data-build>Конструктор</button><a href="#gallery">Работы</a><a href="#delivery">Доставка</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
 <a href="tel:+79913196824" aria-label="Позвонить +7 991 319-68-24" class="tel"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#phone"/></svg><span>+7 991 319-68-24</span></a>
 <button class="basket" data-cart aria-label="Открыть заказ"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bag"/></svg><b>0</b></button>
 <button class="burger" aria-expanded="false" aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#menu"/></svg></button>
@@ -33,7 +33,7 @@
 <div class="wrap scene">
 <div class="copy">
 <h1>Воздушные шары<br><em>в Коврове</em></h1>
-<p>Кто будет в центре праздника? Выберите фигурку, соберите к ней фонтан из&nbsp;шаров и&nbsp;сравните цвета.</p>
+<p>Выберите героя праздника и соберите к&nbsp;нему фонтан из шаров. Сравните два варианта рядом.</p>
 <div class="actions"><button class="primary" data-build><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>Собрать свой набор</button><a href="#catalog">В каталог <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </div>
 <div class="stage"><div id="showcase"></div><div class="tag"><span></span><svg viewBox="0 0 100 50"><path d="M88 8Q79 55 15 33m15 15L12 32l25-9"/></svg></div></div>
@@ -42,11 +42,28 @@
 <div class="strip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#van"/></svg><strong>Бесплатная доставка по Коврову от 3 000 ₽</strong><a href="#delivery">Условия <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a></div>
 <section class="wrap section" id="catalog">
 <div class="line"><h2>Каталог шаров</h2><label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#search"/></svg><input type="search" placeholder="Найти шары" aria-label="Поиск по каталогу"></label></div>
-<div class="filters"></div><div class="line sort"><span id="amount" aria-live="polite"></span><select aria-label="Сортировка"><option>По умолчанию</option><option>Сначала дешевле</option><option>Сначала дороже</option></select></div>
+<div class="filters"></div><div class="mobileFilter"><select aria-label="Категория шаров" id="category"></select></div><div class="line sort"><span id="amount" aria-live="polite"></span><select aria-label="Сортировка"><option>По умолчанию</option><option>Сначала дешевле</option><option>Сначала дороже</option></select></div>
 <div class="items"></div><div class="more"><button class="outline" id="more"></button></div>
 </section>
+<section id="gallery" class="gallery">
+<div class="wrap section">
+<div class="line"><h2>Праздники в Коврове</h2><div class="turns"><button data-shift="-1" aria-label="Предыдущая работа"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button><button data-shift="1" aria-label="Следующая работа"><svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button></div></div>
+<div class="reel" aria-label="Примеры оформления"></div>
+</div></section>
+<section class="about" id="about"><div class="wrap section intro">
+<div class="prints">
+<img class="portrait" src="img/studio.webp" alt="Подготовка сине-серебристой фотозоны для детского выпускного" width="1050" height="1400">
+<button class="award" data-award aria-label="Посмотреть фотографию с награждения"><img src="img/prize.webp" alt="Грамота и награда «Сделано в Коврове 2026»" width="1080" height="810"><span>На ярмарке в Коврове ↗</span></button>
+</div>
+<div class="bio">
+<h2>Меня зовут <em>Мария</em></h2>
+<p>Я собираю букеты из шаров и оформляю праздники в Коврове. На выписку из роддома делала небо с сонными облаками, а на выпускной в детском саду мы украсили зал самолётом и серебряным дождём.</p>
+<p>В 2026 году мы впервые участвовали в ярмарке «Сделано в Коврове» и победили в своей номинации.</p>
+<div class="ask"><svg viewBox="0 0 24 24"><use href="#star"/></svg><span>Расскажите, кого хотите удивить. Подберу шары под ваш праздник и бюджет.</span></div>
+<button class="primary" data-cart>Обсудить оформление <svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+</div></div></section>
 <section class="wash" id="delivery"><div class="wrap section delivery">
-<div><h2>Доставка и заказ</h2><p>Меня зовут Мария. Я собираю композиции из шаров в Коврове. После заявки позвоню вам, чтобы уточнить цвета, состав набора, стоимость и время доставки.</p><button class="primary" data-cart>Оставить заявку <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+<div><h2>Доставка и заказ</h2><p>Добавьте в заказ понравившийся набор или пример оформления. Укажите дату и время. Я перезвоню, чтобы согласовать состав, стоимость и доставку.</p><button class="primary" data-cart>Оставить заявку <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button></div>
 <div class="faq">
 <details open><summary>Сколько стоит доставка?</summary><p>По Коврову 200 ₽, при заказе от 3 000 ₽ бесплатно. По Ковровскому району и в Доброград стоимость зависит от расстояния.</p></details>
 <details><summary>Можно выбрать точное время?</summary><p>Укажите желаемые дату и время в заявке. Я проверю, свободно ли это время, и подтвержу его по телефону.</p></details>
@@ -59,6 +76,6 @@
 <blockquote>«Не первый раз заказываем шары, все отлично. и доставка вовремя»<cite>Кристина Рыбкина</cite></blockquote></div></section>
 </main>
 <footer id="contacts"><div class="wrap"><a class="brand" href="#top"><img src="img/logo.jpg" alt="">Воздушное<br>Настроение</a><span>Ковров, Муромский проезд, 1</span><a href="tel:+79913196824">+7 991 319-68-24</a><a class="outline" href="https://vk.ru/vozdushnoenastroenie_kovrov" target="_blank" rel="noopener">Группа ВКонтакте ↗</a></div></footer>
-<button class="float" data-cart hidden></button>
+
 <dialog id="modal" aria-labelledby="heading"><button class="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#close"/></svg></button><div id="content"></div></dialog>
 </body></html>

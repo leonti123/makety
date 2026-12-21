@@ -25,22 +25,51 @@ function figure(i,mode='face'){
 function figures(id,state){
  $(id).innerHTML=forms.map(([name],i)=>`<button data-hero="${i}" aria-label="${name}" title="${name}" aria-pressed="${state.hero===i}">${figure(i)}</button>`).join('')
 }
+// Reuse the studio's balloon shape, folds and window reflections in each colour.
+const tones=[
+ ['490714','9c0717','df1425','f6393c','ffac9f'],
+ ['352411','825125','d7a051','ffd981','fff9e2'],
+ ['803455','d47191','f399bc','ffbeda','ffeafb'],
+ ['274474','5487bc','8cbfeb','aedcff','f8fdff'],
+ ['003f48','007f8b','08bcbf','35e0d8','c7fffc'],
+ ['827873','c5b8b2','efe5de','fffdf7','ffffff'],
+ ['06060a','12121b','282831','4e4d59','b7c1ce']
+]
+function tint(index,id){
+ const channels=['R','G','B'].map((ch,i)=>{
+   const values=['08080b',...tones[index],'ffffff','ffffff','ffffff'].map(rgb=>(parseInt(rgb.slice(2*i,2*i+2),16)/255).toFixed(3))
+   return `<feFunc${ch} type="table" tableValues="${values.join(' ')}"/>`
+ })
+ return `<filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>${channels.join('')}</feComponentTransfer></filter>`
+}
 function preview(s){
  const coords={
- 3:[[108,106],[58,192],[147,209]],
- 5:[[107,80],[59,149],[153,151],[74,231],[155,244]],
- 7:[[106,68],[58,142],[155,139],[59,230],[156,226],[102,295],[112,184]],
- 9:[[103,66],[60,129],[151,140],[62,203],[154,217],[62,282],[151,287],[113,162],[108,247]]
+ 3:[[109,98],[58,192],[159,203]],
+ 5:[[107,72],[61,148],[153,151],[68,232],[163,239]],
+ 7:[[106,68],[57,139],[157,139],[58,223],[156,226],[102,295],[106,187]],
+ 9:[[103,66],[60,129],[155,128],[54,210],[160,212],[64,289],[151,293],[107,162],[108,247]]
  }[s.num]
- let grad='',ribbons='',balls=''
- const id=serial++
- coords.slice(0,s.num).forEach(([x,y],i)=>{
- const c=colors[s.colors[i%s.colors.length]][1],k=id+'b'+i
- grad+=`<radialGradient id="g${k}" cx="66%" cy="31%" r="74%"><stop stop-color="#fff"/><stop offset=".14" stop-color="${c}"/><stop offset=".43" stop-color="${c}"/><stop offset=".91" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="${c}"/></radialGradient>`
- ribbons+=`<path d="M${x} ${y+52} Q${x-12} ${y+98} 119 423" stroke="#716254" fill="none"/>`
- balls+=`<g transform="translate(${x} ${y}) rotate(${(x-108)*.18})"><path fill="${c}" d="M0 54l-5 8h10z"/><g fill="${c}"><path id="a${k}" d="M0 57C-18 57 -50 24 -50 -9C-50 -80 50 -80 50 -9C50 24 18 57 0 57"/></g><use href="#a${k}" fill="url(#g${k})" style="fill:url(#g${k})"/><ellipse cx="-29" cy="-23" rx="6" ry="15" transform="rotate(32 -29 -23)" fill="white" opacity=".56"/></g>`
+ const key='set'+serial++
+ const palette=s.colors.map(i=>tint(i,key+'t'+i)).join('')
+ let ties='',balls=''
+ const knot=112
+ coords.forEach(([x,y],i)=>{
+   const color=s.colors[i%s.colors.length],r=colors[color][1]
+   const angle=Math.atan2(x-knot,395-y)
+   const endX=x-57*Math.sin(angle),endY=y+57*Math.cos(angle)
+   ties+=`<path d="M${endX} ${endY} Q${(endX+knot)/2+(i%3-1)*7} ${(endY+395)/2} 112 395" stroke="${r}" stroke-width="1.45"/>`
+   const metallic=color===1
+   const photo=metallic?`<image href="img/corgi.webp" width="450" height="450" clip-path="url(#${key}gold)" transform="scale(1.47 1.47) translate(-369 -125)"/>`:
+    `<g transform="scale(.53) translate(-105 -190)" clip-path="url(#${key}shape)"><image href="img/latex.webp" width="800" height="600" filter="url(#${key}t${color})"/></g>`
+   balls+=`<g transform="translate(${x} ${y}) rotate(${angle*180/Math.PI+(metallic?0:-6)})">
+    <path d="M${metallic?0:-12} 52l-4 9 10 1-4-10" fill="${r}"/>${photo}</g>`
  })
- return `<svg class="art" viewBox="0 0 405 420" aria-label="${desc(s)}" role="img"><defs>${grad}</defs>${ribbons}<path d="M295 225Q287 350 310 421" stroke="#716254" fill="none"/>${balls}${figure(s.hero,'main').replace('<svg ','<svg x="190" y="48" width="207" height="316" style="overflow:hidden" ')}</svg>`
+ return `<svg class="art composition" viewBox="0 0 427 420" aria-label="${desc(s)}" role="img">
+ <defs>${palette}
+ <clipPath id="${key}shape"><path d="M82 301C59 300 38 257 20 217C-7 152 36 78 103 78C157 78 202 118 199 180C197 235 146 274 107 296Q96 303 82 301Z"/></clipPath>
+ <clipPath id="${key}gold"><path d="M369 166C355 161 334 148 335 125C335 103 349 86 368 86C391 86 404 106 403 125C401 147 383 159 369 166Z"/></clipPath>
+ </defs><g stroke="#837065" fill="none">${ties}<path d="M112 395q-28-18-22-4t39 0q1-14-17 4l-10 25m10-25 16 26" stroke-width="3" stroke="${colors[s.colors[0]][1]}"/><path d="M316 208Q318 330 316 420" stroke-width="1.6"/></g>
+ ${balls}${figure(s.hero,'main').replace('<svg ','<svg x="215" y="46" width="201" height="318" style="overflow:hidden" ')}</svg>`
 }
 function desc(s){return forms[s.hero][0]+', фонтан из '+s.num+' шаров, '+s.colors.map(i=>colors[i][0].toLowerCase()).join(' + ')}
 function show(){
@@ -69,33 +98,102 @@ function builder(){
 function refresh(){
  const s=settings
  $('.picker').classList.toggle('single',!saved)
- $('.picker').innerHTML=(saved?`<div class="saved">${preview(saved)}<p>${desc(saved)}</p><button class="outline" id="restore">Выбрать этот</button></div>`:'')+`<div>${preview(s)}${saved?'<p>'+desc(s)+'</p><button class="outline" id="keep">Оставить этот</button>':''}</div>`
+ $('.picker').innerHTML=(saved?`<div class="saved">${preview(saved)}<p>${desc(saved)}</p><button class="outline" id="restore">Выбрать левый</button></div>`:'')+`<div>${preview(s)}${saved?'<p>'+desc(s)+'</p><button class="outline" id="keep">Выбрать правый</button>':''}</div>`
  $('#who').textContent='Фигурка · '+forms[s.hero][0];figures('#people',s)
  $('.numbers').innerHTML=[3,5,7,9].map(n=>`<button data-num="${n}" aria-pressed="${s.num===n}">${n}</button>`).join('')
  $('.swatches').innerHTML=colors.map(([name,c],i)=>`<button title="${name}" aria-label="${name}" aria-pressed="${s.colors.includes(i)}" data-color="${i}" style="background:${c}"></button>`).join('')
  $('#palette').textContent=s.colors.map(i=>colors[i][0]).join(' + ')
  $('#compare').textContent=saved?'Закрыть сравнение':'Сравнить с другим вариантом'
+ $('#addSet').textContent=saved?'Добавить правый вариант':'Добавить в заказ'
+}
+const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽'
+function photoText(p){
+ return p[1].startsWith('Наклейка «')?p[1].slice(10,-1).replace(', с сердечком',' ♡'):p[0]==='9477036'?'Ваша надпись':''
+}
+function inscription(value){
+ const words=value.split(' ').flatMap(w=>w.match(/.{1,14}/gu)||[]),lines=[]
+ const longest=Math.max(...words.map(w=>w.length))
+ const max=Math.max(11,longest,Math.ceil(Math.sqrt(value.length*3.4)))
+ for(let word of words){
+   const last=lines.length-1
+   if(!lines.length||lines[last].length+1+word.length>max)lines.push(word)
+   else lines[last]+=' '+word
+ }
+ const size=Math.min(24,105/lines.length,174/Math.max(...lines.map(l=>l.length)))
+ return `<svg class="art scriptBall" viewBox="0 0 260 296" aria-hidden="true">
+ <image href="img/ivory.webp" x="-337" y="-141" width="600" height="800"/>
+ <text x="130" y="${149-(lines.length-1)*size*.57}" transform="rotate(-6 130 150)" font-size="${size}" fill="#442633" text-anchor="middle">${lines.map((l,i)=>`<tspan x="130" dy="${i?size*1.14:0}">${esc(l)}</tspan>`).join('')}</text></svg>`
+}
+const gallery=[
+ ['graduation','Выпускной в детском саду','Золотые цифры, пастельные колонны и звёзды над сценой. Год можно изменить.','895'],
+ ['party','Девичник','Кольцо с бриллиантом, фонтаны из сердец и шары под потолком.','899'],
+ ['clouds','Встреча малыша','Сонные облака, серебряные звёзды и нежно-голубые шары.','942'],
+ ['meadow','Ромашки и божьи коровки','Зелёная гирлянда с цветами, листочками и длинными нитями из белых шаров.','898'],
+ ['flight','Праздник с самолётом','Оформление зала и фотозоны в голубых и серебристых тонах.','895'],
+ ['seven','Семь лет','Яркая семёрка, бирюзовый фонтан и розовые шарики на стене.','900'],
+ ['love','День влюблённых','Большое сердце с надписью и фонтан из красных сердец.','858'],
+ ['star','Звезда выпускника','Звезда с надписью «До свидания, детский сад!» для выпускной фотозоны.','895'],
+ ['curtains','Выпускной со звёздами','Красные колонны с золотыми звёздами, цифры и шары под потолок.','895']
+]
+const reel=$('.reel')
+reel.innerHTML=gallery.map(([pic,title],i)=>`<button data-work="${i}"><img src="img/${pic}.webp" alt=""><span>${title}<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></span></button>`).join('')
+function shift(direction){
+ const items=[...reel.children], last=reel.scrollWidth-reel.clientWidth
+ const atEnd=last-reel.scrollLeft<2
+ const nearest=items.reduce((a,b)=>Math.abs(a.offsetLeft-reel.scrollLeft)<Math.abs(b.offsetLeft-reel.scrollLeft)?a:b)
+ let target=items[items.indexOf(nearest)+direction]?.offsetLeft??0
+ if(direction>0&&atEnd)target=0
+ if(direction<0&&reel.scrollLeft<2)target=last
+ reel.scrollTo({left:target,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+}
+function work(n){
+ const i=(n+gallery.length)%gallery.length,[pic,title,caption]=gallery[i]
+ openModal(`<div class="detail galleryView"><img src="img/${pic}.webp" alt="${title}"><div>
+ <div class="turns"><button data-next="${i-1}" aria-label="Назад">←</button><span>${i+1} / ${gallery.length}</span><button data-next="${i+1}" aria-label="Вперёд">→</button></div>
+ <h2 id="heading">${title}</h2><p>${caption}</p><p class="note">Подберём размер и цвета под ваш зал. Стоимость уточним по телефону.</p>
+ <button class="primary" data-example="${i}">Хочу такое оформление</button></div></div>`,true)
+}
+function award(){
+ openModal('<h2 id="heading">Сделано в Коврове</h2><img class="diploma" src="img/prize.webp" alt="Вручение грамоты победителя премии 2026 года">')
 }
 let group=-1,limit=8
-const price=p=>Number(p[2].replace(/\D/g,''))
+const valueOfPrice=value=>Number(value.replace(/\D/g,''))
+const price=p=>valueOfPrice(p[2])
+const category=$('#category')
+category.innerHTML=['Все категории',...groups].map((t,i)=>`<option value="${i-1}">${t}</option>`).join('')
+category.onchange=()=>{group=+category.value;limit=8;render()}
+function productCard(i){
+ const p=products[i],[id,t,c,k,pic]=p, lettering=photoText(p)
+ const visual=pic?`<img src="img/${pic}.webp" alt="">`:lettering?inscription(lettering):''
+ return `<button class="card ${visual?'':'priceRow'}" data-id="${i}">${visual}<span class="info"><b>${id==='9477036'?'Примерить надпись':esc(t)}</b><strong>${c||'Уточнить цену'}</strong></span></button>`
+}
 function render(){
+ category.value=group
  $('.filters').innerHTML=['Все',...groups].map((t,i)=>`<button data-group="${i-1}" aria-pressed="${i-1===group}">${t}</button>`).join('')
  const norm=t=>t.toLowerCase().replaceAll('ё','е'),query=norm(clean($('.find input').value)),sort=$('.sort select').selectedIndex
  const list=products.map((p,i)=>i).filter(i=>{
  let p=products[i];return (group<0||p[3].includes(group))&&query.split(' ').every(q=>norm([p[1],...p[3].map(k=>groups[k]),p[5]].join(' ')).includes(q))})
  if(sort)list.sort((i,j)=>{let a=price(products[i]),b=price(products[j]);return !a||!b?!!b-!!a:sort===1?a-b:b-a})
+ else list.sort((a,b)=>Number(!!(products[b][4]||photoText(products[b])))-Number(!!(products[a][4]||photoText(products[a]))))
+ if(!sort&&(query||group===11))list.sort((a,b)=>{const rank=i=>norm(products[i][1])===query?2:products[i][0]==='9477036'?1:0;return rank(b)-rank(a)})
  $('#amount').textContent='Найдено '+list.length
- $('.items').innerHTML=list.slice(0,limit).map(i=>{
- const [id,t,c,k,pic]=products[i]
- return `<button class="card" data-id="${i}">${pic?`<img class="${['build','bear','bee','corgi','garden'].includes(pic)?'wide':''}" src="img/${pic}.webp" alt="">`:''}<span class="info"><b>${esc(t)}</b><strong>${c||'Уточнить цену'}</strong></span></button>`
- }).join('')||'<p>Попробуйте другое название или категорию.</p>'
+ if(!query&&!sort&&group===-1){
+   const personal=list.findIndex(i=>products[i][0]==='9477036')
+   list.splice(7,0,list.splice(personal,1)[0])
+ }
+ const visible=list.slice(0,limit)
+ $('.items').innerHTML=visible.map(productCard).join('')||'<p class="none">По этому запросу ничего не нашлось. Попробуйте другое название или категорию.</p>'
  $('#more').hidden=list.length>0&&limit>=list.length;$('#more').textContent=list.length?'Показать ещё '+Math.min(12,list.length-limit):'Сбросить фильтры'
 }
 render()
 $('.find input').oninput=$('.sort select').onchange=()=>{limit=8;render()}
 function detail(i){
- let [id,t,c,k,pic,d]=products[i],hero=['goat','corgi','lion','bear','money'].indexOf(pic)
- openModal(`<div class="${pic?'detail':''}">${pic?`<img src="img/${pic}.webp" alt="${esc(t)}">`:''}<div><h2 id="heading">${esc(t)}</h2><strong class="price">${c||'Стоимость по запросу'}</strong><p>${d||''}</p><p class="note">${k.includes(7)?'Стоимость оформления зависит от размера и места установки. ':''}Состав, наличие и итоговую стоимость подтвердим по телефону.</p><button class="primary" data-add="${i}">Добавить в заказ</button>${hero>=0?`<button class="outline" data-change="${hero}">Собрать с этой фигуркой</button>`:''}</div></div>`,!!pic)
+ let p=products[i],[id,t,c,k,pic,d]=p,hero=['goat','corgi','lion','bear','money'].indexOf(pic)
+ const text=photoText(p),custom=id==='9477036'
+ const media=pic?`<img src="img/${pic}.webp" alt="${esc(t)}">`:text?`<div id="letter">${inscription(text)}</div>`:''
+ const msg=text?'Шар в цену не входит. На фото пример надписи. Шрифт и цвет согласуем.':k.includes(7)?'Стоимость оформления зависит от размера и места установки.':!pic&&k.includes(10)?'Рисунок и доступные цвета подтвердим при заказе.':'Состав и наличие подтвердим по телефону.'
+ openModal(`<div class="${media?'detail':''}">${media}<div><h2 id="heading">${esc(t)}</h2><strong class="price">${c||'Стоимость по запросу'}</strong>${d?'<p>'+d+'</p>':''}${custom?'<label class="personal">Текст на шаре<textarea rows="2" id="message" maxlength="48" required placeholder="С днём рождения, Маша!"></textarea></label>':''}<p class="note">${msg}</p><button class="primary" data-add="${i}">Добавить в заказ</button>${hero>=0?`<button class="outline" data-change="${hero}">Собрать с этой фигуркой</button>`:''}</div></div>`,!!media)
+ if(custom)$('#message').oninput=e=>{e.target.setCustomValidity('');$('#letter').innerHTML=inscription(clean(e.target.value)||text)}
 }
 let order=[],sending=false
 const form=document.createElement('form')
@@ -109,21 +207,59 @@ fields.day.min=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).forma
 form.oninput=e=>e.target.setCustomValidity('')
 function badge(){
  let n=order.reduce((a,b)=>a+b.qty,0)
- $('.basket b').textContent=n;$('.float').hidden=!n;$('.float').textContent='Мой заказ · '+n
+ $('.basket b').textContent=n;document.body.classList.toggle('hasOrder',n>0);$('.basket').setAttribute('aria-label','Открыть заказ, позиций '+n)
 }
-function add(t,id,c=''){
+function add(t,id,c='',pic='',set=null,quote=false){
  let found=order.find(r=>r.id===id&&r.t===t)
- if(found)found.qty++;else order.push({t,id,c,qty:1})
+ if(found)found.qty++;else order.push({t,id,c,qty:1,pic,set,quote})
  cart()
 }
 function cart(){
  if(sending)return
- badge();openModal('<h2 id="heading">Ваш заказ</h2><div id="rows"></div><p>Дату, время и итоговую сумму подтвердим по телефону.</p>')
+ badge();openModal('<h2 id="heading">Ваш заказ</h2><div id="rows"></div><div id="total" aria-live="polite"></div><p class="note">Мария позвонит и подтвердит дату, время и стоимость.</p>')
  box.append(form);rows()
+}
+function estimate(){
+ let amount=0,unknown=0,minimum=false
+ for(const item of order){
+  const value=valueOfPrice(item.c)
+  if(!value||item.c.includes('за м')||item.quote)unknown+=item.qty
+  else {amount+=value*item.qty;minimum ||= item.c.startsWith('от ')}
+ }
+ const local=fields.delivery.value==='По Коврову'
+ const fee=!local?null:amount>=3000?0:unknown||minimum?null:200
+ const full=!unknown&&!minimum&&fee!==null
+ const known=(minimum?'от ':'')+money(amount)
+ return {amount,unknown,fee,full,known,label:full?'Предварительно '+money(amount+fee):amount?'По известным ценам '+known:'Стоимость по запросу'}
+}
+function totals(){
+ const target=$('#total')
+ if(!target)return
+ target.hidden=!order.length
+ const {amount,unknown,fee,full,known}=estimate()
+ const local=fields.delivery.value==='По Коврову'
+ const shipping=fee===null?'Уточним':fee===0?'Бесплатно':money(fee)
+ const rest=local&&amount<3000?(fee===null?'По Коврову 200 ₽, от 3 000 ₽ бесплатно.':'До бесплатной доставки '+money(3000-amount)):''
+ target.innerHTML=`<div><span>${unknown?'По известным ценам':'Товары'}</span><b>${amount?known:'Уточним'}</b></div>
+ ${unknown?`<div><span>Отдельный расчёт</span><b>${unknown} шт.</b></div>`:''}
+ <div><span>Доставка</span><b>${shipping}</b></div>
+ ${full?`<div class="grand"><strong>Предварительно</strong><strong>${money(amount+fee)}</strong></div>`:''}
+ ${rest?'<small>'+rest+'</small>':''}
+ ${unknown?'<small>В сумму не входят позиции с индивидуальным расчётом.</small>':''}`
+}
+fields.delivery.addEventListener('change',totals)
+function row(r,i){
+ const {t,c,qty,pic,set}=r
+ const inscriptionText=t.match(/^(?:Надпись на шар|Наклейка) «(.+)»$/)?.[1]
+ const icon=inscriptionText?inscription(inscriptionText):pic?`<img src="img/${pic}.webp" alt="">`:set?preview(set):''
+ const rate=c&&!r.quote&&!c.includes('за м')
+ const subtotal=rate&&qty>1?(c.startsWith('от ')?'от ':'')+money(valueOfPrice(c)*qty):''
+ return `<div class="basketrow">${icon?'<div class="mini">'+icon+'</div>':''}<div class="cartTitle"><b>${esc(t)}</b><span>${c||'Цена по запросу'}${subtotal?' × '+qty+' = '+subtotal:''}${r.quote||c.includes('за м')?' · расчёт отдельно':''}</span></div><div class="counter"><button data-delta="-1" data-i="${i}" aria-label="${qty===1?'Удалить':'Уменьшить'} ${esc(t)}">${qty===1?'×':'−'}</button>${qty}<button data-delta="1" data-i="${i}" aria-label="Добавить ещё ${esc(t)}">+</button></div></div>`
 }
 function rows(){
  badge()
- $('#rows').innerHTML=order.map(({t,id,c,qty},i)=>`<div class="basketrow"><div><b>${esc(t)}</b><span>${c||'Цена по запросу'}</span></div><div class="counter"><button data-delta="-1" data-i="${i}" aria-label="${qty===1?'Удалить':'Уменьшить'} ${esc(t)}">${qty===1?'×':'−'}</button>${qty}<button data-delta="1" data-i="${i}" aria-label="Добавить ещё ${esc(t)}">+</button></div></div>`).join('')||'<p>Можно описать идею в пожеланиях или выбрать шары из каталога.</p><button class="outline" id="choose">Выбрать шары</button>';if(order.length)$('#rows').insertAdjacentHTML('beforeend','<button class="continue" id="continue">+ Добавить ещё шары</button>')
+ $('#rows').innerHTML=order.length?order.map(row).join('')+'<button class="continue" id="continue">+ Добавить ещё шары</button>':'<p>Можно описать идею в пожеланиях или выбрать шары из каталога.</p><button class="outline" id="choose">Выбрать шары</button>'
+ totals()
 }
 form.onsubmit=async e=>{
  e.preventDefault();if(sending)return
@@ -131,7 +267,7 @@ form.onsubmit=async e=>{
  if(name.length<2||!/[а-яёa-z]/i.test(name))fields.name.setCustomValidity('Введите имя')
  if(!/^[+\d ()-]+$/.test(phone)||!/^([78])?\d{10}$/.test(phone.replace(/\D/g,'')))fields.phone.setCustomValidity('Проверьте номер телефона')
  if(!form.reportValidity())return
- let details=['Макет shary-kovrov',...order.map(r=>r.t+' ('+r.id+') × '+r.qty+(r.c?' по '+r.c:'')),v.day&&'Дата '+v.day.split('-').reverse().join('.'),v.hour&&'Время '+v.hour,v.delivery].filter(Boolean).join(', ')
+ let details=['Макет shary-kovrov',...order.map(r=>r.t+' ('+r.id+') × '+r.qty+(r.c?' · '+r.c:'')),v.day&&'Дата '+v.day.split('-').reverse().join('.'),v.hour&&'Время '+v.hour,v.delivery,order.length&&estimate().label].filter(Boolean).join(', ')
  let btn=form.querySelector('button'),warning=form.querySelector('.warn')
  if(details.length>3000){warning.textContent='Разделите заказ на две заявки.';return}
  sending=true;warning.textContent='';btn.disabled=true;btn.textContent='Отправляем…';form.inert=true;$('#rows').inert=true;$('.close').disabled=true
@@ -145,7 +281,13 @@ form.onsubmit=async e=>{
 }
 dialog.oncancel=e=>{if(sending)e.preventDefault()}
 function menu(open){$('nav').classList.toggle('open',open);$('.burger').setAttribute('aria-expanded',open)}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape')menu(false)
+ if(dialog.open&&$('.galleryView')){
+   if(e.key==='ArrowRight')$('.turns [data-next]:last-child').click()
+   if(e.key==='ArrowLeft')$('.turns [data-next]:first-child').click()
+ }
+})
 document.addEventListener('click',e=>{
  const b=e.target.closest('button'),d=b?.dataset
  if(e.target===dialog){let r=dialog.getBoundingClientRect();if(!sending&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close()}
@@ -154,6 +296,11 @@ document.addEventListener('click',e=>{
  if(!b||sending)return
  if(b.matches('.close,#done,#cancel'))dialog.close()
  if('build'in d)builder()
+ if('work'in d)work(+d.work)
+ if('next'in d)work(+d.next)
+ if('shift'in d)shift(+d.shift)
+ if('award'in d)award()
+ if('example'in d){const [pic,title,,post]=gallery[+d.example];add('Оформление «'+title+'»','пост '+post,'',pic)}
  if('hero'in d){settings.hero=+d.hero;if(!dialog.open){saved=null;settings.colors=[[0,1],[1,5],[1,0],[3,5],[6,1]][settings.hero];settings.num=5;}show();if(dialog.open)refresh();$(dialog.open?'#people [aria-pressed=true]':'#heroes [aria-pressed=true]').focus({preventScroll:true})}
  if('num'in d){settings.num=+d.num;refresh();$('.numbers [aria-pressed=true]').focus({preventScroll:true})}
  if('color'in d){
@@ -163,12 +310,20 @@ document.addEventListener('click',e=>{
  }
  if(b.id==='compare'){if(saved)saved=null;else{saved=structuredClone(settings);settings.colors=settings.colors.join()==='3,5'?[0,1]:[3,5]}refresh()}
  if(b.id==='restore'||b.id==='keep'){if(b.id==='restore')settings=saved;saved=null;refresh()}
- if(b.id==='addSet'){add(desc(settings),'конструктор');saved=null}
+ if(b.id==='addSet'){add(desc(settings),'конструктор','','',structuredClone(settings));saved=null}
  if('group'in d){group=+d.group;limit=8;render();$('.filters [aria-pressed=true]').focus({preventScroll:true})}
  if(b.id==='more'){if(!$('.items .card')){group=-1;$('.find input').value='';limit=8}else limit+=12;render()}
  if('id'in d)detail(+d.id)
  if('change'in d){settings={hero:+d.change,num:5,colors:[[0,1],[1,5],[1,0],[3,5],[6,1]][+d.change]};saved=null;builder()}
- if('add'in d){let [id,t,c]=products[d.add];add(t,id,c)}
+ if('add'in d){
+   let [id,t,c,k,pic]=products[d.add]
+   if(id==='9477036'){
+     const input=$('#message'),txt=clean(input.value)
+     if(!txt){input.setCustomValidity('Введите текст для надписи');input.reportValidity();return}
+     t+=' «'+txt+'»'
+   }
+   add(t,id,c,pic,null,id==='8233450'||k.includes(7)&&!k.includes(10)&&!k.includes(3)&&!k.includes(0))
+ }
  if('cart'in d)cart()
  if('delta'in d){if(!(order[d.i].qty+=+d.delta))order.splice(+d.i,1);rows()}
  if(b.id==='choose'||b.id==='continue'){dialog.close();$('#catalog').scrollIntoView()}
