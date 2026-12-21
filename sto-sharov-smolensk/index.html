@@ -4,8 +4,8 @@
 <title>100 шаров в Смоленске · Воздушные шары и оформление праздников</title>
 <link rel="preload" href="fonts/delagothicone-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2"><link rel="icon" href="mark.svg">
-<script defer src="catalog.js?v=2"></script><script defer src="balloons.js?v=2"></script><script defer src="app.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=3"><link rel="icon" href="mark.svg">
+<script defer src="catalog.js?v=3"></script><script defer src="balloons.js?v=3"></script><script defer src="letter.js?v=3"></script><script defer src="app.js?v=3"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -19,7 +19,7 @@
 <div class="demo">Демо сайта · Тестовые заявки получает разработчик</div>
 <header><div class="wrap bar">
 <a class="brand" href="#top" aria-label="100 шаров, в начало"><img src="mark.svg" alt="">шаров</a>
-<nav id="menu"><a href="#catalog">Каталог</a><button data-build>Свой набор</button><a href="#works">Наши работы</a><a href="#reviews">Отзывы</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav>
+<nav id="menu"><a href="#catalog">Каталог</a><button data-build>Свой набор</button><button id="navLetter">Надпись</button><a href="#works">Наши работы</a><a href="#reviews">Отзывы</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav>
 <a class="call" href="tel:+79621946636" aria-label="Позвонить +7 962 194-66-36"><svg class="icon"><use href="#phone"/></svg><span>+7 962 194-66-36</span></a>
 <button class="basket" aria-label="Открыть корзину"><svg class="icon"><use href="#bag"/></svg><b id="quantity">0</b></button>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><svg class="icon" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
@@ -63,6 +63,11 @@ M246 604C164 579 171 453 248 445C337 436 361 563 258 600L252 603L249 612L243 608
 <section class="wrap section" id="catalog">
 <div class="line"><h2>Шары и декор</h2><div class="search"><input id="query" type="search" placeholder="Найти в каталоге" aria-label="Поиск по каталогу"><select id="type" aria-label="Категория"></select><select id="sort" aria-label="Порядок товаров"><option>По умолчанию</option><option>Сначала дешевле</option><option>Сначала дороже</option></select></div></div>
 <div id="tabs"></div><div id="viewMode"><button id="photoMode">С фото <span></span></button><button id="priceMode">Весь прайс <span></span></button></div><div id="grid" class="products"></div><div class="catalogEnd"><button id="more" class="secondary"></button><button id="rest" class="link"></button></div>
+<div class="feature">
+<canvas id="featureHeart" width="640" height="640" role="img"></canvas>
+<div><h2>Что напишем на шаре?</h2><p>Сердце или звезда с вашей надписью за 1 300 ₽</p></div>
+<button class="primary" id="tryLetter">Примерить надпись <svg class="icon"><use href="#right"/></svg></button>
+</div>
 </section>
 <section class="blue" id="works">
 <div class="wrap section">
