@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#faff16">
 <title>Гаврюша · Аниматоры в Семилуках и Воронеже</title>
-<link rel="icon" href="star.svg">
+<link rel="icon" href="img/logo.jpg">
 <link rel="preload" href="fonts/golostext-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script defer src="data.js"></script>
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="data.js?v=2"></script>
+<script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -23,7 +23,7 @@
 </svg>
 <div class="demo">Демо-макет · Заявки получает разработчик</div>
 <header class="wrap">
-<a class="brand" href="#top" aria-label="Гаврюша, в начало"><img src="star.svg" width="56" height="56" alt=""><b>Гаврюша</b></a>
+<a class="brand" href="#top" aria-label="Гаврюша, в начало"><span class="cow" aria-hidden="true"></span><b>Гаврюша</b></a>
 <nav id="menu"><a href="#heroes">Персонажи</a><a href="#price">Программы и цены</a><a href="#reviews">Отзывы</a><a href="#order">Контакты</a></nav>
 <a href="tel:+79515553313" class="tel" aria-label="Позвонить +7 951 555-33-13"><svg><use href="#tel"/></svg><span>+7 951 555-33-13</span></a>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
@@ -57,8 +57,8 @@
 </section>
 <div class="paper"><section class="wrap programs" id="price">
 <h2>Чем займёмся?</h2>
-<p>Выберите, что нравится. Уточним состав программы и стоимость для вашей компании.</p>
-<div id="choice" hidden></div><div id="tabs"></div>
+<p id="guide">Соберите программу по интересам ребёнка. Мы уточним свободное время и стоимость для вашей компании.</p>
+<div id="choice" hidden></div><div id="switchInfo" role="status" hidden></div><div id="tabs"></div>
 <div class="cols"><div id="list"></div>
 <aside><h3>Ваш праздник</h3><div id="picks" aria-live="polite"></div><a class="btn" href="#order">Обсудить дату <svg><use href="#arrow"/></svg></a></aside></div>
 </section>
@@ -69,10 +69,13 @@
 </div><section class="reviews" id="reviews"><div class="wrap">
 <div class="heading"><h2>Слово родителям</h2><a href="https://vk.ru/reviews-227153410" target="_blank" rel="noopener">★ 5,0 · 14 отзывов в ВК ↗</a></div>
 <div class="quotes">
-<blockquote>«Дочка очень рада кукле ЛОЛ. Подобрали интересные занятия, проконсультировали что лучше выбрать. Аниматоры веселые, активные, добрые. Дети не разбегаются, слушают и вовлечены.»<cite>Елена Черных</cite></blockquote>
-<blockquote>«Был день рождения в стиле Челлендж. Дочке 8 лет. Очень было весело, интересно и забавно!»<cite>Марина Булатова</cite></blockquote>
-<blockquote>«Я обратилась к Елене, спасибо ей огромное, самый душевный и отзывчивый человек, быстро ответила, подсказала и проконсультировала по выбору костюма и развлечениям, сориентировала по цене.»<cite>Elena Sergeevna</cite></blockquote>
-</div></div></section>
+<figure><img src="img/party.webp" alt="Малышка на руках у Зайки на празднике Гаврюши"><figcaption>Из нашего фотоальбома</figcaption></figure>
+<blockquote>«Дочка очень рада кукле ЛОЛ. Подобрали интересные занятия, проконсультировали что лучше выбрать.»<cite>Елена Черных <time datetime="2024-11-23">23.11.2024</time></cite></blockquote>
+<blockquote>«Детям 10 леткам очень понравилась неоновая вечеринка, ни разу не заскучали за все время и все были довольны»<cite>Вера Фисенко <time datetime="2025-02-01">01.02.2025</time></cite></blockquote>
+<blockquote>«Был день рождения в стиле Челлендж. Дочке 8 лет. Очень было весело, интересно и забавно!»<cite>Марина Булатова <time datetime="2024-11-10">10.11.2024</time></cite></blockquote>
+<blockquote>«Все дети и даже взрослые были счастливы и довольны, очень веселая и интересная программа! Аниматор уделял время каждому ребенку)))»<cite>Elena Sergeevna <time datetime="2024-11-10">10.11.2024</time></cite></blockquote>
+</div>
+</div></section>
 <section class="wrap contact" id="order">
 <div><h2>Обсудим <br>праздник?</h2><p>Семилуки и Воронеж</p><a href="tel:+79515553313">+7 951 555-33-13</a><a href="https://vk.ru/im/convo/-227153410" target="_blank" rel="noopener">Написать в ВК ↗</a>
 <div class="snaps"><img src="img/457240102.webp" alt="Художник наносит аквагрим имениннику"><img src="img/457240103.webp" alt="Дети и Бэтмен с золотой шестёркой"></div></div>
@@ -94,6 +97,6 @@
 </form>
 </section>
 </main>
-<footer class="wrap"><a class="brand" href="#top"><img src="star.svg" width="48" height="48" alt=""><b>Гаврюша</b></a><a href="https://vk.ru/gavrushavrn" target="_blank" rel="noopener">Сообщество ВК ↗</a></footer>
+<footer class="wrap"><a class="brand" href="#top"><span class="cow" aria-hidden="true"></span><b>Гаврюша</b></a><a href="https://vk.ru/gavrushavrn" target="_blank" rel="noopener">Сообщество ВК ↗</a></footer>
 <dialog aria-labelledby="name"><button class="close" aria-label="Закрыть">×</button><img id="portrait" alt=""><div><h3 id="name"></h3><p id="note"></p><button class="btn" id="choose">Выбрать героя</button></div></dialog>
 </body></html>
