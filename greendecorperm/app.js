@@ -253,14 +253,16 @@ form.onsubmit=async e=>{
  const body=JSON.stringify({name,phone,site:location.hostname,details,comment:clean(fields.comment.value),website:''})
  $('#error').textContent='';$('#success').textContent=''
  send.disabled=true;const label=send.innerHTML;send.textContent='Отправляем…'
+ const pending=setTimeout(()=>{$('#success').textContent='Ждём подтверждения. Повторно отправлять заявку не нужно.'},9000)
  try{
-  const res=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body,signal:AbortSignal.timeout(25000)})
+  const res=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body,signal:AbortSignal.timeout(60000)})
   if(!res.ok||(await res.json()).ok!==true)throw Error()
   form.reset();saved.clear();venueButton();choice=null;pkg=false;selected.clear();palettes();catalog();summary()
   $('#success').textContent='Спасибо, заявка принята!'
   send.hidden=true
  }catch{
-  $('#error').innerHTML='Не удалось подтвердить отправку. Данные сохранены в форме. Попробуйте ещё раз или <a style="text-decoration:underline" href="tel:+79922190014">позвоните в студию</a>.'
- }finally{send.disabled=false;send.innerHTML=label}
+  $('#success').textContent=''
+  $('#error').innerHTML='Нет подтверждения. Тест мог дойти до разработчика. Данные остались в форме. Для бронирования <a style="text-decoration:underline" href="tel:+79922190014">позвоните в студию</a>.'
+ }finally{clearTimeout(pending);send.disabled=false;send.innerHTML=label}
 }
-form.oninput=()=>{venueButton();send.hidden=false;$('#success').textContent='';$('#error').textContent=''}
+form.oninput=()=>{venueButton();if(!send.disabled){send.hidden=false;$('#success').textContent='';$('#error').textContent=''}}
