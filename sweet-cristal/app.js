@@ -20,6 +20,8 @@ const FL=Object.fromEntries(FLAVORS.map(f=>[f.id,f]));
 const CATS=[{id:'cake',name:'Торты'},{id:'roll',name:'Рулеты'},{id:'sweet',name:'Пирожные и десерты'},{id:'bake',name:'Кексы и сладкая выпечка'},{id:'savory',name:'Сытная выпечка'},{id:'frozen',name:'Для занятых: полуфабрикаты'}];
 const P=[
  // торты
+ {id:'bento',cat:'cake',name:'Бенто-торт',price:1200,from:1,tags:['cream','choc'],imgs:['mini-1','mini-2','mini-3','bento','bento2','bento3'],desc:'Десерт для одного, максимум для двоих. Бисквит: ванильный, шоколадный или морковный. Крем на выбор, можно добавить ягодные, фруктовые или ореховые слои.'},
+ {id:'smuzi',cat:'cake',name:'Ягодный смузи со смородиной',price:2000,unit:'за 1 кг',tags:['berry'],imgs:['berry-1','berry-2','smuzi','smuzi2'],desc:'Нежные бисквиты, ягодная панна-котта, ягодный мусс и конфи из натуральных ягод. Ягод много не бывает.'},
  {id:'raduga',cat:'cake',name:'Радужный пони',price:2000,from:1,tags:['cream'],imgs:['raduga'],desc:'Яркие разноцветные бисквиты и лёгкий пломбирный крем. Торт, который радует ещё до первого куска.'},
  {id:'mango',cat:'cake',name:'Манго-малина',price:2000,unit:'за 1 кг',tags:['citrus','berry','mint'],imgs:['mango','mango2','mango3'],desc:'Шпинатный бисквит с манговым чизкейком и малиновым конфи. Яркий вкус и натуральные цвета для любителей новых ощущений.'},
  {id:'tviks',cat:'cake',name:'Торт «Твикс»',price:2000,unit:'за 1 кг',tags:['choc','nut'],imgs:['tviks','tviks2'],desc:'По мотивам любимого батончика: хрустящие песочные коржи, карамель и шоколадный крем. Для настоящих сладкоежек.'},
@@ -37,19 +39,22 @@ const P=[
  {id:'vishnya',cat:'cake',name:'Вишня-шоколад',price:2500,from:1,tags:['choc','berry'],imgs:['vishnya'],desc:'Нежный шоколадный бисквит, яркая вишнёвая начинка, изысканный заварной крем и шоколадный мусс.'},
  {id:'oreh',cat:'cake',name:'Ореховый брейк-данс',price:2500,from:1,tags:['nut','coffee'],imgs:['oreh'],desc:'Фундучный бисквит, сливочная карамель, нежный мусс с фундучным пралине и кофейное кремю.'},
  {id:'medovoe',cat:'cake',name:'Медовое чудо',price:2000,from:1,tags:['honey','cream'],imgs:['medovoe'],desc:'Тонкие нежные медовые коржи и сметанно-сливочный крем. Любимый вкус детства, торт тает во рту.'},
- {id:'smuzi',cat:'cake',name:'Ягодный смузи',price:2000,unit:'за 1 кг',tags:['berry'],imgs:['smuzi','smuzi2'],desc:'Нежные бисквиты, ягодная паннакота, ягодный мусс и конфи из натуральных ягод. Ягод много не бывает.'},
- {id:'bento',cat:'cake',name:'Бенто-торт',price:1200,from:1,tags:['cream','choc'],imgs:['bento','bento2','bento3'],desc:'Десерт для одного, максимум для двоих. Бисквит: ванильный, шоколадный или морковный. Крем на выбор, можно добавить ягодные, фруктовые или ореховые слои.'},
+ {id:'swan',cat:'cake',name:'Муссовый торт «Лебедь» или «Букет цветов»',price:1800,from:1,unit:'500 или 700 г',tags:['cream','choc','berry'],imgs:['swan-2','swan-1','swan-3'],desc:'Нежный мусс на основе сливок, шоколада и фруктово-ягодного пюре.',choices:[['Лебедь, 500 г',1800],['Лебедь, 700 г',2500],['Букет цветов, 500 г',1800],['Букет цветов, 700 г',2500]]},
  // рулеты
- {id:'mer-ass',cat:'roll',name:'Меренговый рулет, ассорти',price:2000,unit:'30 см',tags:['berry','cream'],imgs:['mer-ass','mer-ass2'],desc:'Воздушная меренга с миндальными лепестками, лёгкий сливочный крем и яркая начинка из ягод, фруктов или шоколада. Попробуешь раз и захочется ещё.'},
+ {id:'japan',cat:'roll',name:'Японские бисквитные рулеты',ask:1,tags:['cream'],imgs:['japan-1','japan-2','japan-3'],desc:'Воздушный бисквит с нежным кремом и ярким вкусовым акцентом.'},
+ {id:'mer-ass',cat:'roll',name:'Меренговый рулет, ассорти',price:2000,unit:'30 см',tags:['berry','cream'],imgs:['roll-6','roll-1','roll-2','roll-4','roll-7','roll-9'],desc:'Воздушная меренга с миндальными лепестками, лёгкий сливочный крем и яркая начинка из ягод, фруктов или шоколада. Попробуешь раз и захочется ещё.'},
  {id:'mer-vishnya',cat:'roll',name:'Рулет «Вишнёвое облако»',price:2000,unit:'30 см',tags:['berry','cream'],imgs:['mer-vishnya'],desc:'Меренговое суфле с миндальными лепестками, лёгкий сливочный крем и вишнёвая начинка.'},
- {id:'mer-kofe',cat:'roll',name:'Рулет «Кофе-бэйлис»',price:2000,unit:'26 см',tags:['coffee','choc'],imgs:['mer-kofe','mer-kofe2'],desc:'Меренговое суфле с тонким кофейным ароматом, лёгкий сливочный крем и нежный ганаш из молочного шоколада.'},
- {id:'mer-fista',cat:'roll',name:'Рулет «Фисташка-малина»',price:2000,unit:'30 см',tags:['berry','nut','cream'],imgs:['mer-fista','mer-fista2'],desc:'Меренга с дроблёными фисташками, крем на маскарпоне, шоколадный ганаш, ореховое пралине и малиновый соус.'},
+ {id:'mer-kofe',cat:'roll',name:'Рулет «Кофе-бэйлис»',price:2000,unit:'26 см',tags:['coffee','choc'],imgs:['roll-5','roll-3','roll-8'],desc:'Меренговое суфле с тонким кофейным ароматом, лёгкий сливочный крем и нежный ганаш из молочного шоколада.'},
+ {id:'mer-fista',cat:'roll',name:'Рулет «Фисташка-малина»',price:2000,unit:'30 см',tags:['berry','nut','cream'],imgs:['mer-fista2','mer-fista'],desc:'Меренга с дроблёными фисташками, крем на маскарпоне, шоколадный ганаш, ореховое пралине и малиновый соус.'},
  {id:'biskvit',cat:'roll',name:'Бисквитный рулет из детства',price:1300,tags:['berry','cream'],imgs:['biskvit'],desc:'Ванильный сливочный крем и яркая начинка. Вкус из тех времён, когда деревья были большими.'},
  {id:'sirny',cat:'savory',name:'Сырный рулет',price:1600,unit:'≈1,2 кг',tags:[],imgs:['sirny'],desc:'Ничего лишнего, только вкус и польза. Целый рулет около 1,2 кг. Идеально на завтрак.'},
  // пирожные
+ {id:'mochi',cat:'sweet',name:'Моти',price:150,unit:'за 1 шт.',tags:['cream','choc','berry'],imgs:['mochi-1','mochi-2','mochi-3'],desc:'Японские пирожные с начинкой на основе сливок, шоколада, сливочного сыра, фруктов и ягод.'},
+ {id:'shu',cat:'sweet',name:'Шу',price:130,unit:'за 1 шт.',tags:['cream'],imgs:['shu-2','shu-3','shu-1','shu-4'],desc:'Заварные пирожные под хрустящим кракелином с пломбирным кремом.'},
+ {id:'rings',cat:'sweet',name:'Заварные кольца',ask:1,tags:['cream'],imgs:['rings-2','rings-1','rings-3'],desc:'Кольца из заварного теста с пломбирным кремом.'},
  {id:'korp',cat:'sweet',name:'Корпусные пирожные',price:350,tags:['berry','citrus','cream'],imgs:['korp','korp2','korp3'],desc:'Хит сезона: нежный сливочный крем и сочная начинка под хрустким шоколадным корпусом в форме любимых фруктов и ягод.'},
  {id:'pavlova',cat:'sweet',name:'Десерт «Павлова»',price:250,tags:['berry','cream'],imgs:['pavlova'],desc:'Воздушное суфле, нежный сливочный крем, яркая начинка и красивая подача.'},
- {id:'makaron',cat:'sweet',name:'Макарон',price:150,unit:'за 1 шт, от 5 шт',tags:['choc','berry','cream'],imgs:['makaron','makaron2','makaron3'],desc:'Лёгкие французские пирожные с миндальными крышечками и нежной начинкой на основе шоколада и сливок. Идеальны в подарок близким и себе.'},
+ {id:'makaron',cat:'sweet',name:'Макарон',price:180,unit:'за 1 шт, от 5 шт',tags:['choc','berry','cream'],imgs:['makaron','makaron2','makaron3'],desc:'Лёгкие французские пирожные с миндальными крышечками и нежной начинкой на основе шоколада и сливок. Идеальны в подарок близким и себе.'},
  {id:'tart',cat:'sweet',name:'Тарты',price:300,tags:['berry','cream'],imgs:['tart','tart2'],desc:'Песочная основа на сливочном масле и миндальной муке, ягодная начинка, сливочный крем или панакота и разнообразный декор.'},
  {id:'pirozh',cat:'sweet',name:'Пирожные: Мохито, Киев и ещё три',price:300,tags:['mint','citrus','nut','berry'],imgs:[],list:['Мохито: мятный бисквит, цитрусовый заварной крем, мусс с лаймом и мятой','Киев: ореховый бисквит, сливочный крем, ганаш и хрустящая меренга','Карамельное яблоко: хрустящий слой, сливочный мусс и кислинка зелёного яблока','Малиновый вкус: бисквит, мусс и крем с малиной в разных видах','Манго-апельсин-базилик: манго, красный апельсин, базилик и сливки'],desc:'Пять авторских вкусов в формате пирожного. Цена за одно пирожное.'},
  // выпечка
@@ -58,34 +63,78 @@ const P=[
  {id:'kex-apel',cat:'bake',name:'Кекс «Апельсиновый»',price:240,tags:['citrus','nut'],imgs:['kex-apel'],desc:'Ароматный кекс с орехами и домашними апельсиновыми цукатами. Украсит чаепитие.'},
  {id:'kex-choc',cat:'bake',name:'Кекс «Шоколадный с трюфелем»',price:240,tags:['choc','nut'],imgs:['kex-choc'],desc:'Основа из тёмного шоколада, внутри трюфель и орехи. Любимец тех, кто ценит настоящие вкусы.'},
  {id:'oreshki',cat:'bake',name:'Домашние орешки со сгущёнкой',price:750,unit:'за 0,5 кг',tags:['nut','choc'],imgs:['oreshki','oreshki2','oreshki3'],desc:'Знакомый с детства вкус: орешки с варёной сгущёнкой. В ассортименте классические, шоколадные и карамельные.'},
- {id:'kurnik',cat:'savory',name:'Курник с грибами',price:2500,unit:'≈1,7 кг',tags:[],imgs:['kurnik','kurnik2'],desc:'Курица, грибы и сливки в слоёном тесте. Цена указана за один курник, вес готового около 1,7 кг.'},
- {id:'syrniki',cat:'frozen',name:'Сырники',price:180,tags:[],imgs:['syrniki'],desc:'Один из самых любимых вариантов для завтрака. Продаются замороженными.'},
+ {id:'kurnik',cat:'savory',name:'Курник с грибами',price:2500,unit:'≈1,6 кг',tags:[],imgs:['pie-1','pie-2'],desc:'Курица и грибы в сливочной начинке под нежным слоёным тестом. Цена за целый курник.'},
+ {id:'osetin',cat:'savory',name:'Осетинские пироги',price:1000,unit:'за пирог ≈1 кг',tags:[],imgs:['osetin-2','osetin-1'],desc:'Две начинки на выбор.',choices:[['С творогом, сыром и зеленью',1000],['С картофелем и сыром',1000]]},
+ {id:'syrniki',cat:'frozen',name:'Сырники',price:480,unit:'за упаковку 8 шт.',tags:[],imgs:['curd-3','curd-4','curd-5','curd-1','curd-2'],desc:'Из натурального творога 9%. Продаются замороженными.',choices:['Ванильные','С курагой','С вяленой вишней','С вяленой клюквой','С домашними цитрусовыми цукатами'].map(name=>[name,480])},
+ {id:'manty',cat:'frozen',name:'Манты',price:850,unit:'за 1 кг',tags:[],imgs:['manty-1','manty-2'],desc:'Сочные манты из домашнего фарша с луком и тыквой. Много начинки и бульона.'},
+ {id:'varen',cat:'frozen',name:'Домашние вареники',price:450,from:1,unit:'за 1 кг',tags:[],imgs:['varen-3','varen-4','varen-5','varen-1','varen-2'],desc:'Сладкие и сытные начинки. Цены указаны за килограмм.',choices:[['С картофелем',450],['С капустой',450],['С картофелем и грибами',500],['С картофелем и беконом',500],['С сырым картофелем',500],['С вишней',700],['С клубникой',700],['С творогом',700]]},
  {id:'zapek',cat:'frozen',name:'Творожные запеканки',ask:1,tags:[],imgs:[],desc:'Домашняя заготовка для тех, у кого мало времени. Вес и цену уточняйте при заказе.'},
- {id:'varen',cat:'frozen',name:'Вареники с вишней, клубникой и творогом',ask:1,tags:[],imgs:[],desc:'Три начинки на выбор: вишня, клубника или творог. Выручат, когда готовить некогда. Вес и цену уточняйте при заказе.'},
- {id:'osetin',cat:'savory',name:'Осетинские пироги',ask:1,tags:[],imgs:[],desc:'Сытная выпечка на заказ. Начинки, размер и цену уточняйте при заказе.'}
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const img=k=>`img/${k}.webp`;
 const ART={
  zapek:['#FFE3CB','<path d="M12 44h76v12a14 14 0 01-14 14H26a14 14 0 01-14-14z" fill="#FF8A2B"/><path d="M18 44c0-14 12-20 32-20s32 6 32 20z" fill="#FFF6DF"/><path d="M34 36l6-5M48 38l6-6M62 37l6-5M4 44h92"/>'],
- varen:['#FBD3E1','<path d="M8 50a27 27 0 0154 0z" fill="#FFF6DF"/><path d="M14 50l3-7M24 50l2-8M35 50v-9M46 50l-2-8M56 50l-3-7"/><path d="M38 76a27 27 0 0154 0z" fill="#fff"/><path d="M44 76l3-7M54 76l2-8M65 76v-9M76 76l-2-8M86 76l-3-7"/><circle cx="76" cy="30" r="8" fill="#FF8A2B"/><path d="M76 22c0-7 4-11 10-13"/>'],
- osetin:['#DCD0F8','<ellipse cx="50" cy="66" rx="42" ry="14" fill="#fff"/><path d="M16 52v8c0 8 15 14 34 14s34-6 34-14v-8z" fill="#C9814A"/><ellipse cx="50" cy="52" rx="34" ry="14" fill="#F2C879"/><ellipse cx="50" cy="52" rx="5" ry="2.5" fill="#C9814A"/><path d="M30 50l7 2M63 52l7-2M42 44l3 3M58 44l-3 3M38 30c-4-5 4-8 0-13M50 30c-4-5 4-8 0-13M62 30c-4-5 4-8 0-13"/>']
 };
 const art=(id,w)=>`<svg viewBox="0 0 100 100" width="${w}" aria-hidden="true" fill="none" stroke="#2D1E44" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="align-self:center">${ART[id][1]}</svg>`;
 const priceStr=p=>p.ask?'цена по запросу':(p.from?'от ':'')+fmt(p.price);
 
-/* заявка */
+/* Объявление. Для текста без кнопки можно оставить category пустым. */
+const notice={title:'В каталоге',text:'Моти с ягодами и шу с пломбирным кремом',category:'sweet',action:'Выбрать пирожные'};
+const panel=$('.notice');
+if(notice.text){
+  $('b',panel).textContent=notice.title;
+  $('span',panel).textContent=notice.text;
+  const btn=$('button',panel);
+  if(notice.category){
+    btn.textContent=notice.action;
+    btn.hidden=false;
+    btn.onclick=()=>{
+      $(`[data-cat="${notice.category}"]`).click();
+      $('#tabs').scrollIntoView();
+    };
+  }
+  panel.hidden=false;
+}
+$('#totalProducts').textContent=P.length;
+const fillings=['smuzi','mango','tviks','klub','malina','lomtik','plombir','medovik','skazka','molochnaya','grusha','roshe','vishnya','oreh','medovoe','raduga'].map(id=>byId[id]);
+$('#fillList').innerHTML=fillings.map(f=>`<div><b>${esc(f.name)}</b><p>${esc(f.desc)}</p><button type="button" class="add" data-add="${f.id}">В заявку</button></div>`).join('');
+
+/* У каждого варианта свой ключ в заявке. */
+const variants=new Map();
+for(const p of P){
+  p.choices?.forEach(([name,price],index)=>{
+    const unit=p.id==='swan'?'':' '+p.unit;
+    const label=(p.id==='swan'?'Муссовый торт':p.name)+' · '+name+' · '+fmt(price)+unit;
+    variants.set(p.id+':'+index,label);
+  });
+}
+const itemName=id=>variants.get(id)||byId[id].name;
 const picked=new Set();
-const toggle=id=>{picked.has(id)?picked.delete(id):picked.add(id);syncPicked()};
 function syncPicked(){
-  const n=picked.size,cart=$('#cart');
-  cart.hidden=n===0;$('#cartN').textContent=n;
-  const box=$('#picked');
-  box.innerHTML=n?`<ul>${[...picked].map(id=>`<li>${esc(byId[id].name)}<button type="button" data-rm="${id}" aria-label="Убрать ${esc(byId[id].name)}">×</button></li>`).join('')}</ul>`:'<p class="none">Пока ничего не выбрано. Добавьте десерты из каталога или подбора по вкусу.</p>';
-  $$('[data-add]').forEach(b=>{const on=picked.has(b.dataset.add);b.classList.toggle('on',on);if(b.classList.contains('qa')){b.textContent=on?'✓':'+';b.setAttribute('aria-label',(on?'Убрать из заявки: ':'Добавить в заявку: ')+byId[b.dataset.add].name)}else b.textContent=on?'В заявке ✓':'В заявку'});
+  const n=picked.size;
+  $('#cart').hidden=!n;
+  $('#cartN').textContent=n;
+  $('#picked').innerHTML=n?`<ul>${[...picked].map(id=>`<li>${esc(itemName(id))}<button type="button" data-rm="${id}" aria-label="Убрать ${esc(itemName(id))}">×</button></li>`).join('')}</ul>`:'<p class="none">Пока ничего не выбрано. Добавьте что-нибудь из каталога или подбора по вкусу.</p>';
+  $$('[data-add]').forEach(b=>{
+    const id=b.dataset.add;
+    const options=byId[id]?.choices;
+    const on=options?[...picked].some(k=>k.startsWith(id+':')):picked.has(id);
+    b.classList.toggle('on',on);
+    if(b.classList.contains('qa')){
+      b.textContent=on?'✓':'+';
+      b.setAttribute('aria-label',(options?'Выбрать вариант: ':on?'Убрать из заявки: ':'Добавить в заявку: ')+itemName(id));
+    }else b.textContent=options?(on?'Выбрано ✓':'Выбрать'):on?'В заявке ✓':'В заявку';
+    if(!options)b.setAttribute('aria-pressed',String(on));
+  });
 }
 document.addEventListener('click',e=>{
-  const a=e.target.closest('[data-add]');if(a){e.preventDefault();e.stopPropagation();toggle(a.dataset.add);return}
+  const a=e.target.closest('[data-add]');
+  if(a){
+    const id=a.dataset.add;
+    if(byId[id]?.choices){openDlg(id);return}
+    if(picked.has(id))picked.delete(id);else picked.add(id);
+    syncPicked();return;
+  }
   const r=e.target.closest('[data-rm]');if(r){picked.delete(r.dataset.rm);syncPicked();return}
   const o=e.target.closest('[data-open]');if(o){openDlg(o.dataset.open);return}
   const nt=e.target.closest('[data-note]');if(nt){const c=$('#leadForm').elements.comment;if(!c.value.includes(nt.dataset.note))c.value=(c.value?c.value+'\n':'')+nt.dataset.note}
@@ -113,15 +162,69 @@ document.addEventListener('click',e=>{
 });
 
 /* каталог */
+let bentoIndex=0;
+function carouselButtons(n,index){
+  return `<div class="slides"><button type="button" data-step="-1" aria-label="Предыдущее фото">‹</button><span aria-live="polite">${index+1} / ${n}</span><button type="button" data-step="1" aria-label="Следующее фото">›</button></div>`;
+}
+function slide(el,step){
+  const root=el.closest('[data-slider]');
+  const id=root.dataset.slider,p=byId[id],n=p.imgs.length;
+  const index=(Number(root.dataset.index)+step+n)%n;
+  root.dataset.index=index;
+  $('img',root).src=img(p.imgs[index]);
+  $('.slides span',root).textContent=(index+1)+' / '+n;
+  if(root.classList.contains('dl-ph')){
+    $$('[data-th]',root).forEach((b,i)=>b.setAttribute('aria-current',i===index));
+  }
+  if(id==='swan'){
+    const select=$('#variant');
+    const style=index===2?2:0;
+    if(select&&Number(select.value)-Number(select.value)%2!==style){
+      select.value=style+Number(select.value)%2;
+      select.dispatchEvent(new Event('change'));
+    }
+  }
+  if(id==='bento'){
+    bentoIndex=index;
+    const card=$('.card[data-slider]');
+    if(card&&card!==root)slide(card,index-Number(card.dataset.index));
+  }
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-step]');
+  if(b)slide(b,Number(b.dataset.step));
+});
+let start;
+document.addEventListener('touchstart',e=>{
+  const target=e.target.closest('[data-slider] .ph,.dl-main');
+  start=target?.closest('[data-slider]')&&{target,x:e.touches[0].clientX,y:e.touches[0].clientY};
+},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(!start)return;
+  const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)slide(start.target,dx<0?1:-1);
+  start=null;
+},{passive:true});
+
 let cat='cake',lim=10;
 function renderTabs(){
   $('#tabs').innerHTML=CATS.map(c=>`<button class="tab" role="tab" aria-selected="${c.id===cat}" data-cat="${c.id}">${c.name}<small>${P.filter(p=>p.cat===c.id).length}</small></button>`).join('');
 }
 function renderGrid(){
+  $('#fillings').hidden=cat!=='cake';
+  $('#rollCover').hidden=cat!=='roll';
   const list=P.filter(p=>p.cat===cat),shown=list.slice(0,lim);
   $('#grid').innerHTML=shown.map(p=>p.imgs[0]?
    `<div class="card"><button type="button" class="card-open" data-open="${p.id}" style="all:unset;display:block;cursor:pointer;width:100%"><div class="ph"><img src="${img(p.imgs[0])}" alt="${esc(p.name)}" loading="lazy"><span class="tag">${priceStr(p)}</span></div><h3>${esc(p.name)}</h3>${p.unit?`<p>${esc(p.unit)}</p>`:''}</button><button type="button" class="qa" data-add="${p.id}" aria-label="Добавить в заявку: ${esc(p.name)}">+</button></div>`:
    `<div class="card txt"><button type="button" data-open="${p.id}" style="all:unset;display:block;cursor:pointer;width:100%"><div class="ph"${ART[p.id]?` style="background:${ART[p.id][0]}"`:''}>${p.list?`<b>Пять вкусов за ${fmt(p.price)}</b>${p.list.map(l=>`<span>${esc(l.split(':')[0])}</span>`).join('')}`:art(p.id,104)}<span class="tag" style="position:static;transform:none;white-space:nowrap;align-self:${p.list?'flex-start':'center'};margin-top:6px;background:#fff">${priceStr(p)}</span></div><h3>${esc(p.name)}</h3></button><button type="button" class="qa" data-add="${p.id}" aria-label="Добавить в заявку: ${esc(p.name)}">+</button></div>`).join('');
+  const first=$('[data-open="bento"]',$('#grid'));
+  if(first){
+    const card=first.closest('.card');
+    card.dataset.slider='bento';
+    card.dataset.index=bentoIndex;
+    $('img',card).src=img(byId.bento.imgs[bentoIndex]);
+    card.insertAdjacentHTML('beforeend',carouselButtons(byId.bento.imgs.length,bentoIndex));
+  }
   $('#catMore').innerHTML=list.length>lim?`<button type="button" class="btn sm ghost" id="catAll">Показать ещё ${list.length-lim}</button>`:'';
   syncPicked();
 }
@@ -132,6 +235,7 @@ document.addEventListener('click',e=>{
 
 /* разрезы */
 const SLICES=[
+ ['swan-1','Лебедь','Муссовый торт с фруктово-ягодным пюре','#DCD0F8'],
  ['raduga','Радужный пони','Разноцветные бисквиты и пломбирный крем','#F7A1BF'],
  ['mango2','Манго-малина','Шпинатный бисквит и манговый чизкейк','#C8E73B'],
  ['plombir','Ягодный пломбир','Миндальный бисквит, пломбирный мусс, клубника','#FFB366'],
@@ -157,13 +261,13 @@ function calc(){
 gIn.addEventListener('input',calc);$$('input[name=kind]').forEach(r=>r.addEventListener('change',calc));
 $('#calcAdd').onclick=()=>{
   const {g,kg}=calc();const c=form.elements.comment,t=`Гостей: ${g}, ориентир по торту: ${String(kg).replace('.',',')} кг.`;
-  if(!c.value.includes('Гостей:'))c.value=(c.value?c.value+'\n':'')+t;
+  if(/Гостей: \d+, ориентир по торту: [\d,]+ кг\./.test(c.value))c.value=c.value.replace(/Гостей: \d+, ориентир по торту: [\d,]+ кг\./,t);else c.value=(c.value?c.value+'\n':'')+t;
   $('#calcAdd').textContent='Добавлено в заявку ✓';setTimeout(()=>{$('#calcAdd').textContent='Добавить расчёт в заявку'},2200);
 };
 
 /* галерея */
-const GAL=[['cifra','Торт-цифра с печеньем и попкорном'],['lambet','Торт в стиле Ламбет'],['bento','Бенто-торт с цветами из крема'],['smuzi2','Торт на полгодика'],['tviks','Торт «Твикс»'],['makaron','Макарон в коробке'],['tart','Тарт с меренгой'],['mer-fista','Рулет «Фисташка-малина»'],['mer-kofe','Рулет «Кофе-бэйлис»'],['korp2','Корпусное пирожное'],['medovoe','Медовое чудо'],['bento2','Бенто-торт'],
- ['bento3','Бенто-торты в коробочках'],['makaron2','Макарон малиновый'],['makaron3','Макарон шоколадный'],['tart2','Тарт в разрезе'],['mer-ass2','Меренговый рулет с клубникой'],['mer-kofe2','Рулет «Кофе-бэйлис» в разрезе'],['mer-fista2','Рулет «Фисташка-малина» целиком'],['oreshki2','Шоколадные орешки'],['oreshki3','Орешки со сгущёнкой'],['kurnik2','Курник с грибами'],['korp3','Пирожное-клубничка'],['skazka','Торт «Сказка»']];
+const GAL=[['cifra','Торт-цифра с печеньем и попкорном'],['lambet','Торт в стиле Ламбет'],['bento','Бенто-торт с цветами из крема'],['smuzi2','Торт на полгодика'],['tviks','Торт «Твикс»'],['makaron','Макарон в коробке'],['tart','Тарт с меренгой'],['roll-6','Рулет с ягодами'],['roll-5','Меренговый рулет'],['korp2','Корпусное пирожное'],['medovoe','Медовое чудо'],['bento2','Бенто-торт'],
+ ['bento3','Бенто-торты в коробочках'],['makaron2','Макарон малиновый'],['makaron3','Макарон шоколадный'],['tart2','Тарт в разрезе'],['roll-cover','Рулет с клубникой'],['roll-8','Рулет в разрезе'],['mer-fista2','Рулет «Фисташка-малина» целиком'],['oreshki2','Шоколадные орешки'],['oreshki3','Орешки со сгущёнкой'],['pie-2','Курник с грибами'],['korp3','Пирожное-клубничка'],['skazka','Торт «Сказка»']];
 let galN=12;
 function renderGal(){
   $('#masonry').innerHTML=GAL.slice(0,galN).map(([k,a])=>`<button type="button" data-lb="${k}" aria-label="${esc(a)}"><img src="${img(k)}" alt="${esc(a)}" loading="lazy"></button>`).join('');
@@ -179,19 +283,54 @@ $('#lb').addEventListener('click',e=>{if(e.target===$('#lb')||e.target.id==='lbx
 const dlg=$('#dlg');
 function openDlg(id){
   const p=byId[id];
-  const ph=p.imgs.length?`<div class="dl-ph"><div class="dl-main"><img id="dlImg" src="${img(p.imgs[0])}" alt="${esc(p.name)}"></div>${p.imgs.length>1?`<div class="dl-th">${p.imgs.map((k,i)=>`<button type="button" data-th="${k}" aria-label="Фото ${i+1}" aria-current="${i===0}"><img src="${img(k)}" alt=""></button>`).join('')}</div>`:''}</div>`:'<div class="dl-ph" style="background:'+(ART[p.id]?ART[p.id][0]:'var(--lime)')+';padding:28px;justify-content:center;gap:12px">'+(p.list?'<b style="font-family:var(--head);font-size:20px;line-height:1.2">Пять вкусов</b>':art(p.id,170))+(p.list||[]).map(l=>`<span style="font-weight:800">${esc(l.split(':')[0])}</span>`).join('')+'</div>';
-  $('#dlBody').innerHTML=`${ph}<div class="dl-body"><h3>${esc(p.name)}</h3><div class="dl-pr">${priceStr(p)}${p.unit?`<small>${esc(p.unit)}</small>`:''}</div><p>${esc(p.desc)}</p>${p.list?`<ul style="padding-left:18px;display:grid;gap:6px;font-size:15.5px">${p.list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}${p.tags.length?`<div class="dl-tags">${p.tags.map(t=>`<span style="--c:${FL[t].c}"><i></i>${FL[t].name}</span>`).join('')}</div>`:''}<div class="dl-act"><button type="button" class="btn sm lime" data-add="${p.id}">В заявку</button><a class="btn sm ghost" href="#order" id="dlOrder">К заявке</a></div></div>`;
-  syncPicked();
+  const index=id==='bento'?bentoIndex:0;
+  const n=p.imgs.length;
+  const ph=n?`<div class="dl-ph" ${n>1?`data-slider="${id}" data-index="${index}"`:''}>
+      <div class="dl-main"><img id="dlImg" src="${img(p.imgs[index])}" alt="${esc(p.name)}">
+      ${n>1?carouselButtons(n,index):''}</div>
+      ${n>1?`<div class="dl-th">${p.imgs.map((k,i)=>`<button type="button" data-th="${i}" aria-label="Фото ${i+1}" aria-current="${i===index}"><img src="${img(k)}" alt=""></button>`).join('')}</div>`:''}</div>`:
+    '<div class="dl-ph" style="background:'+(ART[p.id]?ART[p.id][0]:'var(--lime)')+';padding:28px;justify-content:center;gap:12px">'+(p.list?'<b>Пять вкусов</b>':art(p.id,170))+(p.list||[]).map(l=>`<span>${esc(l.split(':')[0])}</span>`).join('')+'</div>';
+  const choices=p.choices?`<label class="choice">${id==='swan'?'Оформление и вес':id==='syrniki'?'Вкус':'Начинка'}
+    <select id="variant">${p.choices.map(([name,price],i)=>`<option value="${i}">${esc(name)} · ${fmt(price)}</option>`).join('')}</select></label>`:'';
+  $('#dlBody').innerHTML=`${ph}<div class="dl-body"><h3>${esc(p.name)}</h3>
+    <div class="dl-pr" aria-live="polite">${priceStr(p)}${p.unit?`<small>${esc(p.unit)}</small>`:''}</div>
+    <p>${esc(p.desc)}</p>${choices}
+    ${p.list?`<ul style="padding-left:18px;display:grid;gap:6px;font-size:15.5px">${p.list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}
+    ${p.tags.length?`<div class="dl-tags">${p.tags.map(t=>`<span style="--c:${FL[t].c}"><i></i>${FL[t].name}</span>`).join('')}</div>`:''}
+    <div class="dl-act"><button type="button" class="btn sm lime" data-add="${id}">В заявку</button><a class="btn sm ghost" href="#order" id="dlOrder">К заявке</a></div></div>`;
+  if(p.choices){
+    const select=$('#variant');
+    const chosen=[...picked].reverse().find(key=>key.startsWith(id+':'));
+    if(chosen)select.value=chosen.split(':')[1];
+    const change=()=>{
+      const i=+select.value;
+      $('.dl-act button').dataset.add=id+':'+i;
+      $('.dl-pr').innerHTML=fmt(p.choices[i][1])+'<small>'+esc(id==='swan'?p.choices[i][0].split(', ')[1]:p.unit)+'</small>';
+      if(id==='swan'){
+        const current=Number($('.dl-ph').dataset.index);
+        if((i<2)!==(current<2))slide($('.dl-ph'),(i<2?0:2)-current);
+      }
+      syncPicked();
+    };
+    select.onchange=change;
+    change();
+  }else syncPicked();
   if(!dlg.open)dlg.showModal();
+  dlg.scrollTop=0;
 }
+dlg.addEventListener('keydown',e=>{
+  if(e.target.matches('select')||!$('[data-slider]',dlg))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();slide($('.dl-ph'),e.key==='ArrowLeft'?-1:1);
+  }
+});
 dlg.addEventListener('click',e=>{
   if(e.target===dlg)dlg.close();
   const th=e.target.closest('[data-th]');
-  if(th){$('#dlImg').src=img(th.dataset.th);$$('.dl-th button').forEach(b=>b.setAttribute('aria-current',b===th))}
+  if(th)slide(th,Number(th.dataset.th)-Number($('.dl-ph').dataset.index));
   if(e.target.closest('#dlOrder'))dlg.close();
 });
 $('#dlx').onclick=()=>dlg.close();
-
 /* шапка */
 const burger=$('#burger'),nav=$('#nav');
 burger.onclick=()=>{const o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
@@ -201,10 +340,13 @@ $$('#nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('op
 const form=$('#leadForm');
 form.addEventListener('submit',async e=>{
   e.preventDefault();
-  if(!form.reportValidity())return;
+  const {name,phone}=form.elements;
+  name.setCustomValidity(name.value.trim()?'':'Укажите имя');
+  phone.setCustomValidity(/^[+0-9() .-]+$/.test(phone.value)&&/^\d{10,15}$/.test(phone.value.replace(/\D/g,''))?'':'Укажите номер с кодом города или оператора');
+  if($('#submitBtn').disabled||!$('#sent').hidden||!form.reportValidity())return;
   const btn=$('#submitBtn');btn.disabled=true;btn.textContent='Отправляем...';$('#fallback').hidden=true;
   const clean=s=>String(s||'').trim().replace(/\s*\n\s*/g,'; ');
-  const items=[...picked].map(id=>byId[id].name);
+  const items=[...picked].map(itemName);
   const details=['Макет sweet-cristal',items.length?'Выбрано: '+items.join(', '):'',form.elements.date.value?`Дата: ${form.elements.date.value}`:'',`Связь: ${form.elements.way.value}`].filter(Boolean).join(', ');
   let ok=false;
   try{
