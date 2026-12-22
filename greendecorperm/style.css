@@ -285,3 +285,129 @@ header .logo{font-size:22px}.logo svg{width:26px}
 .zoom img[src$="/923.webp"]{object-position:center 65%}
 .zoom img[src$="/965.webp"]{object-position:center 67%}
 .project img[src$="/975.webp"]{object-position:72% center}
+/* Сравнение и альбомы */
+#picked:not(:empty){border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+.browse,.venuehead,.venuefoot{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.browse{margin:0 0 34px;border-bottom:1px solid #25382f44;gap:32px}
+.browse button{padding:10px 0 13px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.browse [aria-pressed=true]{border-color:currentColor}
+.browse [aria-pressed=false]{color:#60695e}
+#favorites{margin-left:auto;font-size:14px;border-bottom:1px solid}
+.venuehead{margin-bottom:20px}
+.venuehead label{font-size:15px}
+.venuehead .pager,.venuefoot .under{margin-left:auto}
+.venuehead .round{border-color:#808779}
+#venueList{padding:8px 26px 8px 14px;max-width:100%;border:1px solid #9a9d8b;border-radius:4px;background:var(--cream);font-size:18px}
+#venuePhotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#venuePhotos .zoom{position:relative;display:block;background:var(--ink)}
+#venuePhotos img{height:clamp(290px,32vw,530px)}
+.venuefoot{margin-top:23px}
+.venuefoot p{max-width:min(65%,660px)}
+#useVenue{flex-shrink:0}
+#save{font-size:15px;border-bottom:1px solid #7e867c;padding:9px 0}
+#save:disabled{opacity:.55}
+#saveNote{font-size:13px;margin-top:12px}
+#saved{display:flex;gap:12px}
+#saved:not(:empty){margin-top:20px}
+#saved>div{position:relative;width:calc((100% - 24px)/3)}
+.inspect{width:100%;font-size:13px;text-align:left;overflow-wrap:anywhere}
+.inspect img{height:130px;margin-bottom:5px;border-radius:3px}
+.remove{position:absolute;top:3px;right:3px;font-size:24px;line-height:34px;width:34px;border-radius:50%;background:#16291edb;color:#fff}
+.item{grid-template-columns:112px 1fr 44px;gap:22px}
+.item img{height:132px}
+.item[aria-pressed=true] img{outline:2px solid #394d3e;outline-offset:3px}
+.pkg strong{font-family:Man;font-size:28px;letter-spacing:-.04em}
+#studio{background:#ece7df;color:#31271f}
+.story{display:grid;align-items:center;grid-template-columns:47% 1fr;gap:9%}
+.portrait{position:relative;padding:0 12% 9% 0}
+.portrait img:first-child{aspect-ratio:4/5;border-radius:48% 48% 0 0;object-position:center 42%;outline:1px solid #a68e77;outline-offset:8px}
+.portrait img+img{position:absolute;bottom:0;right:0;width:38%;aspect-ratio:4/5;border:7px solid #ece7df}
+.bio h2{margin:22px 0 32px}
+.bio em{color:#596748}
+.bio p{max-width:505px;margin-bottom:20px}
+.bio a{margin-top:27px}
+#reviews{background:#2b3c33;color:var(--cream)}
+.quoteMark{display:block;color:var(--gold);font:160px/.86 CG;height:72px}
+.review{align-items:center}
+.review button{border-color:#ffffff88}
+.review .under{color:var(--gold)}
+#quote{min-height:0}
+#info{display:grid;grid-template-columns:39% 1fr;gap:9%;max-width:1350px}
+#info img{height:clamp(235px,21vw,330px);margin-top:34px;object-position:center 54%}
+#info h2{font-size:clamp(42px,4.2vw,74px)}
+#info details:first-child{margin-top:0;border-top:1px solid var(--line)}
+.signoff{width:80%;height:230px;margin-top:42px}
+@media(min-width:951px) and (max-width:1200px){
+nav{gap:16px;font-size:13px}
+header .logo{font-size:28px}
+.item{grid-template-columns:80px 1fr 44px;gap:12px}
+.item img{height:97px}
+}
+@media(max-width:950px){
+.story{gap:7%;grid-template-columns:42% 1fr}
+#info{gap:5%}
+#venuePhotos{gap:10px}
+.venuefoot p{max-width:60%}
+}
+@media(max-width:760px){
+.browse{font-size:14px;gap:0 19px;margin-bottom:22px}
+#favorites{padding:10px 0;font-size:13px;border:0;margin-left:0}
+#venuePhotos{grid-template-columns:1fr 1fr}
+#venuePhotos button:first-child{grid-column:span 2}
+#venuePhotos img{height:49vw}
+#venuePhotos button:first-child img{height:70vw}
+.venuehead{gap:6px}
+.venuehead label{width:100%}
+.venuehead button{width:40px;height:40px}
+#venueList{width:calc(100% - 98px);padding:10px 8px;font-size:16px}
+.venuefoot p{max-width:100%;font-size:14px}
+.venuefoot .under{margin:0}
+.inspect{font-size:11px}
+.inspect img{height:94px}
+#catalog .item{grid-template-columns:25% 1fr 39px;gap:12px}
+.item img{height:clamp(86px,26vw,114px)}
+.story,#info{display:block}
+.portrait{max-width:385px;margin:6px auto 34px}
+.bio h2{margin:12px 0 18px;font-size:46px}
+.bio p{margin-bottom:14px}
+#info img{height:43vw;margin:22px 0 28px}
+.quoteMark{font-size:100px;height:46px}
+.review blockquote{font-size:27px}
+.signoff{display:none}
+.photo img{height:43dvh}
+.notes{padding:18px}
+.notes h3{font-size:30px}
+.notes .swatches{margin:9px 0}
+.notes .btn{margin-top:12px;padding:13px 20px}
+#credit{margin:10px 0}
+.actions{display:flex;flex-direction:column;align-items:start}
+#saveNote{margin-top:9px}
+}
+@media(min-width:761px){
+#venuePhotos img{height:clamp(300px,34vw,540px)}
+#venuePhotos:has(img[src$="/10-0.webp"]) img,#venuePhotos:has(img[src$="/11-2.webp"]) img{height:clamp(280px,25vw,415px)}
+}
+@media(max-width:760px){
+
+#venuePhotos img[src$="/1-0.webp"]{object-position:center 68%}
+#venuePhotos .zoom:first-child{min-height:180px}
+#studio .bio .btn{font-size:14px}
+}
+#venuePhotos img[src$="/14-17.webp"],#venuePhotos img[src$="/18-4.webp"]{object-position:center 60%}
+#save[aria-pressed=true]{color:#355e43}
+#saved .inspect img{object-position:50% 40%}
+#story{margin-top:22px}
+#venueSummary{overflow-wrap:anywhere;margin-top:18px;color:var(--gold)}
+#venuePhotos .zoom img{width:100%}
+#venuePhotos img[src$="/6-8.webp"],#venuePhotos img[src$="/8-11.webp"]{object-position:center 65%}
+@media(max-width:760px){
+#venuePhotos .zoom:first-child img{height:min(91vw,440px)}
+#venuePhotos .wideShot:first-child img{height:61vw}
+#favorites{margin-left:auto}
+}
+@media(max-width:380px){.browse{font-size:13px;gap:0 12px}}
+/* Сохраняем контраст на фото дневных церемоний. */
+:root:not(.garden) .hero:has(#cover:is([src$="/975.webp"],[src$="/961.webp"],[src$="/863.webp"])) #scene:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#130f0ae6 0%,#130f0a8c 11%,transparent 24%,transparent 70%,#130f0a70)}
+@media(min-width:761px){
+:root:not(.garden) .hero:has(#cover:is([src$="/975.webp"],[src$="/961.webp"],[src$="/863.webp"])) #scene:before{background:linear-gradient(#130f0aa1 0%,#130f0a8c 12%,transparent 27%,transparent 75%,#130f0a73),linear-gradient(90deg,transparent 30%,#130f0a75 47%,transparent 60%)}
+}

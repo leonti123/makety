@@ -8,7 +8,7 @@
 <meta name="description" content="Свадебная флористика, оформление церемонии и банкетного зала в Перми и Пермском крае. Сравните палитры и выберите детали для вашей площадки.">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="fonts/CormorantGaramond-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script>if(new URLSearchParams(location.search).get('style')==='garden')document.documentElement.classList.add('garden')</script>
 </head>
 <body>
@@ -22,7 +22,7 @@
 <section class="hero" id="top">
 <header class="wrap">
 <a class="logo" href="#top"><svg><use href="#flower"/></svg>Green Decor</a>
-<nav id="menu"><a href="#palette">Палитры</a><a href="#projects">Портфолио</a><a href="#prices">Услуги и цены</a><a href="#reviews">Отзывы</a><a href="#contact">Контакты</a></nav>
+<nav id="menu"><a href="#palette">Палитры</a><a href="#projects">Портфолио</a><a href="#prices">Услуги и цены</a><a href="#studio">Студия</a><a href="#reviews">Отзывы</a><a href="#contact">Контакты</a></nav>
 <a class="outline" href="#contact">Обсудить дату <svg><use href="#arrow"/></svg></a>
 <button id="burger" aria-controls="menu" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
 </header>
@@ -39,12 +39,20 @@
 </div>
 </section>
 <section class="block wrap" id="palette">
-<div class="heading"><h2>Палитра вашей свадьбы</h2><p>Сравните две сервировки и выберите, какую взять за основу. Любой из примеров можно заменить.</p></div>
-<div class="duo"></div>
+<div class="heading"><h2>Палитра вашей свадьбы</h2><p>Поменяйте оттенок над фотографией, чтобы сравнить сервировки. Нажмите на фото, чтобы увидеть всю серию.</p></div>
+<div class="duo"></div><div id="picked" aria-live="polite"></div>
 </section>
 <section id="projects" class="block"><div class="wrap">
-<div class="heading"><h2>Портфолио</h2><p>Церемонии, залы и сервировка. Откройте серию, чтобы рассмотреть оформление в деталях.</p></div>
-<div id="grid"></div><a class="under" style="margin-top:34px" target="_blank" rel="noopener" href="https://vk.ru/albums-185078979">Альбомы по площадкам в ВК <svg><use href="#arrow"/></svg></a>
+<div class="heading"><h2>Портфолио</h2><p>Посмотрите работы на 23 площадках Перми и края. К заявке можно приложить до трёх любимых кадров.</p></div>
+<div class="browse"><button id="styles" aria-pressed="true">Избранные серии</button><button id="places" aria-pressed="false">По площадке · 23</button>
+<a href="#contact" id="favorites" hidden>Мои фото · 0</a></div>
+<div id="grid"></div>
+<div id="venues" hidden>
+<div class="venuehead"><label for="venueList">Площадка</label><select id="venueList"></select>
+<div class="pager"><button class="prev round" aria-label="Предыдущая площадка"><svg><use href="#arrow"/></svg></button><button class="next round" aria-label="Следующая площадка"><svg><use href="#arrow"/></svg></button></div></div>
+<div id="venuePhotos"></div>
+<div class="venuefoot"><p id="venueDesc"></p><button id="useVenue" class="under">Указать в заявке</button></div>
+</div><a class="under" style="margin-top:34px" target="_blank" rel="noopener" href="https://vk.ru/albums-185078979">Альбомы по площадкам в ВК <svg><use href="#arrow"/></svg></a>
 </div></section>
 <section class="wrap block" id="prices">
 <h2>Услуги и цены</h2>
@@ -57,28 +65,37 @@
 <div class="pkg"><strong>80 000 ₽</strong><button class="btn" id="pack">Выбрать пакет</button></div></div>
 </article>
 <h3>Отдельные детали</h3>
-<p>Отметьте, что хотите обсудить со студией. Итог зависит от площадки, количества гостей и материалов.</p>
+<p>Выберите детали для обсуждения. На фото примеры работ студии. Итоговая стоимость зависит от площадки, числа гостей и материалов.</p>
 <div id="filters"></div><div id="catalog"></div>
 <div class="summary"><span id="count" aria-live="polite"></span><a class="btn" href="#contact">К заявке <svg><use href="#arrow"/></svg></a></div>
 </section>
+<section id="studio" class="block">
+<div class="wrap story">
+<div class="portrait"><img loading="lazy" src="i/895-1.webp" alt="Никита, владелец Green Decor"><img loading="lazy" src="i/778-1.webp" alt="Большой бумажный цветок из проекта в Aura Grand Hall"></div>
+<div class="bio"><small>Студия в Перми</small><h2>За кулисами <em>Green Decor</em></h2>
+<p>В ноябре 2026 года владельцем Green Decor стал Никита, основатель студии декора «Мера». Теперь две команды работают вместе.</p>
+<p>Идею для одной из церемоний в Aura Grand Hall подсказала история пары. Они познакомились у водопадов. В зале мы собрали каскад из голубой ткани и огромных бумажных цветов. Каждый лепесток приклеили вручную.</p>
+<button id="story" class="btn">Посмотреть проект <svg><use href="#arrow"/></svg></button>
+<a href="#contact" class="under">Рассказать о свадьбе <svg><use href="#arrow"/></svg></a></div>
+</div></section>
 <section id="reviews" class="block">
-<div class="wrap review"><div><h2>Отзывы пар</h2><a href="https://vk.ru/topic-185078979_39939217" target="_blank" rel="noopener" class="under">Все отзывы в ВК <svg><use href="#arrow"/></svg></a></div>
+<div class="wrap review"><div><span class="quoteMark" aria-hidden="true">“</span><h2>Отзывы пар</h2><a href="https://vk.ru/topic-185078979_39939217" target="_blank" rel="noopener" class="under">Все отзывы в ВК <svg><use href="#arrow"/></svg></a></div>
 <div><div id="quote" aria-live="polite"></div><div class="pager"><button class="prev round" aria-label="Предыдущий отзыв"><svg><use href="#arrow"/></svg></button><button class="next round" aria-label="Следующий отзыв"><svg><use href="#arrow"/></svg></button></div></div></div>
 </section>
-<section class="wrap block" id="info"><h2>Перед встречей</h2>
+<section class="wrap block" id="info"><div><h2>Перед встречей</h2><img loading="lazy" src="i/28-13.webp" alt="Карточки гостей на бокалах"></div><div>
 <details><summary>Что рассказать о свадьбе?</summary><p>Назовите дату, место и примерное число гостей. Если вы ещё выбираете зал, поделитесь понравившейся палитрой и расскажите, где хотите провести церемонию.</p></details>
 <details><summary>Можно оформить только одну зону?</summary><p>Да, можно отдельно выбрать арку, стол молодожёнов или фотозону. Для оформления гостевых столов есть текстиль, цветочные композиции и именные карточки.</p></details>
 <details><summary>Выезжаете за пределы Перми?</summary><p>Работаем по всему Пермскому краю. Укажите населённый пункт и площадку, чтобы обсудить стоимость выезда.</p></details>
-<details><summary>Какие ещё праздники вы оформляете?</summary><p>Дни рождения, юбилеи и детские праздники. Создаём фотозоны, оформляем площадки шарами и цветами, готовим праздничную полиграфию.</p></details>
+<details><summary>Какие ещё праздники вы оформляете?</summary><p>Дни рождения, юбилеи и детские праздники. Создаём фотозоны, оформляем площадки шарами и цветами, готовим праздничную полиграфию.</p></details></div>
 </section>
 <section id="contact" class="block"><div class="wrap layout">
 <div><svg class="seal"><use href="#flower"/></svg><h2>Обсудим <br>вашу дату?</h2>
 <p>Green Decor · Пермь и Пермский край</p>
 <a href="tel:+79922190014" class="tel">+7 (992) 219-00-14</a>
-<a href="https://vk.ru/greendecorperm" target="_blank" rel="noopener" class="under">Студия ВКонтакте <svg><use href="#arrow"/></svg></a></div>
+<a href="https://vk.ru/greendecorperm" target="_blank" rel="noopener" class="under">Студия ВКонтакте <svg><use href="#arrow"/></svg></a><img class="signoff" loading="lazy" src="i/922.webp" alt="Вечерняя сервировка с высокими свечами"></div>
 <form novalidate>
 <p class="demo">Это демо. Тестовая заявка придёт только разработчику Леонтию. Для бронирования свяжитесь со студией напрямую.</p>
-<div id="chosen"></div><div class="back"><a href="#palette">Изменить палитру</a><a href="#prices">Добавить услуги</a></div>
+<div id="venueSummary" hidden></div><div id="saved"></div><div id="chosen"></div><div class="back"><a href="#palette">Изменить палитру</a><a href="#prices">Добавить услуги</a></div>
 <div class="fields">
 <label>Имя *<input name="name" required autocomplete="given-name" maxlength="60" placeholder="Как к вам обращаться"></label>
 <label>Телефон *<input type="tel" name="phone" required autocomplete="tel" maxlength="20" placeholder="+7 (___) ___-__-__"></label>
@@ -99,7 +116,8 @@
 <dialog aria-labelledby="title"><button aria-label="Закрыть" class="close">×</button>
 <div class="viewer">
 <div class="photo"><img alt="" id="big"><button class="prev round" aria-label="Предыдущее фото"><svg><use href="#arrow"/></svg></button><button class="next round" aria-label="Следующее фото"><svg><use href="#arrow"/></svg></button></div>
-<div class="notes"><small id="number"></small><h3 id="title"></h3><div id="colors"></div><p id="description"></p><div id="credit"></div><button class="btn" id="pick"></button></div>
+<div class="notes"><small id="number"></small><h3 id="title"></h3><div id="colors"></div><p id="description"></p><div id="credit"></div><div class="actions"><button id="save"></button><button class="btn" id="pick"></button></div><div id="saveNote" role="status"></div></div>
 </div></dialog>
-<script src="app.js"></script>
+<script src="venues.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body></html>
