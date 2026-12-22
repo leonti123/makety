@@ -79,7 +79,7 @@ const art=(id,w)=>`<svg viewBox="0 0 100 100" width="${w}" aria-hidden="true" fi
 const priceStr=p=>p.ask?'цена по запросу':(p.from?'от ':'')+fmt(p.price);
 
 /* Объявление. Для текста без кнопки можно оставить category пустым. */
-const notice={title:'В каталоге',text:'Моти с ягодами и шу с пломбирным кремом',category:'sweet',action:'Выбрать пирожные'};
+const notice={title:'К чаю',text:'Моти с ягодами за 150 ₽ и шу с пломбирным кремом за 130 ₽',category:'sweet',action:'Смотреть'};
 const panel=$('.notice');
 if(notice.text){
   $('b',panel).textContent=notice.title;
@@ -97,7 +97,61 @@ if(notice.text){
 }
 $('#totalProducts').textContent=P.length;
 const fillings=['smuzi','mango','tviks','klub','malina','lomtik','plombir','medovik','skazka','molochnaya','grusha','roshe','vishnya','oreh','medovoe','raduga'].map(id=>byId[id]);
-$('#fillList').innerHTML=fillings.map(f=>`<div><b>${esc(f.name)}</b><p>${esc(f.desc)}</p><button type="button" class="add" data-add="${f.id}">В заявку</button></div>`).join('');
+const tea=[
+  ['makaron','makaron2','Малиновый макарон в разрезе'],
+  ['shu','shu-2','Шу с пломбирным кремом'],
+  ['mochi','mochi-1','Моти в разрезе'],
+  ['korp','korp3','Пирожное в форме клубники в разрезе']
+];
+let teaIndex=0;
+function showTea(step){
+  teaIndex=(teaIndex+step+tea.length)%tea.length;
+  const [id,key,alt]=tea[teaIndex],p=byId[id];
+  const btn=$('#teaOpen');
+  btn.dataset.open=id;
+  btn.dataset.photo=key;
+  $('#teaPhoto').src=img(key);
+  $('#teaPhoto').alt=alt;
+  $('.caption strong').textContent=p.name;
+  $('.caption small').textContent=fmt(p.price)+' за штуку'+(id==='makaron'?' · от 5 шт.':'');
+  $('.tea-nav span').textContent=(teaIndex+1)+' / '+tea.length;
+}
+$$('.tea-nav button').forEach((btn,i)=>btn.onclick=()=>showTea(i?1:-1));
+showTea(0);
+
+const groups=[['all','Все'],['berry','Ягоды'],['choc','Шоколад'],['nut','С орехами'],['cream','Сливочные'],['honey','Медовые']];
+const fillImage={mango:'mango2',tviks:'tviks2',smuzi:'berry-1'};
+const hasFlavor=(f,key)=>key==='all'||f.tags.includes(key);
+$('.fill-tools').innerHTML=groups.map(([key,title])=>
+  `<button type="button" data-flavor="${key}" aria-pressed="${key==='all'}">${title} <small>${fillings.filter(f=>hasFlavor(f,key)).length}</small></button>`
+).join('');
+$('#fillList').innerHTML=fillings.map(f=>{
+  const key=fillImage[f.id]||f.imgs[0];
+  return `<article>
+    <button class="fill-open" type="button" data-open="${f.id}" data-photo="${key}">
+      <img src="${img(key)}" loading="lazy" alt=""><b>${esc(f.name)}</b>
+    </button>
+    <p>${esc(f.desc)}</p>
+    <div><strong>${priceStr(f)}${f.unit?' '+f.unit:''}</strong><button type="button" class="add" data-add="${f.id}">В заявку</button></div>
+  </article>`;
+}).join('');
+$$('[data-flavor]').forEach(btn=>btn.onclick=()=>{
+  $$('[data-flavor]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+  $$('#fillList article').forEach((el,i)=>el.hidden=!hasFlavor(fillings[i],btn.dataset.flavor));
+  $('#fillList').scrollTop=0;
+});
+let rollType='all';
+function matchesRoll(p){
+  return p.cat!=='roll'||rollType==='all'||(rollType==='mer')===p.id.startsWith('mer-');
+}
+function resetRoll(type='all'){
+  rollType=type;
+  $$('[data-roll]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.roll===type)));
+}
+$$('[data-roll]').forEach(btn=>btn.onclick=()=>{
+  resetRoll(btn.dataset.roll);
+  renderGrid();
+});
 
 /* У каждого варианта свой ключ в заявке. */
 const variants=new Map();
@@ -108,13 +162,38 @@ for(const p of P){
     variants.set(p.id+':'+index,label);
   });
 }
-const itemName=id=>variants.get(id)||byId[id].name;
+const designs=['розовый с пуговицами','белый с зелёными цветами','белый с золотой надписью','с цветами и ресничками','пастельные мазки','розовый и оранжевый'];
+let designIndex=null;
+const designLabel=i=>'фото '+(i+1)+' ('+designs[i]+')';
+const itemName=id=>id==='bento'&&designIndex!==null?'Бенто-торт · '+designLabel(designIndex):variants.get(id)||byId[id].name;
+function removeItem(id){
+  picked.delete(id);
+  if(id==='bento')designIndex=null;
+}
+function updateDesign(){
+  const quick=$('#grid [data-add=bento]');
+  if(quick&&designIndex!==null){
+    const same=designIndex===bentoIndex;
+    quick.textContent=same?'✓':'…';
+    quick.setAttribute('aria-label',same?'Убрать бенто из заявки':'Сменить оформление бенто');
+  }
+  const box=$('.example');
+  if(!box)return;
+  const used=designIndex!==null;
+  $('span',box).textContent=used?'В заявке '+designLabel(designIndex):'В заявку попадёт фото '+(bentoIndex+1)+' как пример оформления.';
+  const change=$('button',box);
+  change.hidden=!used||designIndex===bentoIndex;
+  change.onclick=()=>{designIndex=bentoIndex;syncPicked()};
+}
+
 const picked=new Set();
 function syncPicked(){
+  const next=$('#dlOrder');
+  if(next)next.textContent=picked.has($('.dl-act button').dataset.add)?'К заявке':'Заказать';
   const n=picked.size;
   $('#cart').hidden=!n;
   $('#cartN').textContent=n;
-  $('#picked').innerHTML=n?`<ul>${[...picked].map(id=>`<li>${esc(itemName(id))}<button type="button" data-rm="${id}" aria-label="Убрать ${esc(itemName(id))}">×</button></li>`).join('')}</ul>`:'<p class="none">Пока ничего не выбрано. Добавьте что-нибудь из каталога или подбора по вкусу.</p>';
+  $('#picked').innerHTML=n?`<ul>${[...picked].map(id=>`<li>${id==='bento'?`<img src="${img(byId.bento.imgs[designIndex])}" alt="">`:''}${esc(itemName(id))}<button type="button" data-rm="${id}" aria-label="Убрать ${esc(itemName(id))}">×</button></li>`).join('')}</ul>`:'<p class="none">Пока ничего не выбрано. Добавьте что-нибудь из каталога или подбора по вкусу.</p>';
   $$('[data-add]').forEach(b=>{
     const id=b.dataset.add;
     const options=byId[id]?.choices;
@@ -126,17 +205,25 @@ function syncPicked(){
     }else b.textContent=options?(on?'Выбрано ✓':'Выбрать'):on?'В заявке ✓':'В заявку';
     if(!options)b.setAttribute('aria-pressed',String(on));
   });
+  updateDesign();
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('[data-add]');
   if(a){
     const id=a.dataset.add;
     if(byId[id]?.choices){openDlg(id);return}
-    if(picked.has(id))picked.delete(id);else picked.add(id);
+    if(id==='bento'&&picked.has(id)&&designIndex!==bentoIndex&&a.classList.contains('qa')){
+      openDlg(id);return;
+    }
+    if(picked.has(id))removeItem(id);
+    else {
+      picked.add(id);
+      if(id==='bento')designIndex=bentoIndex;
+    }
     syncPicked();return;
   }
-  const r=e.target.closest('[data-rm]');if(r){picked.delete(r.dataset.rm);syncPicked();return}
-  const o=e.target.closest('[data-open]');if(o){openDlg(o.dataset.open);return}
+  const r=e.target.closest('[data-rm]');if(r){removeItem(r.dataset.rm);syncPicked();return}
+  const o=e.target.closest('[data-open]');if(o){openDlg(o.dataset.open,o.dataset.photo);return}
   const nt=e.target.closest('[data-note]');if(nt){const c=$('#leadForm').elements.comment;if(!c.value.includes(nt.dataset.note))c.value=(c.value?c.value+'\n':'')+nt.dataset.note}
 });
 
@@ -186,6 +273,7 @@ function slide(el,step){
   }
   if(id==='bento'){
     bentoIndex=index;
+    updateDesign();
     const card=$('.card[data-slider]');
     if(card&&card!==root)slide(card,index-Number(card.dataset.index));
   }
@@ -213,10 +301,10 @@ function renderTabs(){
 function renderGrid(){
   $('#fillings').hidden=cat!=='cake';
   $('#rollCover').hidden=cat!=='roll';
-  const list=P.filter(p=>p.cat===cat),shown=list.slice(0,lim);
+  const list=P.filter(p=>p.cat===cat&&matchesRoll(p)),shown=list.slice(0,lim);
   $('#grid').innerHTML=shown.map(p=>p.imgs[0]?
    `<div class="card"><button type="button" class="card-open" data-open="${p.id}" style="all:unset;display:block;cursor:pointer;width:100%"><div class="ph"><img src="${img(p.imgs[0])}" alt="${esc(p.name)}" loading="lazy"><span class="tag">${priceStr(p)}</span></div><h3>${esc(p.name)}</h3>${p.unit?`<p>${esc(p.unit)}</p>`:''}</button><button type="button" class="qa" data-add="${p.id}" aria-label="Добавить в заявку: ${esc(p.name)}">+</button></div>`:
-   `<div class="card txt"><button type="button" data-open="${p.id}" style="all:unset;display:block;cursor:pointer;width:100%"><div class="ph"${ART[p.id]?` style="background:${ART[p.id][0]}"`:''}>${p.list?`<b>Пять вкусов за ${fmt(p.price)}</b>${p.list.map(l=>`<span>${esc(l.split(':')[0])}</span>`).join('')}`:art(p.id,104)}<span class="tag" style="position:static;transform:none;white-space:nowrap;align-self:${p.list?'flex-start':'center'};margin-top:6px;background:#fff">${priceStr(p)}</span></div><h3>${esc(p.name)}</h3></button><button type="button" class="qa" data-add="${p.id}" aria-label="Добавить в заявку: ${esc(p.name)}">+</button></div>`).join('');
+   `<div class="card txt"><button type="button" data-open="${p.id}" style="all:unset;display:block;cursor:pointer;width:100%"><div class="ph"${ART[p.id]?` style="background:${ART[p.id][0]}"`:''}>${p.list?`<b>Пять вкусов на выбор</b>${p.list.map(l=>`<span>${esc(l.split(':')[0])}</span>`).join('')}`:art(p.id,104)}<span class="tag" style="position:static;transform:none;white-space:nowrap;align-self:${p.list?'flex-start':'center'};margin-top:6px;background:#fff">${priceStr(p)}</span></div><h3>${esc(p.name)}</h3></button><button type="button" class="qa" data-add="${p.id}" aria-label="Добавить в заявку: ${esc(p.name)}">+</button></div>`).join('');
   const first=$('[data-open="bento"]',$('#grid'));
   if(first){
     const card=first.closest('.card');
@@ -229,11 +317,12 @@ function renderGrid(){
   syncPicked();
 }
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-cat]');if(t){cat=t.dataset.cat;lim=10;renderTabs();renderGrid();return}
+  const t=e.target.closest('[data-cat]');if(t){cat=t.dataset.cat;lim=10;resetRoll();renderTabs();renderGrid();return}
   if(e.target.id==='catAll'){lim=99;renderGrid()}
 });
 
 /* разрезы */
+const sliceIds=['swan','raduga','mango','plombir','klub','malina','medovik','tviks'];
 const SLICES=[
  ['swan-1','Лебедь','Муссовый торт с фруктово-ягодным пюре','#DCD0F8'],
  ['raduga','Радужный пони','Разноцветные бисквиты и пломбирный крем','#F7A1BF'],
@@ -244,7 +333,7 @@ const SLICES=[
  ['medovik','Медовик «Пьяная вишня»','Шоколадные коржи и вишня в бренди','#A58BE8'],
  ['tviks2','Торт «Твикс»','Песочные коржи, карамель, шоколадный крем','#FFB366']
 ];
-$('#row').innerHTML=SLICES.map(s=>`<figure class="slice" style="--c:${s[3]};margin:0"><div class="ph"><img src="${img(s[0])}" alt="${esc(s[1])} в разрезе" loading="lazy"></div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></figure>`).join('');
+$('#row').innerHTML=SLICES.map((s,i)=>`<figure class="slice" style="--c:${s[3]};margin:0"><button type="button" class="ph" data-open="${sliceIds[i]}" data-photo="${s[0]}"><img src="${img(s[0])}" alt="${esc(s[1])} в разрезе" loading="lazy"><span aria-hidden="true">↗</span></button><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></figure>`).join('');
 $('#prev').onclick=()=>$('#row').scrollBy({left:-260,behavior:'smooth'});
 $('#next').onclick=()=>$('#row').scrollBy({left:260,behavior:'smooth'});
 
@@ -281,9 +370,9 @@ $('#lb').addEventListener('click',e=>{if(e.target===$('#lb')||e.target.id==='lbx
 
 /* карточка */
 const dlg=$('#dlg');
-function openDlg(id){
+function openDlg(id,photo){
   const p=byId[id];
-  const index=id==='bento'?bentoIndex:0;
+  const index=id==='bento'?bentoIndex:Math.max(0,p.imgs.indexOf(photo));
   const n=p.imgs.length;
   const ph=n?`<div class="dl-ph" ${n>1?`data-slider="${id}" data-index="${index}"`:''}>
       <div class="dl-main"><img id="dlImg" src="${img(p.imgs[index])}" alt="${esc(p.name)}">
@@ -297,10 +386,11 @@ function openDlg(id){
     <p>${esc(p.desc)}</p>${choices}
     ${p.list?`<ul style="padding-left:18px;display:grid;gap:6px;font-size:15.5px">${p.list.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}
     ${p.tags.length?`<div class="dl-tags">${p.tags.map(t=>`<span style="--c:${FL[t].c}"><i></i>${FL[t].name}</span>`).join('')}</div>`:''}
+    ${id==='bento'?'<div class="example"><span></span><button type="button" hidden>Выбрать это фото</button></div>':''}
     <div class="dl-act"><button type="button" class="btn sm lime" data-add="${id}">В заявку</button><a class="btn sm ghost" href="#order" id="dlOrder">К заявке</a></div></div>`;
   if(p.choices){
     const select=$('#variant');
-    const chosen=[...picked].reverse().find(key=>key.startsWith(id+':'));
+    const chosen=!photo&&[...picked].reverse().find(key=>key.startsWith(id+':'));
     if(chosen)select.value=chosen.split(':')[1];
     const change=()=>{
       const i=+select.value;
@@ -328,7 +418,11 @@ dlg.addEventListener('click',e=>{
   if(e.target===dlg)dlg.close();
   const th=e.target.closest('[data-th]');
   if(th)slide(th,Number(th.dataset.th)-Number($('.dl-ph').dataset.index));
-  if(e.target.closest('#dlOrder'))dlg.close();
+  if(e.target.closest('#dlOrder')){
+    const add=$('.dl-act button');
+    if(!picked.has(add.dataset.add))add.click();
+    dlg.close();
+  }
 });
 $('#dlx').onclick=()=>dlg.close();
 /* шапка */
@@ -338,6 +432,10 @@ $$('#nav a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('op
 
 /* форма */
 const form=$('#leadForm');
+const cartObserver=new IntersectionObserver(([entry])=>{
+  $('#cart').classList.toggle('at-order',entry.isIntersecting);
+});
+cartObserver.observe($('#order'));
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   const {name,phone}=form.elements;
