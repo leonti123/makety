@@ -7,6 +7,7 @@
 </head>
 <body>
 <header><strong><span aria-hidden="true">✳</span> <span id="brand">Тестовая витрина</span></strong><a href="#master" id="enter">Режим мастера</a></header>
+<div id="notice" hidden></div>
 <main>
 <section class="art"><div class="paper"><img id="photo" src="neva.svg" alt="Открытка из Петербурга"></div></section>
 <section class="details">
@@ -14,6 +15,7 @@
 <h1 id="title">Белые ночи</h1>
 <p class="caption">Матовая бумага · 10 × 15 см</p>
 <label id="selectWrap" hidden>Выберите работу<select id="choose"></select></label>
+<label id="variantWrap" hidden>Вариант<select id="variant"></select></label>
 <div class="order"><div class="counter"><button id="minus" aria-label="Уменьшить количество">−</button><output id="quantity">1</output><button id="plus" aria-label="Увеличить количество">+</button></div><b id="price">180 ₽</b></div>
 <form id="request">
 <fieldset id="buyer" hidden disabled>
@@ -21,28 +23,45 @@
 <label>Телефон<input name="phone" type="tel" autocomplete="tel" required maxlength="35"></label>
 <label>Пожелания<textarea name="details" maxlength="1500"></textarea></label>
 </fieldset>
+<div class="uploads"><label class="paperclip"><span aria-hidden="true">＋</span> Прикрепить фото<input type="file" id="files" multiple accept="image/jpeg,image/png,image/webp"></label><small>До 3 фото</small></div>
+<div id="photos"></div>
 <button class="major" id="send" disabled>Отправить тестовую заявку</button></form>
 <p id="info" role="status">Это пробный заказ. Оплаты и доставки нет.</p>
 </section>
 </main>
 <section id="more" hidden></section><footer>Пробные заявки хранятся 30 дней</footer>
+<aside id="inlineBar" hidden><span>Нажми на текст для правки</span><button id="leaveInline">К настройкам</button><button id="applyInline">Сохранить</button></aside>
 <dialog id="panel" aria-labelledby="heading">
 <div class="top"><h2 id="heading">Режим мастера</h2><button id="close" aria-label="Закрыть">×</button></div>
 <form id="login" hidden><label>Пароль мастера<input type="password" name="password" required autofocus maxlength="128" autocomplete="current-password"></label><button class="major">Войти</button></form>
 <div id="inside" hidden>
 <nav><button id="edit" aria-pressed="true">Витрина</button><button id="orders" aria-pressed="false">Заявки</button><button id="out">Выйти</button></nav>
 <form id="editor">
+<button type="button" class="inlineOpen" id="inlineOpen">Изменить прямо на странице ↗</button>
 <label>Название<input id="name" maxlength="65" required></label>
 <label>Цена за штуку, ₽<input id="rub" type="number" min="1" max="1000000" required></label>
 <label>Описание<textarea id="caption" maxlength="450"></textarea></label>
 <label>Раздел каталога<input id="category" maxlength="50"></label>
+<details><summary>Размеры, формы и цены</summary><p class="hint">Добавь варианты главной работы, например «Круглый, 2 кг». Для других товаров открой каталог.</p><div id="variants"></div></details>
 <details id="catalog"><summary>Каталог</summary><div id="items"></div><button id="addItem" class="link" type="button">Добавить товар</button></details>
 <details id="site"><summary>Тексты и оформление</summary>
 <label>Название сайта<input id="brandField" maxlength="60" required></label>
 <label>Текст над заголовком<input id="series" maxlength="110"></label>
 <label>Контакты<input id="contact" maxlength="180"></label>
 <label>Подвал сайта<textarea id="footer" maxlength="250"></textarea></label>
-<label>Палитра<select id="theme"><option value="blue">Белые ночи</option><option value="berry">Брусника</option><option value="pine">Сосны</option><option value="winter">Зимняя Нева</option></select></label></details>
+<label>Палитра<select id="theme"><option value="blue">Белые ночи</option><option value="berry">Брусника</option><option value="pine">Сосны</option><option value="winter">Зимняя Нева</option></select></label>
+<label>Шрифт заголовка<select id="font"><option value="classic">Классический</option><option value="italic">Курсив</option><option value="clean">Без засечек</option></select></label>
+<label>Объявление над витриной<input id="banner" maxlength="180"></label>
+<div id="sectionFields"></div><div id="labelFields"></div></details>
+<details><summary>Праздничное оформление</summary>
+<label><input type="checkbox" id="timed">Включить по датам</label>
+<fieldset id="dates" disabled>
+<label>Начало<input type="date" id="start" required></label>
+<label>Последний день<input type="date" id="end" required></label>
+<label>Палитра<select id="special"><option value="winter">Зимняя Нева</option><option value="berry">Брусника</option><option value="pine">Сосны</option><option value="blue">Белые ночи</option></select></label>
+<label>Праздничное объявление<input id="holiday" maxlength="160"></label>
+<label><input type="checkbox" id="countdown">Показать обратный отсчёт</label><small>Даты по московскому времени. В конце срока вернётся обычная палитра.</small>
+</fieldset></details>
 <details><summary>Вопросы и отзывы</summary><div id="faq"></div><button type="button" class="link" id="addFaq">Добавить вопрос</button>
 <div id="reviews"></div><button type="button" class="link" id="addReview">Добавить отзыв</button></details>
 <details><summary>Галерея</summary><div id="gallery"></div><small>Чтобы добавить фото, выбери галерею в поле ниже.</small></details>
@@ -52,6 +71,14 @@
 <button class="major">Опубликовать</button>
 <details id="history"><summary>История изменений</summary><div id="versions"></div></details>
 </form>
+<details id="access"><summary>Сменить пароль</summary>
+<form id="changePassword">
+<label>Текущий пароль<input name="current" type="password" maxlength="128" required autocomplete="current-password"></label>
+<label>Новый пароль, от 12 символов<input name="next" type="password" minlength="12" maxlength="128" required autocomplete="new-password"></label>
+<label>Повтори новый пароль<input name="repeat" type="password" minlength="12" maxlength="128" required autocomplete="new-password"></label>
+<p class="hint">После смены пароля войди заново на всех устройствах.</p>
+<button class="major">Сменить пароль</button>
+</form></details>
 <section id="inbox" hidden><button class="link" id="refresh">Обновить список</button><div id="list"></div></section>
 </div>
 <p role="status" id="msg"></p>

@@ -71,3 +71,28 @@ input[type=checkbox]{width:20px;display:inline;margin-right:8px;vertical-align:m
 #panel:has(#msg:not(:empty)) #editor>.major{bottom:52px}
 #panel{scroll-padding-bottom:102px}
 #panel #msg{overflow-wrap:anywhere}
+.uploads,#photos,#inlineBar,.optionline{display:flex;align-items:center;gap:12px}
+.uploads{justify-content:space-between;margin:0 0 12px}
+.uploads small,.hint{color:#51648b;font-size:14px}
+.paperclip{position:relative;cursor:pointer;margin:0;color:var(--accent,#2646ae);padding:6px 0;font-weight:600}
+.paperclip:focus-within{outline:2px solid currentColor}
+.paperclip input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;padding:0}
+#photos button{position:relative;margin:0 4px 14px 0}
+#photos img,.orderPic{width:72px;height:66px;object-fit:cover;border-radius:8px;display:block}
+#photos span{position:absolute;right:-6px;top:-6px;background:#14295b;color:#fff;border-radius:50%;width:23px}
+.orderPic{display:inline-block;margin:0 6px 6px 0}
+#notice{background:var(--accent,#2646ae);color:white;padding:13px 15px;text-align:center;overflow-wrap:anywhere;border-radius:8px;margin-top:12px}
+:root[data-font=italic] h1{font-style:italic}
+:root[data-font=clean] h1{font-family:system-ui,sans-serif;font-weight:650}
+.inlineOpen{display:block;width:100%;text-align:left;color:#2646ae;padding:12px 14px;background:#eff3fc;border-radius:8px;font-size:16px}
+#inlineBar{justify-content:center;position:sticky;bottom:12px;z-index:4;font-size:15px;margin:12px auto;width:fit-content;background:white;border-radius:12px;padding:12px;box-shadow:0 5px 32px #14295b30}
+#inlineBar button{background:#eff3fc;padding:10px 12px;border-radius:7px;min-height:44px}
+#inlineBar #applyInline{background:#2646ae;color:white}
+[contenteditable]{outline:1.5px dashed var(--accent,#2646ae);outline-offset:3px;cursor:text;min-width:2ch;min-height:1em}
+[contenteditable]:focus{outline-style:solid;background:#fff}
+[contenteditable]:empty:before{content:attr(data-placeholder);opacity:.65;font-size:15px}
+.optionline input{width:100%;min-width:0;margin:6px 0}
+.optionline input[type=number]{flex:0 0 94px}
+.optionline button{margin:0;padding:8px;font-size:21px}
+#access{margin-bottom:20px}
+@media(max-width:600px){#inlineBar span{display:none}#inlineBar{width:100%;margin:12px 0}#inlineBar button{padding:9px;font-size:14px}#notice{font-size:15px}.uploads{margin-bottom:9px}.order{margin:16px 0 8px}#photos img{width:66px}}
