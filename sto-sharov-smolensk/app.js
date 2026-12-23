@@ -239,6 +239,23 @@ function showCart(){
  $$('[data-edit]').forEach(b=>b.onclick=()=>{const j=+b.dataset.edit,x=cart[j];x.i===-2?zoneBuilder(j):x.i===-1?builder(j):detail(lookup(x.i),j)})
 }
 $('.basket').onclick=showCart
+// В демо-обработчике длинное поле обрывается после 500 символов.
+function leadText(){
+ const delivery=customer.time?estimate():''
+ const shipping=delivery.includes('₽')||delivery.includes('учтена')?delivery:''
+ const rows=cart.map(x=>[
+  x.name,x.i>123?(x.source||'фото '+x.i):'',subtitle(x),
+  summary(x)
+ ].filter(Boolean).join(' / '))
+ const text=clean(['Макет sto-sharov-smolensk','Дата заказа '+customer.date,customer.time,customer.method,tally(),shipping,...rows].filter(Boolean).join(', '))
+ const comment=clean(customer.comment)
+ if(text.length<=500)return {details:text,comment}
+ // Продолжение заказа ставим перед комментарием, не разрезая слово.
+ const cut=text.lastIndexOf(' ',500)
+ const continued=['Продолжение заказа '+text.slice(cut+1),comment].filter(Boolean).join(' · ')
+ if(continued.length>500)return null
+ return {details:text.slice(0,cut),comment:continued}
+}
 function checkout(){
  const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Moscow'})
  show(`<form id="order" class="fields" novalidate>
@@ -274,8 +291,9 @@ function checkout(){
  if(!/^\+?[\d\s()\-]+$/.test(phone)||!/^(?:7|8)?\d{10}$/.test(phone.replace(/\D/g,'')))return invalid('phone','Проверьте номер. Укажите 10 цифр или 11 с семёркой или восьмёркой.')
  if(!el.namedItem('date').validity.valid)return invalid('date','Выберите дату заказа, начиная с сегодняшнего дня.')
  if(!el.namedItem('time').validity.valid)return invalid('time','Уточните время.')
- const details=clean(['Макет sto-sharov-smolensk',...cart.map(x=>[x.name,x.i>123?'фото '+(x.source||x.i):'',subtitle(x),summary(x)].filter(Boolean).join(' / ')),tally(),'Дата заказа '+customer.date,customer.time,customer.method,customer.time?estimate():''].filter(Boolean).join(', '))
- const data={site:location.hostname,name,phone,details,comment:clean(customer.comment),website:customer.website}
+ const text=leadText()
+ if(!text)return invalid('comment','Заказ не помещается в одну заявку. Сократите пожелания или разделите заказ на две части. Корзина сохранена.')
+ const data={site:location.hostname,name,phone,...text,website:customer.website}
  busy=true;err.textContent='';$('#fallback').hidden=true
  for(const b of modal.querySelectorAll('button,input,textarea,select'))b.disabled=true
  $('#send').textContent='Отправляем…'
