@@ -11,12 +11,14 @@
 <link rel="preload" href="fonts/prata-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/great-vibes-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/faces.css">
-<link rel="stylesheet" href="style.css?v=1">
-<script defer src="card.js?v=1"></script>
-<script defer src="app.js?v=1"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="card.js?v=2"></script>
+<script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9.3 18.3 2 13.4 2 8.3A5.4 5.4 0 0 1 12 5.5a5.4 5.4 0 0 1 10 2.8c0 5.1-7.3 10-10 12.7Z"/></symbol>
+<symbol id="glint" viewBox="0 0 36 36"><path fill="currentColor" stroke="none" d="M15 3 Q16 18 28 19 Q16 20 15 35 Q14 20 2 19 Q14 18 15 3 M28 0 Q28 8 35 8 Q28 9 28 16 Q27 9 21 8 Q27 8 28 0"/></symbol>
 <symbol id="next" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
 <symbol id="phone" viewBox="0 0 24 24"><path d="M6 2h2l2 6-3 2q2 5 7 7l2-3 6 2v3q0 3-4 3C10 20 4 14 2 6q0-4 4-4Z"/></symbol>
 <symbol id="pic" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="4"/><circle cx="8" cy="9" r="2"/><path d="m3 19 5-5 3 3 6-7 5 6"/></symbol>
@@ -50,8 +52,10 @@
 </div>
 </section>
 <section class="wrap block" id="catalog">
-<div class="head"><h2>Шары и подарки</h2><p>Выберите повод или посмотрите все работы студии</p></div>
+<div class="head"><h2>Шары и подарки<svg aria-hidden="true"><use href="#glint"/></svg></h2>
+<button id="saved" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg>Избранное <b>0</b></button></div>
 <div class="filters" aria-label="Повод"></div>
+<div id="empty" hidden><p>Нажмите на сердечко у понравившейся работы, чтобы вернуться к ней здесь.</p><button class="outline" id="browse">Ко всем работам</button></div>
 <div class="grid"></div>
 <button class="outline" id="expand"></button>
 </section>
@@ -67,31 +71,42 @@
 <label>По горизонтали<input id="x" type="range" value="50"></label>
 <label>По вертикали<input id="y" type="range" value="50"></label>
 </div>
-<label for="words">Поздравление</label>
+<div class="writeSlot"><div class="writeArea">
+<div class="writeHead"><label for="words">Поздравление</label><button id="finish" type="button">Готово</button></div>
+<canvas id="typing" width="862" height="724" role="img" aria-label="Фото и поздравление на открытке"></canvas>
 <textarea id="words" rows="2" placeholder="Напишите свои слова" maxlength="90">С днём рождения, сестрёнка!</textarea>
-<small id="space" role="status"></small>
+<small id="space" role="status"></small></div></div>
 <fieldset><legend>Что добавить на открытку?</legend><div class="type"><label><input type="radio" name="kind" value="Фото" checked>Фото</label><label><input type="radio" name="kind" value="Шарж">Шарж</label></div></fieldset>
 <small id="mode">Показан пример расположения фото и текста. Цвет шаров можно изменить при заказе.</small>
 <div class="actions"><button id="choose" class="primary">Выбрать открытку <svg><use href="#next"/></svg></button><strong>от 1 700 ₽</strong></div>
 </div></div></section>
-<section class="wrap block about" id="delivery">
+<section id="delivery"><div class="wrap block about">
+<figure>
 <img src="img/a456240182.webp" alt="Бело-золотая гирлянда с зеленью и надписью «Счастье начинается с тебя»" loading="lazy" width="600" height="800">
-<div><h2>Заказ и доставка</h2>
-<p>Я Екатерина Пороскова, основательница студии «Невесомость». Подберу шары в цвет вашей свадьбы, соберу сюрприз для именинника или украшу комнату к выписке малыша.</p>
-<details open><summary>Сколько стоит доставка?</summary>По Череповцу доставляем бесплатно. Укажите дату праздника, а удобное время согласуем вместе.</details>
+<svg aria-hidden="true"><use href="#glint"/></svg>
+<figcaption>Счастье начинается с тебя</figcaption></figure>
+<div class="story"><h2>Заказ и доставка</h2>
+<p>Расскажите, кого поздравляем. Можно написать на&nbsp;шаре домашнее прозвище, собрать букет из&nbsp;любимых цветов или спрятать подарок внутри прозрачного шара.</p>
+<div class="byline"><span>Екатерина Пороскова</span><small>Основательница студии «Невесомость»</small></div>
+<div class="shipping"><svg aria-hidden="true"><use href="#van"/></svg><div>По Череповцу доставим бесплатно<small>Выберите дату в заявке. Время согласуем с вами.</small></div></div>
 <details><summary>Можно поменять цвета и надпись?</summary>Да. Выберите пример из каталога, а в пожеланиях укажите цвета, имя или фразу. Для открытки можно заранее примерить фотографию и текст.</details>
 <details><summary>Когда лучше заказать шары?</summary>Если нужна конкретная фигура или герой, напишите заранее. Проверим наличие и договоримся о дате. Стоимость зависит от размера, состава и декора.</details>
-</div></section>
+<button class="primary" id="custom">Обсудить свой праздник <svg aria-hidden="true"><use href="#next"/></svg></button>
+</div></div></section>
 </main>
 <footer id="contacts"><div class="wrap">
-<div><h2>Невесомость</h2>Череповец, ул. Сталеваров, 55</div>
+<div class="where"><h2>Невесомость</h2><span><svg aria-hidden="true"><use href="#pin"/></svg>Череповец, ул. Сталеваров, 55</span></div>
 <a href="tel:+79535185861">+7 953 518-58-61</a>
 <a class="outline" href="https://vk.ru/club224886912" target="_blank" rel="noopener"><svg><use href="#vk"/></svg>Студия в ВК</a>
+<a class="toTop" href="#top" aria-label="Наверх"><svg><use href="#next"/></svg></a>
 </div></footer>
 <dialog id="zoomed" aria-label="Фото и поздравление крупно"><button class="close" aria-label="Закрыть">×</button><canvas id="closeup" width="862" height="724" role="img" aria-label="Крупный план портрета и текста"></canvas></dialog>
-<dialog id="detail" aria-labelledby="name"><button class="close" aria-label="Закрыть">×</button><div class="piece"><img id="large" alt=""><div><h2 id="name"></h2><strong id="cost"></strong><p id="desc"></p><button class="primary" id="select">Выбрать работу</button></div></div></dialog>
+<dialog id="detail" aria-labelledby="name"><button class="close" aria-label="Закрыть">×</button><div class="piece"><div class="viewer">
+<img id="large" alt="">
+<div class="pager"><button id="prev" aria-label="Предыдущая работа"><svg><use href="#next"/></svg></button><span id="position"></span><button id="nextWork" aria-label="Следующая работа"><svg><use href="#next"/></svg></button></div>
+</div><div class="workInfo"><h2 id="name" aria-live="polite"></h2><strong id="cost"></strong><p id="desc"></p><div id="colors"></div><button class="primary" id="select">Выбрать работу</button><button class="saveDetail" type="button"><svg aria-hidden="true"><use href="#heart"/></svg><span></span></button></div></div></dialog>
 <dialog id="order" aria-labelledby="orderTitle"><button class="close" aria-label="Закрыть">×</button>
-<form id="lead"><h2 id="orderTitle">Ваша заявка</h2><div id="summary"></div>
+<form id="lead"><h2 id="orderTitle">Ваша заявка</h2><div class="recap"><img id="chosen" hidden alt=""><div id="summary"></div></div>
 <small>Это демо. Тест получит только разработчик Леонтий. Используйте вымышленные данные. Фото не отправляется.</small>
 <label>Имя<input name="person" required maxlength="45" autocomplete="off" placeholder="Например, Анна" pattern=".*[а-яА-ЯёЁa-zA-Z].*" title="Введите имя буквами"></label>
 <label>Телефон<input type="tel" required name="phone" maxlength="22" autocomplete="off" placeholder="+7 900 000-00-00"></label>

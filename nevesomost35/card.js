@@ -62,6 +62,14 @@ function paint(canvas,custom){
  c.restore()
 }
 let portrait=null
-function draw(){if(work.naturalWidth){paint($('#preview'),true);$('#closeup').getContext('2d').drawImage($('#preview'),44,784,862,724,0,0,862,724)}}
+function draw(){
+ if(!work.naturalWidth)return
+ paint($('#preview'),true)
+ for(const crop of [$('#closeup'),$('#typing')]){
+  const ctx=crop.getContext('2d')
+  ctx.clearRect(0,0,crop.width,crop.height)
+  ctx.drawImage($('#preview'),44,784,862,724,0,0,862,724)
+ }
+}
 work.decode().then(()=>{paint($('#mainCard'),false);draw()})
 document.fonts.ready.then(draw)

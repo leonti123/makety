@@ -36,26 +36,107 @@ let active=0,expanded=false,choice,source
 const arrow='<svg aria-hidden="true"><use href="#next"/></svg>'
 const extras=[['Пневмохлопушка 20 см','300 ₽','Розовое конфетти'],['Огнетушитель с краской Холи','2 500 ₽','Для цветного облака на фотосессии'],['Футбольный мяч для гендер-пати','1 990 ₽','Мяч и два пакета краски Холи']]
 function showModal(dialog){dialog.showModal();dialog.scrollTop=0}
+const shades={
+ 'Белый':'#fffefa','Жемчуг':'#f1e4ce','Золото':'#cf9b46','Серебро':'#cccdd2','Графит':'#35313a',
+ 'Лаванда':'#c5b4e2','Розовый':'#efafbf','Пудра':'#eec7bd','Голубой':'#a8def4','Бирюза':'#48afa9','Синий':'#3965a6',
+ 'Красный':'#c51f31','Персик':'#fec1a3','Зелёный':'#8ba95c','Бордовый':'#78243c','Жёлтый':'#ffce38','Бронза':'#b37437'
+}
+const palettes=[
+ 'Белый Золото Жемчуг','Розовый Голубой Лаванда','Пудра Серебро Белый','Розовый Золото Белый',
+ 'Красный Белый Графит','Жемчуг Лаванда Белый','Белый Красный Золото','Белый Золото',
+ 'Розовый Серебро Белый','Пудра Жемчуг Розовый','Розовый Жемчуг Серебро','Графит Розовый Голубой',
+ 'Жемчуг Белый Золото','Графит Серебро Белый','Золото Бронза Персик','Лаванда Синий Голубой',
+ 'Пудра Серебро Белый','Красный Белый','Бронза Красный Жёлтый','Бордовый Жемчуг Золото',
+ 'Розовый Белый Пудра','Серебро Графит Белый','Красный Белый','Персик Белый Зелёный',
+ 'Лаванда Серебро Белый','Лаванда Жемчуг','Жёлтый Голубой Синий','Бирюза Серебро Белый',
+ 'Жёлтый Красный Голубой','Золото Жемчуг'
+]
+function swatches(row,names=false){
+ const colors=palettes[works.indexOf(row)].split(' ')
+ return '<span class="swatches" aria-hidden="true">'+colors.map(c=>'<i style="--paint:'+shades[c]+'"></i>').join('')+'</span>'+
+ (names?colors.join(', ').toLowerCase():'')
+}
+const storageKey='nevesomost35.saves'
+const saved=new Set()
+try{
+ const ids=JSON.parse(localStorage.getItem(storageKey))
+ for(const w of works)if(ids?.includes(w[0]))saved.add(w[0])
+}catch{}
+let onlySaved=false, viewing, sequence
+const heartIcon='<svg aria-hidden="true"><use href="#heart"/></svg>'
+function heartState(button,row){
+ const on=saved.has(row[0]),title=on?'Убрать из избранного':'В избранное'
+ button.setAttribute('aria-pressed',String(on))
+ button.setAttribute('aria-label',title+' · '+row[1])
+ if(button.querySelector('span'))button.querySelector('span').textContent=title
+}
+function countSaved(){
+ $('#saved b').textContent=saved.size
+ $('#saved').setAttribute('aria-pressed',String(onlySaved))
+}
+function toggle(row){
+ if(saved.has(row[0]))saved.delete(row[0])
+ else saved.add(row[0])
+ try{localStorage.setItem(storageKey,JSON.stringify([...saved]))}catch{}
+ countSaved()
+ const btn=$('#fav-'+row[0])
+ if(btn)heartState(btn,row)
+ if($('#detail').open)heartState($('.saveDetail'),row)
+ else if(onlySaved){
+  const pos=all('.fav').indexOf(btn)
+  render()
+  const hearts=all('.fav')
+  const target=hearts[pos]||hearts.at(-1)||$('#browse')
+  target.focus({preventScroll:true})
+ }
+}
 function pickWork(row){
  const [img,title,tag,price,desc]=row
+ viewing=row
  $('#large').src='img/'+img+'.webp';$('#large').alt=title
  $('#name').textContent=title;$('#cost').textContent=price;$('#desc').textContent=desc
- $('#select').onclick=()=>{$('#detail').close();order([title,price])}
- showModal($('#detail'))
+ $('#position').textContent=(sequence.indexOf(row)+1)+' из '+sequence.length
+ $('.pager').hidden=sequence.length===1
+ $('#colors').innerHTML=swatches(row,true)
+ heartState($('.saveDetail'),row)
+ $('#select').onclick=()=>{$('#detail').close();order([title,price],$('#large').src)}
+ if(!$('#detail').open)showModal($('#detail'))
+ $('#detail').scrollTop=0
+}
+function moveWork(step){
+ pickWork(sequence[(sequence.indexOf(viewing)+step+sequence.length)%sequence.length])
+}
+$('#prev').onclick=()=>moveWork(-1)
+$('#nextWork').onclick=()=>moveWork(1)
+$('#detail').onkeydown=e=>{
+ if(e.key==='ArrowRight')moveWork(1)
+ if(e.key==='ArrowLeft')moveWork(-1)
+}
+$('.saveDetail').onclick=()=>toggle(viewing)
+$('#detail').onclose=()=>{
+ if(onlySaved&&sequence.some(row=>!saved.has(row[0])))render()
 }
 function render(){
- all('.filters button').forEach((el,i)=>el.setAttribute('aria-pressed',active===i))
- const rows=works.filter(w=>!active||w[2].includes(active))
+ countSaved()
+ all('.filters button').forEach((el,i)=>el.setAttribute('aria-pressed',!onlySaved&&active===i))
+ const rows=works.filter(w=>onlySaved?saved.has(w[0]):!active||w[2].includes(active))
+ $('#empty').hidden=!!rows.length
  $('.grid').replaceChildren()
- for(let row of rows.slice(0,expanded||active?rows.length:8)){
-  let b=document.createElement('button')
+ for(let row of rows.slice(0,expanded||active||onlySaved?rows.length:8)){
+  const article=document.createElement('article')
+  article.className='product'
+  const b=document.createElement('button')
   b.className='item'
   if(['p10061625','p10061496','p11236384','p10083339','p11236409','a456239109'].includes(row[0]))b.classList.add('whole')
-  b.innerHTML='<img loading="lazy" src="img/'+row[0]+'.webp" alt=""><span>'+row[1]+'</span><small>'+row[3]+'</small>'+arrow
-  b.onclick=()=>pickWork(row)
-  $('.grid').append(b)
+  b.innerHTML='<img loading="lazy" src="img/'+row[0]+'.webp" alt=""><span class="title">'+row[1]+'</span><small>'+row[3]+'</small>'+swatches(row)+arrow
+  b.onclick=()=>{sequence=rows;pickWork(row)}
+  const fav=document.createElement('button')
+  fav.id='fav-'+row[0];fav.className='fav';fav.innerHTML=heartIcon
+  heartState(fav,row);fav.onclick=()=>toggle(row)
+  article.append(b,fav)
+  $('.grid').append(article)
  }
- if(active===5||(!active&&expanded)){
+ if(!onlySaved&&(active===5||(!active&&expanded))){
   let extra=document.createElement('div')
   extra.className='extras'
   extra.innerHTML='<h3>Ещё для гендер-пати</h3>'
@@ -67,14 +148,16 @@ function render(){
   }
   $('.grid').append(extra)
  }
- $('#expand').hidden=!!active
+ $('#expand').hidden=!!active||onlySaved
  $('#expand').textContent=expanded?'Свернуть каталог':'Показать все работы ('+works.length+')'
 }
 tags.forEach((s,i)=>{
  let b=document.createElement('button')
- b.textContent=s;b.onclick=()=>{active=i;expanded=false;render()}
+ b.textContent=s;b.onclick=()=>{onlySaved=false;active=i;expanded=false;render()}
  $('.filters').append(b)
 })
+$('#saved').onclick=()=>{onlySaved=!onlySaved;render()}
+$('#browse').onclick=()=>{onlySaved=false;active=0;expanded=false;render();$('#saved').focus()}
 $('#expand').onclick=()=>{expanded=!expanded;render();if(!expanded)$('#catalog').scrollIntoView()}
 render()
 function menu(on){$('#menu').classList.toggle('open',on);$('#burger').setAttribute('aria-expanded',on)}
@@ -116,10 +199,15 @@ $('#save').onclick=()=>{
 }
 $('#choose').onclick=()=>{
  const msg=$('#words').value.trim()
- order(['Открытка-гигант',card,$('[name=kind]:checked').value,'Надпись «'+msg+'»',portrait?'Фото примерено, файл отдельно':'Без загруженного фото'])
+ order(['Открытка-гигант',card,$('[name=kind]:checked').value,'Надпись «'+msg+'»',portrait?'Фото примерено, файл отдельно':'Без загруженного фото'],$('#preview').toDataURL())
 }
 const form=$('#lead'),send=$('#send'),fields=form.elements
-function order(selection){
+$('#custom').onclick=()=>order(['Индивидуальное оформление'])
+function order(selection,image){
+ if(image)$('#chosen').src=image
+ else $('#chosen').removeAttribute('src')
+ $('#chosen').hidden=!image
+ fields.comment.placeholder=selection[0]==='Индивидуальное оформление'?'Какой праздник, для кого и в каких цветах?':'Например, белые и золотые шары'
  if(choice&&choice[0]!==selection[0])fields.comment.value=''
  choice=selection
  $('#summary').textContent=selection.join(' · ')
@@ -132,6 +220,7 @@ fields.phone.oninput=()=>fields.phone.setCustomValidity('')
 $('#order').oncancel=e=>{if(send.disabled)e.preventDefault()}
 const clean=s=>s.trim().replace(/[\r\n\u2028\u2029]+/g,' / ')
   const LEAD_URL = "https://script.google.com/macros/s/AKfycby3_mdaCfx-Kv0MWD1RiwXnmTO47GtAS9zrH0WZsPcyeEGYHIRrXQjAU_EtMCfIypOW/exec";
+$('#order').addEventListener('close',()=>$('#chosen').removeAttribute('src'))
 form.onsubmit=async e=>{
  e.preventDefault()
  if(send.disabled||fields.website.value)return
@@ -150,3 +239,41 @@ form.onsubmit=async e=>{
  }catch{$('#error').hidden=false;$('#error').scrollIntoView({block:'nearest'})}
  finally{clearTimeout(timeout);send.disabled=$('#order .close').disabled=false;send.textContent='Отправить тестовую заявку'}
 }
+
+// Keep the picture and field together in the visible area above the mobile keyboard.
+const writing=$('.writeArea'), words=$('#words'), viewport=window.visualViewport
+const smallScreen=matchMedia('(max-width:760px)')
+function fitEditor(){
+ if(!writing.classList.contains('editing'))return
+ if(!smallScreen.matches){endWriting();return}
+ const height=viewport?.height||innerHeight
+ writing.style.setProperty('--visible',height+'px')
+ writing.style.setProperty('--offset',(viewport?.offsetTop||0)+'px')
+ writing.classList.toggle('compact',height<370)
+}
+function endWriting(){
+ if(!writing.classList.contains('editing'))return
+ writing.classList.remove('editing','compact')
+ $('.writeSlot').style.height=''
+ if(document.activeElement===words)words.blur()
+}
+words.addEventListener('focus',()=>{
+ if(!smallScreen.matches)return
+ $('.writeSlot').style.height=writing.offsetHeight+'px'
+ writing.classList.add('editing')
+ fitEditor()
+ requestAnimationFrame(fitEditor)
+})
+writing.addEventListener('focusout',e=>{
+ if(!writing.contains(e.relatedTarget))endWriting()
+})
+writing.addEventListener('keydown',e=>{if(e.key==='Escape')endWriting()})
+$('#finish').onclick=endWriting
+// Replace only the original example when the buyer starts typing.
+const initialText=words.defaultValue
+words.addEventListener('focus',()=>{
+ if(words.value===initialText)words.select()
+})
+viewport?.addEventListener('resize',fitEditor)
+viewport?.addEventListener('scroll',fitEditor)
+window.addEventListener('resize',fitEditor)
