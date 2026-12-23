@@ -110,17 +110,25 @@ const arrangement=(()=>{
    let rest=counts.slice()
    while(items.length<n)for(const k of [3,0,1,2,4])if(rest[k]>0&&items.length<n){items.push(k);rest[k]--}
    const [,base,metal]=palettes[palette]
-   const anchor=num?126:225,cols=Math.ceil(Math.sqrt(n*.82)),rows=Math.ceil(n/cols)
-   const size=Math.min(112,(num?188:268)/(1+Math.max(0,cols-1)*.71),218/(1.33+(rows-1)*.69))
+   // Ярусы подвязаны к общей точке, высота зависит от наполнения.
+   const anchor=num?119:225
+   const tiers=n<3?[n]:n===3?[1,2]:n===4?[1,2,1]:n===5?[2,2,1]:
+    n===6?[1,2,2,1]:n===7?[1,2,3,1]:n===8?[1,2,3,2]:n===9?[2,3,2,2]:
+    n===10?[2,3,3,2]:n<=12?[2,3,3,n-8]:n<=15?[2,3,4,3,n-12]:
+    n===16?[2,3,4,4,3]:n<=19?[2,3,4,4,3,n-16]:[2,4,5,4,4,n-19]
+   const size=Math.min(105,(num?187:248)/(1.23+(Math.max(...tiers)-1)*.71),226/(1.45+(tiers.length-1)*.62))
    const pos=[]
    let latex=0
    items.forEach((k,i)=>{
-    const row=Math.floor(i/cols),count=Math.min(n-row*cols,cols)
-    const dx=i%cols-(count-1)/2+(count>1?(row%2?.09:-.09):0)
-    const x=anchor+dx*size*.71,y=122+size*((row-(rows-1)/2)*.69+Math.sin(i*2.7)*.09)
+    let row=0,j=i
+    while(j>=tiers[row]){j-=tiers[row];row++}
+    const count=tiers[row]
+    const dx=j-(count-1)/2+Math.sin(2.4*row+.45)*.13
+    const x=anchor+dx*size*.72
+    const y=122+size*((row-(tiers.length-1)/2)*.62+Math.sin(i*2.7)*.09+Math.abs(dx)*.08)
     const heart=['hue-rotate(63deg) brightness(1.65)','brightness(1.55) saturate(.68)','hue-rotate(63deg) brightness(1.65)','hue-rotate(-59deg) brightness(1.6)','hue-rotate(16deg)'][palette]
     const key=k===0?(latex++%3===1?'white':base):[null,metal,'clear','heart|'+heart,metal==='silver'?'star|grayscale(1) brightness(1.27)':'star'][k]
-    pos.push({x,y,key,width:size*(k>2?1.13:k===1?.9:1)})
+    pos.push({x,y,key,width:size*(k>2?1.17:k===1?.93:1)*(1+.045*Math.sin(i*3.8))})
    })
    ctx.clearRect(0,0,canvas.width,canvas.height);ctx.save();ctx.scale(canvas.width/450,canvas.height/300)
    ctx.lineWidth=.85;ctx.strokeStyle='#987047b3'
@@ -137,7 +145,7 @@ const arrangement=(()=>{
     ctx.restore()
    }
    for(const {x,y,key,width} of pos)photoBall(ctx,key,x,y,width,(x-anchor)*.004)
-   if(n){ctx.fillStyle='#be872e';ctx.beginPath();ctx.ellipse(anchor,282,7,4,0,0,7);ctx.fill()}
+   if(n){ctx.fillStyle='#be872e';ctx.beginPath();ctx.ellipse(anchor,282,6,3,0,0,7);ctx.fill()}
    ctx.restore()
   })
  }

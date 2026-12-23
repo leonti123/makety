@@ -4,12 +4,19 @@ const money=n=>n.toLocaleString('ru-RU')+' ₽', clean=s=>s.trim().replace(/\s*\
 const lookup=i=>[...products,...gallery].find(x=>x.i==i) || occasions.flat().find(x=>x.i==i);
 const modal=$('#modal'),panel=$('#panel'),cart=[];
 let busy=false,cat='Все',limit=8,customer={},focusBefore;
+function extraNav(on){
+ $('#moreNav').setAttribute('aria-expanded',on)
+ $('#moreLinks').classList.toggle('open',on)
+}
+$('#moreNav').onclick=()=>extraNav(!$('#moreLinks').classList.contains('open'))
+$("#menu").addEventListener("focusout",e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))extraNav(false)})
 function toggleMenu(on){
+ if(!on)extraNav(false)
  $('#menu').classList.toggle('on',on);$('#burger').setAttribute('aria-expanded',on)
 }
 $('#burger').onclick=()=>toggleMenu(!$('#menu').classList.contains('on'))
-document.addEventListener('click',e=>{if(!e.target.closest('#burger'))toggleMenu(false)})
-document.addEventListener('keydown',e=>{if(e.key=='Escape')toggleMenu(false)})
+document.addEventListener('click',e=>{if(!e.target.closest('#burger, #moreNav'))toggleMenu(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#moreLinks').classList.contains('open'))$('#moreNav').focus();toggleMenu(false)}})
 function show(html,cls=''){
  if(!modal.open)focusBefore=document.activeElement;
  modal.className=cls;panel.innerHTML=html;if(!modal.open)modal.showModal()
@@ -162,11 +169,12 @@ const drawFeature=()=>lettering($('#featureHeart'),false,colors[5][1],'Мама,
 drawFeature();document.fonts.ready.then(drawFeature)
 
 const kinds=[0,1,53,2,90].map((id,j)=>({id,label:['Латекс','Хром','Конфетти','Сердце','Звезда'][j],p:lookup(id).price}))
-function builder(index=-1,fountain=false){
- const old=cart[index];let palette=old?.palette||0,color=old?.color||0,counts=old?.counts.slice()||[3,2,1,1,1]
- fountain=old? !old.num : fountain
+function builder(index=-1,fountain=false,drafts={}){
+ const old=cart[index],draft=drafts.custom||old
+ let palette=draft?.palette||0,color=draft?.color||0,counts=draft?.counts?.slice()||[3,2,1,1,1]
+ fountain=drafts.custom?.fountain??(old?!old.num:fountain)
  show(`<h3 id="modalTitle">Соберите фонтан</h3><div class="build"><div class="model"><canvas id="preview" width="900" height="600" role="img"></canvas><small id="previewText"></small></div>
- <div class="fields"><label>Палитра фонтана<select id="palette">${paletteOptions(palette)}</select></label><button class="link" id="digits"></button><div id="digitBlock"><div class="line"><label for="num">Возраст</label><input id="num" maxlength="3" inputmode="numeric" value="${old?.num||$('#age').value||6}"><small>800 ₽ за цифру<br>Высота 102 см</small></div>
+ <div class="fields"><label>Палитра фонтана<select id="palette">${paletteOptions(palette)}</select></label><div class="line modeSwitch"><button class="link" id="digits"></button><button class="link" id="goPhoto">По фото</button></div><div id="digitBlock"><div class="line"><label for="num">Возраст</label><input id="num" maxlength="3" inputmode="numeric" value="${draft?.num||$('#age').value||6}"><small>800 ₽ за цифру<br>Высота 102 см</small></div>
  <b id="color"></b><div class="swatches">${colors.map(([t,h],i)=>`<button aria-label="${t}" data-color="${i}" style="background:${h}"></button>`).join('')}</div>
  </div><div class="counts">${kinds.map(({label,p},j)=>`<div class="line"><b>${label}</b><small>${money(p)}</small>${counter(counts[j],label,j)}</div>`).join('')}</div>
  ${button('В корзину')}</div></div>`,'large builder')
@@ -192,6 +200,10 @@ function builder(index=-1,fountain=false){
  $('#add').onclick=()=>{ if(num)$('#age').value=num;put({i:-1,qty:old?.qty||1,price,name:num?'Набор с числом '+num:'Фонтан из шаров',num,color,counts,palette,variant},index)}
  }
  $('#palette').onchange=e=>{palette=e.target.selectedIndex;paint()}
+ $('#goPhoto').onclick=()=>{
+  drafts.custom={palette,color,counts,num:inp.value,fountain}
+  photoBuilder(index,drafts)
+ }
  $('#digits').onclick=()=>{fountain=!fountain;paint()}
  inp.oninput=paint
  $$('[data-color]').forEach(b=>b.onclick=()=>{color=+b.dataset.color;paint()})
@@ -236,7 +248,7 @@ function showCart(){
  if($('#buildNew'))$('#buildNew').onclick=()=>builder()
  $('#continue').onclick=close
  $$('[data-remove]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.remove,1);showCart()})
- $$('[data-edit]').forEach(b=>b.onclick=()=>{const j=+b.dataset.edit,x=cart[j];x.i===-2?zoneBuilder(j):x.i===-1?builder(j):detail(lookup(x.i),j)})
+ $$('[data-edit]').forEach(b=>b.onclick=()=>{const j=+b.dataset.edit,x=cart[j];x.i===-3?photoBuilder(j):x.i===-2?zoneBuilder(j):x.i===-1?builder(j):detail(lookup(x.i),j)})
 }
 $('.basket').onclick=showCart
 // В демо-обработчике длинное поле обрывается после 500 символов.

@@ -4,9 +4,9 @@
 <title>100 шаров в Смоленске · Воздушные шары и оформление праздников</title>
 <link rel="preload" href="fonts/delagothicone-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4"><link rel="icon" href="img/logo.jpg">
-<script defer src="catalog.js?v=4"></script><script defer src="balloons.js?v=4"></script><script defer src="letter.js?v=4"></script><script defer src="backgrounds.js?v=4"></script><script defer src="app.js?v=5"></script>
-<script defer src="zones.js?v=4"></script><script defer src="studio.js?v=4"></script>
+<link rel="stylesheet" href="style.css?v=6"><link rel="icon" href="img/logo.jpg">
+<script defer src="catalog.js?v=6"></script><script defer src="balloons.js?v=6"></script><script defer src="letter.js?v=6"></script><script defer src="backgrounds.js?v=6"></script><script defer src="app.js?v=6"></script>
+<script defer src="zones.js?v=6"></script><script defer src="journal.js?v=6"></script><script defer src="fountains.js?v=6"></script><script defer src="studio.js?v=6"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -20,7 +20,11 @@
 <div class="demo">Демо сайта · Тестовые заявки получает разработчик</div>
 <header><div class="wrap bar">
 <a class="brand" href="#top" aria-label="100 шаров, в начало"><img src="img/logo.jpg" alt="100 шаров"></a>
-<nav id="menu"><a href="#catalog">Каталог</a><button data-fountain>Фонтаны</button><button data-zone>Фотозоны</button><a href="#events">Оформление</a><button id="navLetter">Надпись</button><a href="#works">Работы</a><a href="#journal">Статьи</a><a href="#reviews">Отзывы</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav><button data-date class="calendar" aria-label="Выбрать дату заказа"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><span>Дата заказа</span></button>
+<nav id="menu" aria-label="Разделы сайта">
+<a href="#catalog">Каталог</a><button data-fountain>Фонтаны</button><button data-zone>Фотозоны</button><a href="#events">Оформление</a><a href="#delivery">Доставка</a>
+<button id="moreNav" aria-expanded="false" aria-controls="moreLinks">Ещё <svg class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+<div id="moreLinks"><button id="navLetter">Надпись на шаре</button><a href="#works">Наши работы</a><a href="#journal">Статьи</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></div>
+</nav><button data-date class="calendar" aria-label="Выбрать дату заказа"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><span>Дата заказа</span></button>
 <a class="call" href="tel:+79621946636" aria-label="Позвонить +7 962 194-66-36"><svg class="icon"><use href="#phone"/></svg><span>+7 962 194-66-36</span></a>
 <button class="basket" aria-label="Открыть корзину"><svg class="icon"><use href="#bag"/></svg><b id="quantity">0</b></button>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><svg class="icon" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
@@ -62,7 +66,7 @@ M246 604C164 579 171 453 248 445C337 436 361 563 258 600L252 603L249 612L243 608
 <div><svg class="icon" viewBox="0 0 32 32"><path d="M2 23V6h17v17H10m9-12h6l5 8v4h-3m-6 0h-3M1 12h9M1 17h6"/><circle cx="7" cy="24" r="3"/><circle cx="24" cy="24" r="3"/></svg><span><b>Доставка от 350 ₽</b>по Смоленску</span></div>
 </div>
 <section class="wrap studios" aria-label="Конструкторы">
-<button data-fountain><canvas id="fountainMini" aria-hidden="true" width="720" height="480"></canvas><span><b>Собрать фонтан</b>Выбрать шары и узнать цену</span><i>→</i></button>
+<button data-fountain><img src="img/p38.webp" alt=""><span><b>Собрать фонтан</b>Выбрать шары и узнать цену</span><i>→</i></button>
 <button data-zone><canvas id="zoneMini" aria-hidden="true" width="600" height="440"></canvas><span><b>Создать фотозону</b>Примерить цвета и надпись</span><i>→</i></button>
 </section>
 <section class="wrap section" id="catalog">
