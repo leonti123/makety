@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffa142">
+<title>Хэппи • Лофт для детских праздников в Смоленске</title>
+<link rel="icon" href="star.svg"><link rel="preload" href="fonts/DelaGothicOne-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="tel" viewBox="0 0 24 24"><path d="M3 6l3-3q1-1 2 0l3 4-2 3q1 3 5 5l3-2 4 3q1 1 0 2l-3 3C10 21 3 13 3 6Z"/></symbol>
+<symbol id="calculator" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.2M12 12h.2M8 17h.2M12 17h.2M16 12v5"/></symbol>
+<symbol id="burst" viewBox="0 0 40 40"><path fill="currentColor" stroke="none" d="M20 0Q22 18 40 20Q22 22 20 40Q18 22 0 20Q18 18 20 0Z"/></symbol>
+</svg>
+<div class="demo">Демо-макет · Заявки получает разработчик</div>
+<main>
+<section class="hero">
+<header class="wrap">
+<div class="logo"><img src="star.svg" alt="">Хэппи</div>
+<nav id="nav"><a href="#calc">Калькулятор</a><a href="#loft">Наш лофт</a><a href="#parents">Отзывы</a><a href="#contacts">Контакты</a></nav>
+<a class="phone" href="tel:+79303036670"><svg><use href="#tel"/></svg>+7 930 303-66-70</a>
+<button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+<div class="wrap stage">
+<div class="intro">
+<div class="kicker"><svg><use href="#pin"/></svg>Детский лофт в Смоленске</div>
+<h1>День <svg viewBox="0 0 108 70" class="rays" aria-hidden="true"><path d="M8 50Q17 24 14 9M36 51L66 13M51 64L97 48"/></svg><br>рождения <br><em>в Хэппи!</em></h1>
+<p>Весь лофт на 3 часа от 5 800 ₽. Добавьте аниматора, мастер-класс и дискотеку или устройте праздник сами.</p>
+<a class="button" href="#calc"><svg><use href="#calculator"/></svg>Рассчитать праздник<svg><use href="#arrow"/></svg></a>
+</div>
+<div class="scene">
+<svg class="streamer" viewBox="0 0 160 112" aria-hidden="true"><path d="M5 87C96 133 138 31 88 39S69 125 153 8"/></svg>
+<div class="print"><img id="mainpic" src="img/party.webp" fetchpriority="high" alt="Дети с аквагримом и аниматор у фотозоны Happy House">
+<div class="caption"><button data-step="-1" aria-label="Предыдущее фото"><svg><use href="#arrow"/></svg></button><span id="cap" aria-live="polite">Все в сборе!</span><button data-step="1" aria-label="Следующее фото"><svg><use href="#arrow"/></svg></button></div></div>
+<img class="mascot" src="star.svg" alt="">
+<svg class="spark" aria-hidden="true"><use href="#burst"/></svg><svg class="spark small" aria-hidden="true"><use href="#burst"/></svg>
+</div>
+</div>
+</section>
+<section class="wrap pad" id="calc">
+<div class="label">Калькулятор праздника</div>
+<h2>Соберите свой праздник</h2>
+<div class="builder">
+<div class="options">
+<h3><i>1</i> Аренда на 3 часа</h3>
+<div id="rates"><button data-rate="0" aria-pressed="true">Пн – Чт <b>5 800 ₽</b></button><button data-rate="1" aria-pressed="false">Пт – Вс <b>6 800 ₽</b></button></div>
+<div class="params"><label>Дата <small>если уже знаете</small><input type="date" id="date"></label>
+<div>Сколько детей<div id="stepper"><button aria-label="Убрать ребёнка" id="less">−</button><b id="kids">8</b><button aria-label="Добавить ребёнка" id="more">+</button></div></div></div>
+<p class="hint" id="explain">До 8 детей включено. С девятого ребёнка доплата 350 ₽ за каждого. За детским столом до 14 мест.</p>
+<h3><i>2</i> Что добавим?</h3>
+<div id="extras"></div>
+<p class="hint">Хотите квест или другую программу? Расскажите в пожеланиях, стоимость уточним отдельно.</p>
+</div>
+<div class="bill">
+<h3>Ваш праздник</h3><div id="rows"></div>
+<div class="total">Итого <strong aria-live="polite" id="sum"></strong></div>
+<p id="time"></p>
+<button class="button" id="request">Уточнить дату<svg><use href="#arrow"/></svg></button>
+<small>Расчёт предварительный. Время и состав программы согласуем с вами.</small>
+<button class="textlink" id="reset">Сбросить выбор</button>
+</div>
+</div>
+<div id="mini" hidden><span>Итого <b></b></span><button>К расчёту ↓</button></div>
+</section>
+<section id="loft"><div class="wrap pad">
+<div class="label">Королёвка, 9Б · ТЦ «Звёздный»</div>
+<h2>Весь лофт для своих</h2>
+<p class="desc">На 110 м² поместятся и шумные игры, и семейное чаепитие. Пока дети осваивают горки и лабиринт, взрослые могут устроиться за своим столом.</p>
+<div id="gallery"></div>
+<div class="info"><article><h3>Два стола</h3>До 14 детей за одним, до 14 взрослых за другим. На подготовку и сервировку дадим ещё 15 минут.</article><article><h3>Всё под рукой</h3>Уберите торт в холодильник, разогрейте пиццу в микроволновке. Есть чайник и питьевая вода.</article><article><h3>Для игр и танцев</h3>В игровой есть батут и домики. Музыкальное сопровождение уже входит в аренду.</article></div>
+</div></section>
+<div class="wrap pad" id="parents">
+<div class="label">Из отзывов ВКонтакте</div><h2>Слово родителям</h2>
+<div class="info quotes">
+<blockquote>«Любим отмечать день рождения ребёнка в этом месте. Большая игровая зона для детей, отдельный стол для детей, отдельный стол для взрослых. Все очень удобно!»<cite>Екатерина · 20.11.2025</cite></blockquote>
+<blockquote>«И все так организовано, что участвуют малыши 2-4 лет и им интересно! Прекрасный подход к детям! Спасибо большое за праздник!»<cite>Светлана · 28.12.2025</cite></blockquote>
+<blockquote>«Спасибо огромное за чудесное проведение праздника, аниматор порадовала деток, все были в восторге»<cite>Ирина · 01.07.2024</cite></blockquote>
+</div>
+<a class="textlink" href="https://vk.ru/reviews-176824670" target="_blank" rel="noopener">Все 9 отзывов в ВК ↗</a>
+<div class="faq"><h2>Перед визитом</h2>
+<details><summary>Можно арендовать зал на час или продлить праздник?</summary><p>Час аренды стоит 2 000 ₽ в будни и 2 500 ₽ в выходные. Дополнительный час к трёхчасовой аренде стоит 1 200 ₽ в будни и 1 400 ₽ в выходные. Свободное время и тариф на пятницу уточните у администратора.</p></details>
+<details><summary>Можно просто прийти поиграть?</summary><p>Да, когда зал свободен. Перед поездкой позвоните нам. Полчаса стоят 200 ₽, час 300 ₽, два часа 500 ₽, три часа 600 ₽. Для братьев и сестёр, а также многодетных семей действует скидка 20% на посещение.</p></details>
+<details><summary>Как выбрать героя?</summary><p>Загляните в <a href="https://vk.ru/album-176824670_281146758" target="_blank" rel="noopener">альбом с персонажами</a>. В калькуляторе добавьте аниматора и напишите, кого хочет увидеть ребёнок. Участие героя нужно подтвердить на вашу дату.</p></details>
+<details><summary>В какое время можно праздновать?</summary><p>Обычно с 11:00 до 20:00. Если хотите начать раньше или закончить позже, обсудите это с администратором. Заявка сама по себе не бронирует зал.</p></details>
+</div></div>
+</main>
+<footer id="contacts"><div class="wrap pad">
+<div><div class="logo"><img src="star.svg" alt="">Хэппи</div>
+<h2>Ждём вас в гости!</h2><p>Смоленск, Королёвка, 9Б<br>ТЦ «Звёздный» · Есть парковка</p>
+<a class="textlink" target="_blank" rel="noopener" href="https://2gis.ru/smolensk/firm/70000001039467370">Открыть в 2ГИС ↗</a></div>
+<div class="contact"><a href="tel:+79303036670">+7 930 303-66-70</a><a class="textlink" href="https://vk.ru/happyhouse67" target="_blank" rel="noopener">Сообщество ВКонтакте ↗</a>
+<a class="button" href="#calc">Рассчитать праздник ↑</a></div>
+</div></footer>
+<dialog id="zoom" aria-label="Фото лофта"><button class="close" aria-label="Закрыть фото">×</button><img alt=""></dialog>
+<dialog id="order" aria-labelledby="title"><button class="close" aria-label="Закрыть">×</button>
+<h3 id="title">Уточнить дату</h3>
+<form id="lead">
+<div id="choice"></div><strong id="amount"></strong><p class="notice">Демо-форма. Заявка придёт только разработчику Леонтию. Для брони свяжитесь с лофтом напрямую.</p>
+<label>Имя<input name="name" required autocomplete="given-name" maxlength="60" placeholder="Как к вам обращаться?"></label>
+<label>Телефон<input type="tel" name="phone" autocomplete="tel" placeholder="+7 900 000-00-00" required maxlength="20"></label>
+<label>Пожелания<textarea name="comment" rows="2" maxlength="500" placeholder="Время, возраст детей, любимый герой"></textarea></label>
+<input type="hidden" name="website">
+<div id="error" role="alert" hidden>Не удалось отправить. Попробуйте ещё раз или свяжитесь с лофтом по телефону или через ВК.</div>
+<button type="submit" class="button">Отправить тестовую заявку</button>
+</form>
+<p id="thanks" hidden role="status">Спасибо, заявка принята!</p>
+<div class="links"><a href="tel:+79303036670">+7 930 303-66-70</a><a target="_blank" rel="noopener" href="https://vk.ru/im/convo/-176824670">Написать в ВК ↗</a></div>
+</dialog>
+</body></html>
