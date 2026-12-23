@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Невесомость · Воздушные шары и открытки-гиганты в Череповце</title>
+<meta name="description" content="Студия аэродизайна Екатерины Поросковой. Примерьте фотографию и поздравление на открытке с шарами или выберите готовую композицию. Бесплатная доставка по Череповцу.">
+<link rel="icon" href="logo.svg">
+<link rel="preload" href="img/heart.webp" as="image">
+<link rel="preload" href="fonts/prata-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/great-vibes-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/faces.css">
+<link rel="stylesheet" href="style.css?v=1">
+<script defer src="card.js?v=1"></script>
+<script defer src="app.js?v=1"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icons" aria-hidden="true">
+<symbol id="next" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><path d="M6 2h2l2 6-3 2q2 5 7 7l2-3 6 2v3q0 3-4 3C10 20 4 14 2 6q0-4 4-4Z"/></symbol>
+<symbol id="pic" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="4"/><circle cx="8" cy="9" r="2"/><path d="m3 19 5-5 3 3 6-7 5 6"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></symbol>
+<symbol id="van" viewBox="0 0 32 24"><path d="M5 8V4h14v14h-6m-6 0H4v-3m15-8h6l5 6v5h-2m-6 0h-3M1 9h9m-8 3h5m16-5v6h6"/><circle cx="10" cy="18" r="3"/><circle cx="25" cy="18" r="3"/></symbol>
+<symbol id="vk" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 5h4c.4 4.8 2.4 8.6 5 9.2V5h3.8v5.3c2.6-.3 4.5-3 5.2-5.3h3.8a10 10 0 0 1-4.9 7 11 11 0 0 1 5.7 7h-4c-1-2.7-3-4.8-5.8-5V19C5 19 1.5 13 1 5Z"/></symbol>
+</svg>
+<div class="demo">Демо-макет · Заявки получает разработчик</div>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="logo.svg" width="49" height="60" alt=""><span>Невесомость<small>Студия аэродизайна</small></span></a>
+<nav id="menu"><a href="#catalog">Каталог</a><a href="#editor">Своя открытка</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav>
+<a class="call" href="tel:+79535185861" aria-label="Позвонить в студию"><svg><use href="#phone"/></svg><span>+7 953 518-58-61</span></a>
+<a class="vk" href="https://vk.ru/club224886912" target="_blank" rel="noopener" aria-label="Невесомость во ВКонтакте"><svg><use href="#vk"/></svg></a>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+</div></header>
+<main>
+<section class="hero">
+<div class="wrap intro">
+<div class="pitch">
+<div class="city"><svg><use href="#pin"/></svg>Воздушные шары в Череповце</div>
+<h1>Открытка-гигант <em>с вашим фото</em></h1>
+<p>Добавьте снимок и&nbsp;пару тёплых строк. Мы украсим открытку шарами, а&nbsp;вместо фото по&nbsp;желанию сделаем шарж.</p>
+<div class="actions"><a href="#editor" class="primary"><svg><use href="#pic"/></svg>Примерить фото</a><strong>от 1 700 ₽</strong></div>
+<a class="free" href="#delivery"><svg><use href="#van"/></svg>Бесплатная доставка по городу</a>
+</div>
+<div class="stage">
+<div class="halo"></div><div class="base"></div>
+<canvas id="mainCard" width="1204" height="1604" role="img" aria-label="Открытка с шаржем, красными сердцами и поздравлением для сестры"></canvas>
+<i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+</div>
+</section>
+<section class="wrap block" id="catalog">
+<div class="head"><h2>Шары и подарки</h2><p>Выберите повод или посмотрите все работы студии</p></div>
+<div class="filters" aria-label="Повод"></div>
+<div class="grid"></div>
+<button class="outline" id="expand"></button>
+</section>
+<section id="editor">
+<div class="wrap studio block">
+<h2>Ваша открытка</h2>
+<div class="proof"><canvas id="preview" width="1204" height="1604" aria-label="Предварительный вид открытки с вашим поздравлением" role="img"></canvas><button id="big" class="line">Увеличить</button> <button id="save" class="line">Скачать эскиз</button></div>
+<div class="tools">
+<div class="row"><label for="file" class="outline" id="pick"><svg><use href="#pic"/></svg><span>Загрузить фото</span><input type="file" id="file" accept="image/*"></label><button id="remove" class="line" hidden>Убрать</button></div>
+<small id="hint" role="status">Фото останется на вашем устройстве.</small>
+<div id="crop" hidden>
+<label>Масштаб<input id="zoom" type="range" min="1" max="3" step=".01" value="1"></label>
+<label>По горизонтали<input id="x" type="range" value="50"></label>
+<label>По вертикали<input id="y" type="range" value="50"></label>
+</div>
+<label for="words">Поздравление</label>
+<textarea id="words" rows="2" placeholder="Напишите свои слова" maxlength="90">С днём рождения, сестрёнка!</textarea>
+<small id="space" role="status"></small>
+<fieldset><legend>Что добавить на открытку?</legend><div class="type"><label><input type="radio" name="kind" value="Фото" checked>Фото</label><label><input type="radio" name="kind" value="Шарж">Шарж</label></div></fieldset>
+<small id="mode">Показан пример расположения фото и текста. Цвет шаров можно изменить при заказе.</small>
+<div class="actions"><button id="choose" class="primary">Выбрать открытку <svg><use href="#next"/></svg></button><strong>от 1 700 ₽</strong></div>
+</div></div></section>
+<section class="wrap block about" id="delivery">
+<img src="img/a456240182.webp" alt="Бело-золотая гирлянда с зеленью и надписью «Счастье начинается с тебя»" loading="lazy" width="600" height="800">
+<div><h2>Заказ и доставка</h2>
+<p>Я Екатерина Пороскова, основательница студии «Невесомость». Подберу шары в цвет вашей свадьбы, соберу сюрприз для именинника или украшу комнату к выписке малыша.</p>
+<details open><summary>Сколько стоит доставка?</summary>По Череповцу доставляем бесплатно. Укажите дату праздника, а удобное время согласуем вместе.</details>
+<details><summary>Можно поменять цвета и надпись?</summary>Да. Выберите пример из каталога, а в пожеланиях укажите цвета, имя или фразу. Для открытки можно заранее примерить фотографию и текст.</details>
+<details><summary>Когда лучше заказать шары?</summary>Если нужна конкретная фигура или герой, напишите заранее. Проверим наличие и договоримся о дате. Стоимость зависит от размера, состава и декора.</details>
+</div></section>
+</main>
+<footer id="contacts"><div class="wrap">
+<div><h2>Невесомость</h2>Череповец, ул. Сталеваров, 55</div>
+<a href="tel:+79535185861">+7 953 518-58-61</a>
+<a class="outline" href="https://vk.ru/club224886912" target="_blank" rel="noopener"><svg><use href="#vk"/></svg>Студия в ВК</a>
+</div></footer>
+<dialog id="zoomed" aria-label="Фото и поздравление крупно"><button class="close" aria-label="Закрыть">×</button><canvas id="closeup" width="862" height="724" role="img" aria-label="Крупный план портрета и текста"></canvas></dialog>
+<dialog id="detail" aria-labelledby="name"><button class="close" aria-label="Закрыть">×</button><div class="piece"><img id="large" alt=""><div><h2 id="name"></h2><strong id="cost"></strong><p id="desc"></p><button class="primary" id="select">Выбрать работу</button></div></div></dialog>
+<dialog id="order" aria-labelledby="orderTitle"><button class="close" aria-label="Закрыть">×</button>
+<form id="lead"><h2 id="orderTitle">Ваша заявка</h2><div id="summary"></div>
+<small>Это демо. Тест получит только разработчик Леонтий. Используйте вымышленные данные. Фото не отправляется.</small>
+<label>Имя<input name="person" required maxlength="45" autocomplete="off" placeholder="Например, Анна" pattern=".*[а-яА-ЯёЁa-zA-Z].*" title="Введите имя буквами"></label>
+<label>Телефон<input type="tel" required name="phone" maxlength="22" autocomplete="off" placeholder="+7 900 000-00-00"></label>
+<label>Дата праздника<input name="date" type="date" required></label>
+<label>Пожелания<textarea name="comment" rows="2" maxlength="400" placeholder="Например, белые и золотые шары"></textarea></label>
+<input name="website" type="text" hidden tabindex="-1" autocomplete="off">
+<div id="error" role="alert" hidden>Отправку не удалось подтвердить. Данные сохранены в форме. Со студией можно связаться <a href="https://vk.ru/club224886912" target="_blank" rel="noopener">в ВК</a> или <a href="tel:+79535185861">по телефону</a>.</div>
+<button class="primary" id="send">Отправить тестовую заявку</button></form>
+<div id="done" hidden role="status"><h2>Спасибо, заявка принята!</h2><p>Тест отправлен разработчику. Заказ в студии не оформлен.</p><button class="outline closeDone">Закрыть</button></div>
+</dialog>
+</body></html>

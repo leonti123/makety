@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 650" preserveAspectRatio="none">
+<defs>
+<linearGradient id="g" x1="0" x2="1" y2=".2" spreadMethod="reflect">
+<stop stop-color="#b5802b"/><stop offset=".08" stop-color="#ffebae"/><stop offset=".17" stop-color="#b0791e"/><stop offset=".25" stop-color="#ffedb9"/><stop offset=".55" stop-color="#c5923b"/><stop offset=".79" stop-color="#fff5c3"/><stop offset=".93" stop-color="#b78130"/><stop offset="1" stop-color="#fde7a7"/></linearGradient>
+<linearGradient id="b" x2=".95" y2=".4"><stop stop-color="#af7b2c"/><stop offset=".45" stop-color="#ffe5a0"/><stop offset=".86" stop-color="#cc933e"/><stop offset="1" stop-color="#855313"/></linearGradient></defs>
+<path fill="url(#g)" d="M-20 439C38 558 218 616 411 597S565 508 530 536S612 665 815 570L826 576C630 685 476 546 529 524S596 586 410 600S20 557-20 473Z"/>
+<path fill="url(#b)" d="M1170 524C1481 508 1269 270 1294 368Q1331 484 1460 286L1460 316Q1314 482 1285 366C1263 268 1493 522 1170 531Z"/>
+<path fill="none" stroke="#d7a552" opacity=".58" d="M-12 511Q210 712 588 619T1055 558Q1354 634 1475 410M1230 0Q1334 70 1472 58"/>
+</svg>
