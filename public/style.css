@@ -41,3 +41,33 @@ input{width:100%;padding:12px;border:1px solid #becce2;border-radius:10px;displa
 #list p{margin:6px 0}
 #list small,.link{font-size:14px}
 @media(max-width:760px){body{padding:0 6%}header{font-size:14px;height:66px}header strong{gap:6px}header span{font-size:23px}main{display:flex;flex-direction:column;justify-content:center;gap:40px;padding:34px 0 12px;min-height:auto}.art{width:92%;max-width:418px}.details{width:100%;max-width:450px}h1{font-size:46px;margin:6px 0 9px}.order{margin:19px 0 15px}.series,.caption{font-size:15px}dialog{padding:15px 18px}nav{gap:12px;font-size:15px}}
+header #brand{color:inherit;font-size:inherit;overflow-wrap:anywhere}
+header a{flex-shrink:0}header{gap:16px;min-height:70px;height:auto;padding:16px 0}
+fieldset{padding:0;margin:0;border:0;min-width:0}
+select,textarea{display:block;width:100%;margin-top:5px;font:inherit;font-size:16px;color:inherit;background:white;padding:11px 9px;border-radius:9px;border:1px solid #becce2}
+textarea{resize:vertical;min-height:78px}
+dialog{width:min(500px,94vw);scrollbar-width:thin}
+dialog details,#more details{border-top:1px solid #14295b26;padding:0 2px}
+summary{cursor:pointer;font-weight:600;padding:14px 0}
+dialog details[open]{padding-bottom:18px}
+dialog details>div>article{border-left:2px solid #becce2;padding:0 0 8px 15px;margin-bottom:16px}
+dialog details label{margin:10px 0}
+dialog details button{margin-right:12px;padding:7px 0;font-size:15px}
+dialog #history{margin-top:18px}
+input[type=checkbox]{width:20px;display:inline;margin-right:8px;vertical-align:middle}
+#msg:not(:empty){position:sticky;bottom:0;background:#eff3fc;padding:10px;border-radius:8px;color:#14295b}
+#more{max-width:780px;padding:15px 0 60px;margin:auto}
+#more h2{margin:32px 0 14px}
+#more,#list,#brand,.caption,.series,footer{overflow-wrap:anywhere}
+#more img{max-width:100%;max-height:70vh;display:block;margin:auto auto 18px}
+#more blockquote{margin:10px 0 26px;padding-left:18px;border-left:3px solid currentColor}
+#gallery img{width:80px;vertical-align:middle;margin-right:10px}
+:root[data-theme=berry]{background:#fff1f4;color:#55203c;--accent:#932552}
+:root[data-theme=pine]{background:#edf5ee;color:#12382d;--accent:#10644f}
+:root[data-theme=winter]{background:#e2f5fc;color:#153a51;--accent:#126283}
+.major{background-color:var(--accent,#2646ae)}
+@media(max-width:500px){dialog nav{gap:10px;font-size:15px}dialog input{min-width:0}#editor{min-width:0}.order{flex-wrap:wrap;gap:12px}#price{font-size:23px}header strong{gap:4px}header{padding:12px 0}main{gap:32px}}
+#editor>.major{position:sticky;bottom:0;box-shadow:0 10px 0 10px white}
+#panel:has(#msg:not(:empty)) #editor>.major{bottom:52px}
+#panel{scroll-padding-bottom:102px}
+#panel #msg{overflow-wrap:anywhere}

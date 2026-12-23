@@ -6,30 +6,51 @@
 <link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
 </head>
 <body>
-<header><strong><span aria-hidden="true">✳</span> Тестовая витрина</strong><a href="#master" id="enter">Режим мастера</a></header>
+<header><strong><span aria-hidden="true">✳</span> <span id="brand">Тестовая витрина</span></strong><a href="#master" id="enter">Режим мастера</a></header>
 <main>
 <section class="art"><div class="paper"><img id="photo" src="neva.svg" alt="Открытка из Петербурга"></div></section>
 <section class="details">
 <p class="series">Открытка из Петербурга</p>
 <h1 id="title">Белые ночи</h1>
 <p class="caption">Матовая бумага · 10 × 15 см</p>
+<label id="selectWrap" hidden>Выберите работу<select id="choose"></select></label>
 <div class="order"><div class="counter"><button id="minus" aria-label="Уменьшить количество">−</button><output id="quantity">1</output><button id="plus" aria-label="Увеличить количество">+</button></div><b id="price">180 ₽</b></div>
-<button class="major" id="send" disabled>Отправить тестовую заявку</button>
+<form id="request">
+<fieldset id="buyer" hidden disabled>
+<label>Имя<input name="name" autocomplete="name" required minlength="2" maxlength="90"></label>
+<label>Телефон<input name="phone" type="tel" autocomplete="tel" required maxlength="35"></label>
+<label>Пожелания<textarea name="details" maxlength="1500"></textarea></label>
+</fieldset>
+<button class="major" id="send" disabled>Отправить тестовую заявку</button></form>
 <p id="info" role="status">Это пробный заказ. Оплаты и доставки нет.</p>
 </section>
 </main>
-<footer>Пробные заявки хранятся 30 дней</footer>
+<section id="more" hidden></section><footer>Пробные заявки хранятся 30 дней</footer>
 <dialog id="panel" aria-labelledby="heading">
 <div class="top"><h2 id="heading">Режим мастера</h2><button id="close" aria-label="Закрыть">×</button></div>
 <form id="login" hidden><label>Пароль мастера<input type="password" name="password" required autofocus maxlength="128" autocomplete="current-password"></label><button class="major">Войти</button></form>
 <div id="inside" hidden>
-<nav><button id="edit" aria-pressed="true">Карточка</button><button id="orders" aria-pressed="false">Заявки</button><button id="out">Выйти</button></nav>
+<nav><button id="edit" aria-pressed="true">Витрина</button><button id="orders" aria-pressed="false">Заявки</button><button id="out">Выйти</button></nav>
 <form id="editor">
 <label>Название<input id="name" maxlength="65" required></label>
 <label>Цена за штуку, ₽<input id="rub" type="number" min="1" max="1000000" required></label>
+<label>Описание<textarea id="caption" maxlength="450"></textarea></label>
+<label>Раздел каталога<input id="category" maxlength="50"></label>
+<details id="catalog"><summary>Каталог</summary><div id="items"></div><button id="addItem" class="link" type="button">Добавить товар</button></details>
+<details id="site"><summary>Тексты и оформление</summary>
+<label>Название сайта<input id="brandField" maxlength="60" required></label>
+<label>Текст над заголовком<input id="series" maxlength="110"></label>
+<label>Контакты<input id="contact" maxlength="180"></label>
+<label>Подвал сайта<textarea id="footer" maxlength="250"></textarea></label>
+<label>Палитра<select id="theme"><option value="blue">Белые ночи</option><option value="berry">Брусника</option><option value="pine">Сосны</option><option value="winter">Зимняя Нева</option></select></label></details>
+<details><summary>Вопросы и отзывы</summary><div id="faq"></div><button type="button" class="link" id="addFaq">Добавить вопрос</button>
+<div id="reviews"></div><button type="button" class="link" id="addReview">Добавить отзыв</button></details>
+<details><summary>Галерея</summary><div id="gallery"></div><small>Чтобы добавить фото, выбери галерею в поле ниже.</small></details>
+<label>Куда добавить фото<select id="target"></select></label>
 <label>Изображение до 2,8 МБ<input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label>
-<div class="preview"><img id="preview" alt=""><button type="button" class="link" id="reset">Вернуть иллюстрацию</button></div>
-<button class="major">Сохранить</button>
+<div class="preview"><img id="preview" alt=""><button type="button" class="link" id="reset">Сбросить фото</button></div>
+<button class="major">Опубликовать</button>
+<details id="history"><summary>История изменений</summary><div id="versions"></div></details>
 </form>
 <section id="inbox" hidden><button class="link" id="refresh">Обновить список</button><div id="list"></div></section>
 </div>
