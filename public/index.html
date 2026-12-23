@@ -9,7 +9,7 @@
 <header><strong><span aria-hidden="true">✳</span> <span id="brand">Тестовая витрина</span></strong><a href="#master" id="enter">Режим мастера</a></header>
 <div id="notice" hidden></div>
 <main>
-<section class="art"><div class="paper"><img id="photo" src="neva.svg" alt="Открытка из Петербурга"></div></section>
+<section class="art"><button id="inlinePhoto" class="link" hidden>Заменить фото</button><div class="paper"><img id="photo" src="neva.svg" alt="Открытка из Петербурга"></div></section>
 <section class="details">
 <p class="series">Открытка из Петербурга</p>
 <h1 id="title">Белые ночи</h1>
@@ -43,7 +43,7 @@
 <label>Описание<textarea id="caption" maxlength="450"></textarea></label>
 <label>Раздел каталога<input id="category" maxlength="50"></label>
 <details><summary>Размеры, формы и цены</summary><p class="hint">Добавь варианты главной работы, например «Круглый, 2 кг». Для других товаров открой каталог.</p><div id="variants"></div></details>
-<details id="catalog"><summary>Каталог</summary><div id="items"></div><button id="addItem" class="link" type="button">Добавить товар</button></details>
+<details id="catalog"><summary>Каталог</summary><div id="categories"></div><div id="items"></div><button id="addItem" class="link" type="button">Добавить товар</button></details>
 <details id="site"><summary>Тексты и оформление</summary>
 <label>Название сайта<input id="brandField" maxlength="60" required></label>
 <label>Текст над заголовком<input id="series" maxlength="110"></label>

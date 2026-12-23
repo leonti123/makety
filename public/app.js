@@ -88,8 +88,17 @@ function optionsEditor(root,owner){
   });
   root.append(action('Добавить вариант',()=>{owner.variants.push({label:'',price:owner.price||100});optionsEditor(root,owner);draft();root.lastChild.previousSibling.firstChild.focus()}))
 }
+function categoryControls(){
+  const box=by('categories');box.replaceChildren();
+  for(const name of new Set(model.items.map(i=>i.category).filter(Boolean))){
+    const items=model.items.filter(i=>i.category===name),hidden=items.every(i=>i.hidden);
+    box.append(action((hidden?'Показать раздел «':'Скрыть раздел «')+name+'»',()=>{
+      items.forEach(item=>item.hidden=!hidden);list('items');categoryControls();draft()
+    }))
+  }
+}
 function dataControls(){
-  const s=model.schedule||{};
+  categoryControls();const s=model.schedule||{};
   by('timed').checked=!!s.start;by('dates').disabled=!s.start;
   by('start').value=s.start||'';by('end').value=s.end||'';by('special').value=s.theme||'winter';
   by('countdown').checked=!!s.countdown;by('holiday').value=s.message||'';
@@ -125,7 +134,22 @@ function editable(el,key,placeholder,max,object=model){
 by('inlineOpen').onclick=()=>{
   readForm();baseline=card;selection='';inline=true;
   publishView(model);by('panel').close();by('inlineBar').hidden=false;
-  for(const id of ['enter','request','selectWrap','variantWrap','plus','minus'])by(id).hidden=true;
+  by('inlinePhoto').hidden=false;
+  if(pendingPhoto&&by('target').value==='main')by('photo').src=by('preview').src;
+  by('price').textContent=String(model.price);
+  by('price').contentEditable='plaintext-only';
+  by('price').inputMode='numeric';
+  by('price').oninput=()=>{
+    by('rub').value=by('price').textContent.replace(/[^0-9]/g,'').slice(0,7);draft()
+  };
+  by('price').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}};
+  by('quantity').textContent='Цена за штуку, ₽';
+  by('inlinePhoto').onclick=()=>{
+    if(by('target').value!=='main'&&pendingPhoto&&!confirm('Заменить выбранное фото?'))return;
+    by('target').value='main';by('file').click()
+  };
+  document.body.classList.add('direct');
+  for(const id of ['enter','request','selectWrap','variantWrap','plus','minus','info'])by(id).hidden=true;
   for(const [sel,key,help,n] of [['#brand','brand','Название сайта',60],['#title','title','Главная работа',65],['.caption','caption','Описание',450],['.series','series','Подзаголовок',110],['footer','footer','Подвал',250]])editable(document.querySelector(sel),key,help,n);
   for(const el of document.querySelectorAll('#more [data-key]')){
     const {key,index,field}=el.dataset;
@@ -137,8 +161,8 @@ by('inlineOpen').onclick=()=>{
 };
 function endInline(save){
   for(const el of document.querySelectorAll('[contenteditable]')){el.removeAttribute('contenteditable');el.oninput=el.onkeydown=null}
-  for(const id of ['enter','request','plus','minus'])by(id).hidden=false;
-  inline=false;by('inlineBar').hidden=true;publishView(baseline);
+  for(const id of ['enter','request','plus','minus','info'])by(id).hidden=false;
+  document.body.classList.remove('direct');by('inlinePhoto').hidden=true;inline=false;by('inlineBar').hidden=true;publishView(baseline);
   list('faq');list('reviews');by('panel').showModal();tab(false);
   if(save)by('editor').requestSubmit()
 }
@@ -215,7 +239,7 @@ function list(k){
       if(kind==='checkbox'){control.checked=!!item[key];label.prepend(control)}
       else{control.value=item[key]||'';control.maxLength=n;label.append(control);control.required=!['caption','category'].includes(key)}
       if(kind==='number'){control.min=1;control.max=1000000;control.step=1}
-      control.oninput=()=>{item[key]=kind==='checkbox'?control.checked:kind==='number'?Number(control.value):control.value;if(key==='title')targets()};
+      control.oninput=()=>{item[key]=kind==='checkbox'?control.checked:kind==='number'?Number(control.value):control.value;if(key==='title')targets();if(key==='category'||key==='hidden')categoryControls()};
       row.append(label)
     };
     if(k==='items'){
@@ -228,7 +252,7 @@ function list(k){
     const change=move=>{
       if(k==='items'){by('target').value='main';by('target').onchange()}
       const group=model[k];group.splice(index,1);if(move)group.splice(index+move,0,item);
-      draft();list(k);targets();
+      draft();list(k);targets();categoryControls();
     };
     if(index)row.append(action('Выше',()=>change(-1)));
     if(index+1<model[k].length)row.append(action('Ниже',()=>change(1)));
@@ -346,7 +370,7 @@ async function openMaster(){
   await unlock();
 }
 by('close').onclick=()=>by('panel').close();
-by('panel').onclose=()=>{if(demoHost)return;by('changePassword').reset();history.replaceState(null,'',location.pathname);by('login').reset();by('list').replaceChildren();if(previewURL)URL.revokeObjectURL(previewURL)};
+by('panel').onclose=()=>{if(demoHost)return;by('changePassword').reset();history.replaceState(null,'',location.pathname);by('login').reset();by('list').replaceChildren();if(!inline&&previewURL)URL.revokeObjectURL(previewURL)};
 if(!demoHost)by('login').onsubmit=async ev=>{
   ev.preventDefault();const pw=ev.target.elements.password.value;ev.target.reset();
   try{await api('login',{pw});await unlock()}catch(e){failure(e);if(e.status===401)by('msg').textContent='Неверный пароль'}
@@ -358,9 +382,9 @@ by('out').onclick=async()=>{try{await api('logout',{});clearDraft();lock();by('p
 by('file').onchange=()=>{
   const f=by('file').files[0];if(!f)return;
   by('msg').textContent='';
-  if(f.size>2800000){by('msg').textContent='Выбери фото до 2,8 МБ.';by('file').value='';pendingPhoto=undefined;by('target').onchange();return}
+  if(f.size>2800000){if(inline)alert('Выбери фото до 2,8 МБ.');by('msg').textContent='Выбери фото до 2,8 МБ.';by('file').value='';pendingPhoto=undefined;by('target').onchange();return}
   if(previewURL)URL.revokeObjectURL(previewURL);
-  pendingPhoto=f;by('preview').src=previewURL=URL.createObjectURL(f);
+  pendingPhoto=f;by('preview').src=previewURL=URL.createObjectURL(f);if(inline)by('photo').src=previewURL;
 };
 by('reset').onclick=()=>{pendingPhoto=null;by('file').value='';by('preview').src='neva.svg'};
 by('editor').onsubmit=async ev=>{

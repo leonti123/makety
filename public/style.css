@@ -96,3 +96,10 @@ input[type=checkbox]{width:20px;display:inline;margin-right:8px;vertical-align:m
 .optionline button{margin:0;padding:8px;font-size:21px}
 #access{margin-bottom:20px}
 @media(max-width:600px){#inlineBar span{display:none}#inlineBar{width:100%;margin:12px 0}#inlineBar button{padding:9px;font-size:14px}#notice{font-size:15px}.uploads{margin-bottom:9px}.order{margin:16px 0 8px}#photos img{width:66px}}
+.direct .counter{border:0;font-size:15px;min-width:auto}
+.direct main{min-height:0;padding:40px 0}
+.direct .art{position:relative}
+#inlinePhoto{position:absolute;bottom:2px;right:5px;z-index:1;background:white;padding:10px 15px;border-radius:20px;box-shadow:0 6px 15px #13204522}
+.direct #price{padding:4px 9px;background:white}
+.direct #inlineBar{position:fixed;left:50%;transform:translateX(-50%);width:max-content;max-width:96vw}
+.direct{padding-bottom:100px}
