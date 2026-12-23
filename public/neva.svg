@@ -1,0 +1,21 @@
+<svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#918ee4"/><stop offset="1" stop-color="#ffd1b6"/></linearGradient>
+<pattern id="windows" width="17" height="21" patternUnits="userSpaceOnUse"><path d="M4 3h7v13H4z" fill="#ffd7a3"/></pattern>
+<pattern id="waves" width="112" height="37" patternUnits="userSpaceOnUse"><path d="M-20 1Q8 18 36 1T92 1T148 1" stroke="#729bff" stroke-width="4" fill="none"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h640v440H0z"/>
+<circle cx="385" cy="210" r="127" fill="#fffae5"/>
+<g fill="#f3d9d4"><path d="M-10 85h78q13-20 38-9q22-44 66-3q30-8 39 12h74v5H0zM461 136h56q14-17 35-12q34-37 60 3l28 3v11H461z"/></g>
+<path fill="#726ac1" d="M0 237h73v-20h46v25h64v-18h43v23h61v-18h20v7h103v-12h34v11h46v-11h55v15h98v67H0z"/>
+<path fill="#303c94" d="M0 237h66v-18h19v-14h7v-16h6v16h8v14h24v18h21v-61h7v-18l8-10 5-9 5-82 6 82 6 9 6 10v18h7v61h66v14h64v27H0z"/>
+<path d="M162 176v-17q11-17 25 0v17zm4 36v-21q10-14 19 0v21z" fill="#ffdb9c"/>
+<path fill="#182e76" d="M0 254h191l23-15 24 15h97v28H0zM450 249h56v-17h11v-17h12v17h10v17h101v32H450z"/>
+<path fill="url(#windows)" d="M8 254h310v17H8zM454 254h186v17H454z"/>
+<path fill="#183681" d="M0 277h640v163H0z"/><path fill="url(#waves)" d="M0 282h640v158H0z"/>
+<path fill="#ffa279" d="M330 283h116l-75 9 63 8-102 5 54 10-19 6 68 8-94 5 48 10-28 11 67 5-48 12 23 10-47 8 18-12-47-10 27-9-53-14 33-10-25-10 32-16-37-15z"/>
+<g stroke="#19265e" fill="none"><path stroke-width="14" d="M0 296H229L337 176M640 296H529L424 176"/><path stroke-width="6" d="M0 281h222l103-115m315 115H535L435 166"/></g>
+<path d="M0 292h274v15h-23l-16 30h-41l-14-30H0zm640 0H491v15h19l13 30h40l15-30h62z" fill="#152561"/>
+<g transform="translate(60 255)"><path d="M0 101h123l-22 19H19z" fill="#ff755f"/><path d="M58 93H12L58 5zm8 0h48L66 33z" fill="#fff5dc"/></g>
+<g fill="none" stroke="#27306d" stroke-width="4" stroke-linecap="round"><path d="M346 91q12 0 18 9 5-13 17-17M399 60q11 1 17 10 5-12 17-14M489 92q10 3 13 10 5-9 13-9"/></g>
+</svg>

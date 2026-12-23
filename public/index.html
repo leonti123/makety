@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#eff3fc">
+<title>Открытка из Петербурга · Тестовая витрина</title>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<header><strong><span aria-hidden="true">✳</span> Тестовая витрина</strong><a href="#master" id="enter">Режим мастера</a></header>
+<main>
+<section class="art"><div class="paper"><img id="photo" src="neva.svg" alt="Открытка из Петербурга"></div></section>
+<section class="details">
+<p class="series">Открытка из Петербурга</p>
+<h1 id="title">Белые ночи</h1>
+<p class="caption">Матовая бумага · 10 × 15 см</p>
+<div class="order"><div class="counter"><button id="minus" aria-label="Уменьшить количество">−</button><output id="quantity">1</output><button id="plus" aria-label="Увеличить количество">+</button></div><b id="price">180 ₽</b></div>
+<button class="major" id="send" disabled>Отправить тестовую заявку</button>
+<p id="info" role="status">Это пробный заказ. Оплаты и доставки нет.</p>
+</section>
+</main>
+<footer>Проверка работы сайта · Санкт-Петербург</footer>
+<dialog id="panel" aria-labelledby="heading">
+<div class="top"><h2 id="heading">Режим мастера</h2><button id="close" aria-label="Закрыть">×</button></div>
+<form id="login" hidden><label>Пароль мастера<input type="password" name="password" required autofocus maxlength="128" autocomplete="current-password"></label><button class="major">Войти</button></form>
+<div id="inside" hidden>
+<nav><button id="edit" aria-pressed="true">Карточка</button><button id="orders" aria-pressed="false">Заявки</button><button id="out">Выйти</button></nav>
+<form id="editor">
+<label>Название<input id="name" maxlength="65" required></label>
+<label>Цена за штуку, ₽<input id="rub" type="number" min="1" max="1000000" required></label>
+<label>Изображение<input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label>
+<div class="preview"><img id="preview" alt=""><button type="button" class="link" id="reset">Вернуть иллюстрацию</button></div>
+<button class="major">Сохранить</button>
+</form>
+<section id="inbox" hidden><button class="link" id="refresh">Обновить список</button><div id="list"></div></section>
+</div>
+<p role="status" id="msg"></p>
+</dialog>
+</body></html>
