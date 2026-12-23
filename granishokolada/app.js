@@ -79,7 +79,7 @@ function render(){
  if(sort)list.sort((a,b)=>a.price&&b.price?(a.price-b.price)*sort:!!b.price-!!a.price)
  $$('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',filter===i))
  $('#result').textContent=list.length?'Показано '+Math.min(limit,list.length)+' из '+list.length+(filter===5?' · Примеры прошлых лет. Повтор и стоимость уточняются.':''):'Подарков с такими условиями нет. Попробуйте изменить запрос.'
- catalog.innerHTML=list.slice(0,limit).map(a=>'<button class="card" data-id="'+a.id+'"><span class="photo">'+pic(a.pics[0],'',limit>12)+(a.cat===5?'<small>Архив</small>':'')+'</span><span class="name">'+escapeHTML(a.name)+'</span><span class="price">'+(a.sizes?'от ':'')+money(a.price)+'</span></button>').join('')
+ catalog.innerHTML=list.slice(0,limit).map(a=>'<button class="card" data-id="'+a.id+'"><span class="photo">'+pic(a.pics[0]&&Number(a.pics[0])<500?'small-'+a.pics[0]:a.pics[0],'',limit>12)+(a.cat===5?'<small>Архив</small>':'')+'</span><span class="name">'+escapeHTML(a.name)+'</span><span class="price">'+(a.sizes?'от ':'')+money(a.price)+'</span></button>').join('')
  $('#more').hidden=limit>=list.length
  $('#reset').hidden=!(q||max||filter||sort)
 }
