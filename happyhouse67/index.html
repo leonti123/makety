@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffa142">
 <title>Хэппи • Лофт для детских праздников в Смоленске</title>
 <link rel="icon" href="star.svg"><link rel="preload" href="fonts/DelaGothicOne-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2"><script defer src="app.js?v=2"></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -43,6 +43,7 @@
 <section class="wrap pad" id="calc">
 <div class="label">Калькулятор праздника</div>
 <h2>Соберите свой праздник</h2>
+<div class="quick"><span>Попробуйте вариант с аниматором, мастер-классом и дискотекой</span><button id="example">Собрать пример <svg><use href="#arrow"/></svg></button></div>
 <div class="builder">
 <div class="options">
 <h3><i>1</i> Аренда на 3 часа</h3>
@@ -52,7 +53,19 @@
 <p class="hint" id="explain">До 8 детей включено. С девятого ребёнка доплата 350 ₽ за каждого. За детским столом до 14 мест.</p>
 <h3><i>2</i> Что добавим?</h3>
 <div id="extras"></div>
-<p class="hint">Хотите квест или другую программу? Расскажите в пожеланиях, стоимость уточним отдельно.</p>
+<p class="hint">Квест или мобильную съёмку можно запросить в пожеланиях. Стоимость уточним отдельно.</p>
+<div class="schedule">
+<h3><i>3</i> Как пройдут 3 часа</h3>
+<label class="start">Начало праздника<select id="start"><option value="">Пока не знаю</option></select></label>
+<div class="plan">
+<div class="planhead"><b>Пример программы</b><span id="period"></span></div>
+<div id="tape" aria-hidden="true"></div>
+<ul id="agenda"></ul>
+<div class="prep">С <b id="prep"></b> можно накрывать стол. Эти 15 минут вам в подарок.</div>
+</div>
+<p class="hint" id="planHint"></p>
+<p id="note" hidden>На торт и перерывы осталось мало времени. Можно убрать одно занятие или уточнить продление.</p>
+</div>
 </div>
 <div class="bill">
 <h3>Ваш праздник</h3><div id="rows"></div>
@@ -69,6 +82,7 @@
 <div class="label">Королёвка, 9Б · ТЦ «Звёздный»</div>
 <h2>Весь лофт для своих</h2>
 <p class="desc">На 110 м² поместятся и шумные игры, и семейное чаепитие. Пока дети осваивают горки и лабиринт, взрослые могут устроиться за своим столом.</p>
+<div class="albums"><button data-album="0">На празднике</button><button data-album="1">Внутри лофта</button></div>
 <div id="gallery"></div>
 <div class="info"><article><h3>Два стола</h3>До 14 детей за одним, до 14 взрослых за другим. На подготовку и сервировку дадим ещё 15 минут.</article><article><h3>Всё под рукой</h3>Уберите торт в холодильник, разогрейте пиццу в микроволновке. Есть чайник и питьевая вода.</article><article><h3>Для игр и танцев</h3>В игровой есть батут и домики. Музыкальное сопровождение уже входит в аренду.</article></div>
 </div></section>
@@ -80,7 +94,8 @@
 <blockquote>«Спасибо огромное за чудесное проведение праздника, аниматор порадовала деток, все были в восторге»<cite>Ирина · 01.07.2024</cite></blockquote>
 </div>
 <a class="textlink" href="https://vk.ru/reviews-176824670" target="_blank" rel="noopener">Все 9 отзывов в ВК ↗</a>
-<div class="faq"><h2>Перед визитом</h2>
+<div class="faq"><div class="questions"><h2>Перед визитом</h2>
+<figure><img src="img/delight.webp" alt="Девочка ловит мыльные пузыри" loading="lazy"><figcaption>Скоро праздник!</figcaption><img src="star.svg" alt="" class="seal"></figure></div>
 <details><summary>Можно арендовать зал на час или продлить праздник?</summary><p>Час аренды стоит 2 000 ₽ в будни и 2 500 ₽ в выходные. Дополнительный час к трёхчасовой аренде стоит 1 200 ₽ в будни и 1 400 ₽ в выходные. Свободное время и тариф на пятницу уточните у администратора.</p></details>
 <details><summary>Можно просто прийти поиграть?</summary><p>Да, когда зал свободен. Перед поездкой позвоните нам. Полчаса стоят 200 ₽, час 300 ₽, два часа 500 ₽, три часа 600 ₽. Для братьев и сестёр, а также многодетных семей действует скидка 20% на посещение.</p></details>
 <details><summary>Как выбрать героя?</summary><p>Загляните в <a href="https://vk.ru/album-176824670_281146758" target="_blank" rel="noopener">альбом с персонажами</a>. В калькуляторе добавьте аниматора и напишите, кого хочет увидеть ребёнок. Участие героя нужно подтвердить на вашу дату.</p></details>
@@ -91,17 +106,18 @@
 <div><div class="logo"><img src="star.svg" alt="">Хэппи</div>
 <h2>Ждём вас в гости!</h2><p>Смоленск, Королёвка, 9Б<br>ТЦ «Звёздный» · Есть парковка</p>
 <a class="textlink" target="_blank" rel="noopener" href="https://2gis.ru/smolensk/firm/70000001039467370">Открыть в 2ГИС ↗</a></div>
-<div class="contact"><a href="tel:+79303036670">+7 930 303-66-70</a><a class="textlink" href="https://vk.ru/happyhouse67" target="_blank" rel="noopener">Сообщество ВКонтакте ↗</a>
+<div class="contact"><svg class="ticketStar" aria-hidden="true"><use href="#burst"/></svg><span class="label">Связаться с лофтом</span><a href="tel:+79303036670">+7 930 303-66-70</a><a class="textlink" href="https://vk.ru/happyhouse67" target="_blank" rel="noopener">Сообщество ВКонтакте ↗</a>
 <a class="button" href="#calc">Рассчитать праздник ↑</a></div>
 </div></footer>
-<dialog id="zoom" aria-label="Фото лофта"><button class="close" aria-label="Закрыть фото">×</button><img alt=""></dialog>
+<dialog id="zoom" aria-label="Фотографии Хэппи"><button class="close" aria-label="Закрыть фото">×</button><img alt="">
+<div class="lightbar"><button id="prev" aria-label="Предыдущий кадр"><svg><use href="#arrow"/></svg></button><div aria-live="polite"><b id="photoTitle"></b><small id="photoCount"></small></div><button id="next" aria-label="Следующий кадр"><svg><use href="#arrow"/></svg></button></div></dialog>
 <dialog id="order" aria-labelledby="title"><button class="close" aria-label="Закрыть">×</button>
 <h3 id="title">Уточнить дату</h3>
 <form id="lead">
 <div id="choice"></div><strong id="amount"></strong><p class="notice">Демо-форма. Заявка придёт только разработчику Леонтию. Для брони свяжитесь с лофтом напрямую.</p>
 <label>Имя<input name="name" required autocomplete="given-name" maxlength="60" placeholder="Как к вам обращаться?"></label>
 <label>Телефон<input type="tel" name="phone" autocomplete="tel" placeholder="+7 900 000-00-00" required maxlength="20"></label>
-<label>Пожелания<textarea name="comment" rows="2" maxlength="500" placeholder="Время, возраст детей, любимый герой"></textarea></label>
+<label>Пожелания<textarea name="comment" rows="2" maxlength="500" placeholder="Возраст детей, пожелания к программе"></textarea></label>
 <input type="hidden" name="website">
 <div id="error" role="alert" hidden>Не удалось отправить. Попробуйте ещё раз или свяжитесь с лофтом по телефону или через ВК.</div>
 <button type="submit" class="button">Отправить тестовую заявку</button>
