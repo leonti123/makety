@@ -206,6 +206,7 @@ $('#request').onclick=()=>{
 }
 nameField.oninput=()=>nameField.setCustomValidity('')
 phone.oninput=()=>phone.setCustomValidity('')
+const rejectedText=$('#error').textContent
 let pending=false
 $('#order').addEventListener('cancel',e=>{if(pending)e.preventDefault()})
 form.onsubmit=async e=>{
@@ -218,10 +219,19 @@ form.onsubmit=async e=>{
  send.textContent='Отправляем…'
  try{
   const res=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:AbortSignal.timeout(25000)})
-  if(!res.ok||!(await res.json()).ok)throw Error('delivery')
+  if(!res.ok)throw Error('http')
+  const result=await res.json()
+  if(result?.ok!==true){
+   $('#error').textContent=rejectedText
+   $('#error').hidden=false
+   return
+  }
   form.hidden=true;$('#thanks').hidden=false;$('#title').textContent='Заявка отправлена'
   form.elements.comment.value=nameField.value=phone.value=''
- }catch{$('#error').hidden=false}
+ }catch{
+  $('#error').textContent='Ответ не получен. Заявка могла дойти. Чтобы избежать дубля, уточните у Леонтия, получил ли он её. Введённые данные сохранены в форме.'
+  $('#error').hidden=false
+ }
  finally{pending=false;send.disabled=$('#order .close').disabled=false;send.textContent='Отправить тестовую заявку'}
 }
 $('#order').onclose=()=>{form.hidden=false;$('#error').hidden=$('#thanks').hidden=true;$('#title').textContent='Уточнить дату'}
