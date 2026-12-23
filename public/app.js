@@ -72,7 +72,8 @@ async function refresh(){
   }catch(e){failure(e);return false}
 }
 async function unlock(){
-  if(!await refresh()) return;
+  if(!await refresh()){if(!by('login').hidden)by('msg').textContent='';return}
+  try{card=await api('card');paint()}catch(e){failure(e);return}
   by('login').hidden=true;by('inside').hidden=false;tab(false);resetEditor();
 }
 async function openMaster(){
@@ -80,7 +81,7 @@ async function openMaster(){
   if(!by('panel').open)by('panel').showModal();
   by('msg').textContent='';
   by('inside').hidden=by('login').hidden=true;
-  if(!card)return;
+  if(!card){by('msg').textContent='Карточка ещё загружается.';return}
   await unlock();
 }
 by('close').onclick=()=>by('panel').close();
@@ -96,7 +97,7 @@ by('out').onclick=async()=>{try{await api('logout',{});lock();by('panel').close(
 by('file').onchange=()=>{
   const f=by('file').files[0];if(!f)return;
   by('msg').textContent='';
-  if(f.size>2800000){by('msg').textContent='Выбери фото до 2,8 МБ.';by('file').value='';return}
+  if(f.size>2800000){by('msg').textContent='Выбери фото до 2,8 МБ.';by('file').value='';pendingPhoto=undefined;by('preview').src=by('photo').src;return}
   if(previewURL)URL.revokeObjectURL(previewURL);
   pendingPhoto=f;by('preview').src=previewURL=URL.createObjectURL(f);
 };
