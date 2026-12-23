@@ -1,4 +1,57 @@
-// Предпросмотр по составу набора. Маски и блики строятся в браузере.
+// Координаты контуров на снимках из каталога и записи 3126.
+const studioPhotos=(()=>{
+ const sources={
+  six:[720,899],p39:[360,270],p2:[360,480],p90:[360,480],w41744:[360,480]
+ }
+ const clips={
+  blue:['six',187,443,140,164,'M248 602C174 577 167 456 251 445C338 440 356 554 257 600L251 603Z'],
+  gold:['six',174,77,141,196,'M244 270Q231 268 215 247C129 145 197 50 267 86C316 110 341 202 262 261L247 272Z'],
+  clear:['p90',90,114,115,137,'M150 251C111 247 83 196 94 156Q106 112 149 116C216 116 224 207 162 248Z'],
+  heart:['p2',87,23,165,161,'M166 37C78 -5 54 62 146 164L170 183Q231 138 247 78C269 11 207 19 166 37Z'],
+  star:['p39',266,11,89,82,'M267 40Q269 35 294 34L316 12Q321 10 324 25L333 37L354 43Q354 48 335 59L328 92L304 78L279 88L283 61Z'],
+  silver:['w41744',101,208,87,107,'M136 314C82 286 96 217 138 212C188 202 216 280 137 314Z'],
+  white:['p39',250,81,56,70,'M276 147C246 134 247 83 274 84C302 81 313 126 276 147Z'],
+  six:['six',368,134,313,487,document.querySelector('#outline path:last-child').getAttribute('d')]
+ }
+ const images={},cache=new Map()
+ let ready
+ function load(){
+  return ready??=Promise.allSettled(Object.keys(sources).map(key=>{
+   const img=images[key]=new Image()
+   img.src='img/'+key+'.webp'
+   return img.decode()
+  })).catch(()=>{})
+ }
+ function get(name,filter='none'){
+  const key=name+filter
+  if(cache.has(key))return cache.get(key)
+  const [src,x,y,w,h,d]=clips[name],img=images[src]
+  if(!img?.naturalWidth)return null
+  const tile=document.createElement('canvas'),ctx=tile.getContext('2d')
+  tile.width=w*2;tile.height=h*2
+  ctx.scale(2,2);ctx.translate(-x,-y);ctx.clip(new Path2D(d),'evenodd')
+  ctx.filter=filter;ctx.drawImage(img,0,0,...sources[src])
+  cache.set(key,tile)
+  return tile
+ }
+ return {get,load}
+})()
+const palettes=[
+ ['Синий и золото','blue','gold'],
+ ['Пудровый и серебро','pink','silver'],
+ ['Мята и золото','mint','gold'],
+ ['Сирень и серебро','lilac','silver'],
+ ['Алый и золото','red','gold']
+]
+function photoBall(ctx,key,x,y,width,angle=0){
+ const tint={pink:'hue-rotate(110deg) brightness(1.7) saturate(.72)',mint:'hue-rotate(-59deg) brightness(1.55)',lilac:'hue-rotate(52deg) brightness(1.6) saturate(.8)',red:'hue-rotate(133deg) brightness(1.15) saturate(1.9)'}
+ const tile=tint[key]?studioPhotos.get('blue',tint[key]):studioPhotos.get(...key.split('|'))
+ if(!tile)return
+ const h=width*tile.height/tile.width
+ ctx.save();ctx.translate(x,y);ctx.rotate(angle)
+ ctx.shadowColor='#172b5340';ctx.shadowBlur=width*.14;ctx.shadowOffsetY=width*.06
+ ctx.drawImage(tile,-width/2,-h/2,width,h);ctx.restore()
+}
 const arrangement=(()=>{
  const contours=[
  'M50 20C7 20 9 135 50 135C91 135 93 20 50 20',
@@ -48,63 +101,44 @@ const arrangement=(()=>{
  if(cache.size>35)cache.delete(cache.keys().next().value)
  cache.set(key,ctx.canvas);return ctx.canvas
  }
- function ball(ctx,k,tone,idx){
- const latex=new Path2D('M0 50C-12 44-39 27-39-5C-39-61 39-61 39-5C39 27 12 44 0 50Z')
- ctx.save()
- if(k===3||k===4){
- ctx.drawImage(foil(k===3?'heart':'star',k===3?tone:'#e7b358'),-51,-74,102,146)
- }else{
- const grad=ctx.createRadialGradient(-13,-21,2,-1,-5,51)
- let palette=k===2?['#ffffffbf','#faffff60','#bde3ee5e','#6d839480','#ffffffcc']:k===1?['#fffefa','#fff0ad','#b7721d','#78422e','#ffd069','#936136']:['#fff',tone,tone,'#1b3166',tone]
- palette.forEach((v,i)=>grad.addColorStop(([0,.26,.59,.78,.9,1])[i]||0,v))
- ctx.fillStyle=grad;ctx.fill(latex)
- ctx.clip(latex)
- if(k===2){
- for(let j=0;j<45;j++){ctx.fillStyle=['#ffffff','#efba4b','#956114','#ffec7f'][j%4];ctx.beginPath();ctx.ellipse(39*Math.sin(12.54*j*j),38*Math.cos(11.9*j),2.7,1.8,j,0,7);ctx.fill()}
- }
- const light=ctx.createLinearGradient(-40,0,39,0)
- ;['#fff8','#fff0','#fff0','#ffffff18','#ffffff80','#fff1'].forEach((v,i)=>light.addColorStop([0,.12,.58,.84,.91,1][i],v))
- ctx.fillStyle=light;ctx.fill(latex)
- ctx.fillStyle='#fffd';ctx.beginPath();ctx.ellipse(-16,-28,9,4,-.54,0,7);ctx.fill()
- ctx.fillStyle='#fffa';ctx.beginPath();ctx.ellipse(21,-26,3,6,-.54,0,7);ctx.fill()
- }
- ctx.restore()
- ctx.fillStyle=k===1?'#af7930':tone;ctx.fill(new Path2D('M0 47L-3 54H4Z'))
- }
- return function(canvas,num,c,counts){
- const ctx=canvas.getContext('2d'),tone=colors[c],items=[]
- const total=counts.reduce((s,n)=>s+n,0),n=Math.min(24,total)
- let rest=counts.slice()
- while(items.length<n)for(const k of [0,1,2,3,4])if(rest[k]>0&&items.length<n){items.push(k);rest[k]--}
- const slots=[]
- const columns=Math.max(1,Math.ceil(Math.sqrt(n*.88)))
- for(let row=0;slots.length<n;row++){
- const cols=Math.min(columns,n-slots.length)
- for(let j=0;j<cols;j++)slots.push({row,x:j-(cols-1)/2+(row%2?.13:-.13)})
- }
- const scale=Math.min(1.33,201/(columns*56+46),226/(Math.ceil(n/columns)*56+48))
- const anchor=n?107:0
- const pos=slots.map(({x,row},i)=>({x:anchor+x*56*scale,y:130+(row-(Math.ceil(n/columns)-1)/2)*56*scale+Math.sin(i*1.6)*11*scale,k:items[i]}))
- ctx.clearRect(0,0,canvas.width,canvas.height);ctx.save();ctx.scale(canvas.width/450,canvas.height/300)
- ctx.lineWidth=1.1;ctx.strokeStyle='#7d8498'
- const string=(x,y,b,del)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo((b+x)/2+del,250,b,282);ctx.stroke()}
- for(const [j,obj] of pos.entries())string(obj.x,obj.y+20*scale,anchor,(j%3-1)*11)
- const center=n?328:225,ds=Math.min(n?1.13:1.28,(n?212:345)/(num.length*103))
- for(let i=0;i<num.length;i++){
- const x=center+((i-(num.length-1)/2)*103*ds),y=135+(i%2)*6
- string(x,y+66*ds,x-7,5)
- ctx.save();ctx.translate(x,y);ctx.rotate(i%2?.05:-.04)
- ctx.shadowOffsetY=7;ctx.shadowBlur=15;ctx.shadowColor='#20588e38'
- ctx.drawImage(foil(num[i],tone),-64*ds,-92*ds,128*ds,184*ds)
- ctx.restore()
- }
- for(let i=0;i<n;i++){
- let {x,y,k}=pos[i];ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.rotate((x-100)*.003)
- ctx.shadowBlur=8;ctx.shadowOffsetY=4;ctx.shadowColor='#0c296c38';ball(ctx,k,tone,i);ctx.restore()
- }
- if(n){
- ctx.fillStyle='#e2ac3d';ctx.beginPath();ctx.ellipse(anchor,282,9,4,0,0,7);ctx.fill()
- }
- ctx.restore()
+ return function arrangement(canvas,num,c,counts,palette=0){
+  const revision=canvas.revision=(canvas.revision||0)+1
+  studioPhotos.load().then(()=>{
+   if(revision!==canvas.revision)return
+   const ctx=canvas.getContext('2d'),tone=colors[c],items=[]
+   const total=counts.reduce((s,n)=>s+n,0),n=Math.min(24,total)
+   let rest=counts.slice()
+   while(items.length<n)for(const k of [3,0,1,2,4])if(rest[k]>0&&items.length<n){items.push(k);rest[k]--}
+   const [,base,metal]=palettes[palette]
+   const anchor=num?126:225,cols=Math.ceil(Math.sqrt(n*.82)),rows=Math.ceil(n/cols)
+   const size=Math.min(112,(num?188:268)/(1+Math.max(0,cols-1)*.71),218/(1.33+(rows-1)*.69))
+   const pos=[]
+   let latex=0
+   items.forEach((k,i)=>{
+    const row=Math.floor(i/cols),count=Math.min(n-row*cols,cols)
+    const dx=i%cols-(count-1)/2+(count>1?(row%2?.09:-.09):0)
+    const x=anchor+dx*size*.71,y=122+size*((row-(rows-1)/2)*.69+Math.sin(i*2.7)*.09)
+    const heart=['hue-rotate(63deg) brightness(1.65)','brightness(1.55) saturate(.68)','hue-rotate(63deg) brightness(1.65)','hue-rotate(-59deg) brightness(1.6)','hue-rotate(16deg)'][palette]
+    const key=k===0?(latex++%3===1?'white':base):[null,metal,'clear','heart|'+heart,metal==='silver'?'star|grayscale(1) brightness(1.27)':'star'][k]
+    pos.push({x,y,key,width:size*(k>2?1.13:k===1?.9:1)})
+   })
+   ctx.clearRect(0,0,canvas.width,canvas.height);ctx.save();ctx.scale(canvas.width/450,canvas.height/300)
+   ctx.lineWidth=.85;ctx.strokeStyle='#987047b3'
+   const string=(x,y,b,del)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo((b+x)/2+del,250,b,282);ctx.stroke()}
+   for(const [j,obj] of pos.entries())string(obj.x,obj.y+size*.33,anchor,(j%3-1)*11)
+   const center=n?336:225,ds=Math.min(n?1.13:1.28,(n?212:345)/(num.length*103))
+   for(let i=0;i<num.length;i++){
+    const x=center+((i-(num.length-1)/2)*103*ds),y=135+(i%2)*6
+    string(x,y+66*ds,x-7,5)
+    ctx.save();ctx.translate(x,y);ctx.rotate(i%2?.05:-.04)
+    ctx.shadowOffsetY=7;ctx.shadowBlur=15;ctx.shadowColor='#20588e38'
+    if(num[i]==='6'&&c===0)photoBall(ctx,'six',0,0,108*ds)
+    else ctx.drawImage(foil(num[i],tone),-64*ds,-92*ds,128*ds,184*ds)
+    ctx.restore()
+   }
+   for(const {x,y,key,width} of pos)photoBall(ctx,key,x,y,width,(x-anchor)*.004)
+   if(n){ctx.fillStyle='#be872e';ctx.beginPath();ctx.ellipse(anchor,282,7,4,0,0,7);ctx.fill()}
+   ctx.restore()
+  })
  }
 })()
