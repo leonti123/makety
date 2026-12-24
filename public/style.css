@@ -1,4 +1,4 @@
-@font-face{font-family:Os;src:url(fonts/oswald.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Os;src:url(fonts/oswald.woff2);font-weight:700;font-display:swap}
 @font-face{font-family:G;src:url(fonts/golos-400-700-latin.woff2);font-weight:400 700;font-display:swap}
 @font-face{font-family:G;src:url(fonts/golos-400-700-cyrillic.woff2);font-weight:400 700;unicode-range:U+400-52F,U+20BD;font-display:swap}
 @font-face{font-family:C;src:url(fonts/caveat-700-latin.woff2);font-weight:700;font-display:swap}
