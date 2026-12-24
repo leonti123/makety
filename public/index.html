@@ -9,8 +9,8 @@
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="img/8849290.webp" as="image">
 <link rel="preload" href="fonts/Brygada1918-n-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="main.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="main.css?v=2">
+<script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -22,7 +22,7 @@
 </defs></svg>
 <header><div class="wrap row">
 <a href="#top" class="brand"><img src="mark.svg" width="60" height="56" alt="">bond.tort</a>
-<nav id="links"><a href="#shop">Каталог</a><a href="#story">Обо мне</a><a href="#info">Доставка</a><a href="#contacts">Контакты</a></nav>
+<nav id="links"><a href="#shop">Каталог</a><a href="#assortment">Корпусные</a><a href="#story">Обо мне</a><a href="#info">Доставка</a><a href="#contacts">Контакты</a></nav>
 <a class="phone" href="tel:+79964281973">+7 996 428-19-73</a>
 <a class="vk" aria-label="Бонд Торт ВКонтакте" href="https://vk.ru/bond.tort" target="_blank" rel="noopener"><svg><use href="#vkicon"/></svg></a>
 <button id="burger" aria-controls="links" aria-expanded="false" aria-label="Меню"><span></span></button>
@@ -48,8 +48,21 @@
 </div>
 </section>
 <section class="wrap section" id="shop">
-<div class="shophead"><h2>Витрина <svg><use href="#heart"/></svg></h2><p>Бенто от 2 000 ₽ можно забрать сегодня.<br> Уточню, какие вкусы остались к вашему времени.</p></div>
-<div id="filters"></div><div id="grid"></div><button id="more" class="outline">Показать ещё</button>
+<div class="shophead"><h2>Витрина <svg><use href="#heart"/></svg></h2><p>Бенто со своей надписью от 2 000 ₽.<br> Подтвержу начинку и время выдачи перед заказом.</p></div>
+<div class="filterBar"><div id="filters" role="group" aria-label="Категории десертов"></div><label class="others"><span>Ещё</span><select aria-label="Другие категории" id="otherSelect"><option value="">Ещё</option></select></label></div><div id="grid"></div><button id="more" class="outline">Показать ещё</button>
+</section>
+<section id="assortment" aria-labelledby="frTitle">
+<div class="wrap assortment">
+<div class="frPhoto"><img src="img/fruits.webp" alt="В коробке цветные десерты в форме малины, кофейного зерна и банана"><svg><use href="#heart"/></svg></div>
+<div class="frPanel">
+<h2 id="frTitle">Корпусные десерты</h2>
+<div class="frIntro"><p>Шесть протеиновых вкусов</p><button id="macros" aria-pressed="false">Показать БЖУ</button></div>
+<div id="flavors"></div>
+<p class="frNote">КБЖУ указаны за один десерт. Две половинки банана считаются за один.</p>
+<div id="basket"><output id="subtotal" aria-live="polite"></output><button class="primary" id="mix" disabled>К заявке <svg><use href="#next"/></svg></button></div>
+<h3>Готовые наборы</h3>
+<div id="bundles"><button data-bundle="0">6 шт. · все вкусы<strong>2 990 ₽ <svg><use href="#next"/></svg></strong></button><button data-bundle="1">12 шт. · микс<strong>5 790 ₽ <svg><use href="#next"/></svg></strong></button></div>
+</div></div>
 </section>
 <section id="story"><div class="wrap story">
 <div class="portrait"><img src="img/marina.webp" alt="Марина Бондаренко держит капкейк с клубникой"><svg><use href="#heart"/></svg></div>
