@@ -21,17 +21,17 @@ function gestures(el,fn){
  el.querySelector('.next').onclick=()=>fn(1)
 }
 const slides=[
- [0,'Мойка у окна',43,29,73,2],
- [1,'Подсветка острова',24,60,44,1],
- [2,'Мягкая ниша',58,39,54,0],
- [5,'Открытые полки',22,33,53,2]
+ [0,'Столешница у окна',34,42,50,7,1287,[['Фасады',4],['Столешница',7],['Мойка',2]]],
+ [1,'Подсветка острова',22,62,47,1,1336,[['Остров',1],['Ящики',2],['Мойка',4]]],
+ [2,'Мягкая ниша',54,41,54,0,1292,[['Сиденье',0],['Шкаф',1]]],
+ [5,'Открытые полки',26,44,53,2,1375,[['Ящики',1],['Полки',2],['Подсветка',3]]]
 ]
 let active=0, project=0, shot=0
 function nextSlide(step){
  active=(active+step+slides.length)%slides.length
- stage.classList.toggle("changed",active!==0)
- const [id,feature,x,y,pos]=slides[active],item=projects[id]
- $('#mainPhoto').src=photo(item.pics[0])
+ stage.classList.toggle('changed',active!==0)
+ const [id,feature,x,y,pos,detail,cover,samples]=slides[active],item=projects[id]
+ $('#mainPhoto').src=photo(cover)
  $('#mainPhoto').alt=item.title
  $('#mainPhoto').style.objectPosition='50% '+pos+'%'
  $('#number').textContent='0'+(active+1)
@@ -41,30 +41,54 @@ function nextSlide(step){
  $('#detail').style.top=y+'%'
  $('#detail b').textContent=feature
  $('#detail').setAttribute('aria-label','Посмотреть деталь — '+feature)
+ $('.samples').replaceChildren()
+ for(const [name,index] of samples){
+  const button=document.createElement('button')
+  button.innerHTML='<img alt="" src="'+photo(item.pics[index])+'"><span>'+name+'</span>'
+  button.onclick=()=>showProject(id,index)
+  $('.samples').append(button)
+ }
 }
+nextSlide(0)
 gestures(stage,nextSlide)
 $('#projectTitle').onclick=()=>showProject(slides[active][0])
 $('#detail').onclick=()=>showProject(slides[active][0],slides[active][5])
 $('#mainPhoto').onclick=$('#projectTitle').onclick
-let limit=6,current='Все'
+let limit=5,current='Все'
+const interiors={1:2,4:1,5:1,6:1,7:1,9:1,10:2,11:3,12:1,19:2}
+const features=['Столешница вместо подоконника','Камень и золотистая мойка','Фасады Egger','Стеклянная витрина и акрил','Зеркала в полный рост','Компакт-плита Eterno','Выдвижные секции для обуви','Тумба под ТВ и шкафы','Стол во всю ширину окна','Встроенная техника и профиль Gola','Хозяйственная секция внутри','Столешница под мрамор','Скрытые коммуникации','Встроенное освещение','Фрезеровка «Волна»','Белый МДФ и декор Egger','Встроенный холодильник','Фасады Eterno','Столешница 38 мм','Фартук под камень']
 function gallery(){
  const list=projects.filter(p=>current==='Все'||current===p.room)
- $('#gallery').innerHTML=list.slice(0,limit).map(p=>'<button class="tile" data-id="'+projects.indexOf(p)+'"><span><img src="'+photo(p.pics[0])+'" alt=""><small>'+p.room+'</small></span><span class="cardLabel">'+p.title+arrow+'</span></button>').join('')
+ const shown=list.slice(0,limit)
+ $('#gallery').innerHTML=shown.map((p,j)=>{
+  const id=projects.indexOf(p),inside=interiors[id]
+  const wide=j%5<2&&shown.length-j+j%5!==3
+  const alternate=inside?'<button type="button" class="inside" aria-pressed="false" aria-label="Заглянуть внутрь — '+p.title+'"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM12 5v14M9 10v4m6-4v4"/></svg><span>Заглянуть внутрь</span></button>':''
+  return '<article class="work '+(wide?'wide':'')+'"><button class="tile" data-id="'+id+'"><span class="cover"><img src="'+photo(p.pics[0])+'" alt="">'+(wide&&!inside&&p.pics.length>1?'<img src="'+photo(p.pics[id===0?3:1])+'" alt="">':'')+'<small>'+p.pics.length+' фото</small></span><span class="cardLabel">'+p.title+arrow+'</span><span class="extra">'+features[id]+(prices[id]?'<b>'+rub(prices[id])+'</b>':'')+'</span></button>'+alternate+'</article>'
+ }).join('')
+ $$('.inside').forEach(button=>button.onclick=()=>{
+  const tile=button.previousElementSibling,id=Number(tile.dataset.id)
+  const pressed=button.getAttribute('aria-pressed')!=='true'
+  button.setAttribute('aria-pressed',pressed)
+  button.querySelector('span').textContent=pressed?'Вернуть общий вид':'Заглянуть внутрь'
+  tile.dataset.shot=pressed?interiors[id]:0
+  tile.querySelector('img').src=photo(projects[id].pics[+tile.dataset.shot])
+ })
  $('#more').hidden=list.length<=limit
- $('#more').textContent='Показать ещё '+Math.min(6,list.length-limit)
+ $('#more').textContent='Показать ещё '+Math.min(5,list.length-limit)+' ↓'
  $$('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===current))
 }
 for(const room of ['Все',...rooms]){
  let b=document.createElement('button')
  b.textContent=room
- b.onclick=()=>{current=room;limit=6;gallery()}
+ b.onclick=()=>{current=room;limit=5;gallery()}
  $('#filters').append(b)
 }
-$('#more').onclick=()=>{let n=limit;limit+=6;gallery();$$('.tile')[n]?.focus({preventScroll:true});$$('.tile')[n]?.scrollIntoView({block:'start'})}
+$('#more').onclick=()=>{let n=limit;limit+=5;gallery();$$('.tile')[n]?.focus({preventScroll:true});$$('.tile')[n]?.scrollIntoView({block:'start'})}
 gallery()
 document.addEventListener('click',e=>{
  const button=e.target.closest('[data-id]')
- if(button)showProject(+button.dataset.id)
+ if(button)showProject(+button.dataset.id,Number(button.dataset.shot||0))
 })
 function changePhoto(delta){
  const item=projects[project],pics=item.pics
@@ -109,31 +133,73 @@ for(const modal of [lead,card]){
   if(e.target===modal&&(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom))modal.close()
  }
 }
-let layout=''
+let layout='', offset=0, dragging=null, travel=0
 const params=[['Ширина кухни',360,160,1000],['Глубина гарнитура',60,30,120],['Ширина острова',90,40,200]]
 $('#dimensions').innerHTML=params.map(([name,value,min,max])=>'<label>'+name+'<input type="number" inputmode="numeric" min="'+min+'" max="'+max+'" required value="'+value+'"> см</label>').join('')
+const slider=$('#shift'),map=$('#map'),center=$('#center')
+const cm=n=>n.toLocaleString('ru')+' см'
 function draw(){
  const inputs=$$('#dimensions input'), bad=inputs.findIndex(el=>!el.validity.valid)
- let [width,depth,island]=inputs.map(el=>el.valueAsNumber),gap=(width-depth-island)/2
- const msg=$('#result'),plan=$('#map')
- layout='';$('#withPlan').disabled=true
- if(bad!==-1||gap<=0){
-  plan.hidden=true;plan.style.display='none'
+ let [width,depth,island]=inputs.map(el=>el.valueAsNumber)
+ const space=width-depth-island
+ const msg=$('#result'),invalid=bad!==-1||space<=0
+ layout='';$('#withPlan').disabled=invalid
+ map.style.display=invalid?'none':'block'
+ $('#move').hidden=invalid;center.disabled=invalid
+ if(invalid){
   msg.textContent=bad!==-1?params[bad][0]+' — укажите от '+params[bad][2]+' до '+params[bad][3]+' см целым числом.':'Места для проходов нет. Уменьшите глубину гарнитура или ширину острова.'
   return
  }
- plan.style.display='block';plan.hidden=false
- const scale=456/width,d=depth*scale,g=gap*scale,w=island*scale,x=22+d+g
- const cm=n=>n.toLocaleString('ru')+' см'
- const dim=(a,b,y,n)=>'<path d="M'+a+' '+y+'H'+b+'m-5 -5 5 5-5 5M'+a+' '+y+'l5 -5m-5 5 5 5"/><text class="dim" x="'+(a+b)/2+'" y="'+(y-12)+'">'+cm(n)+'</text>'
- plan.innerHTML='<rect x="22" y="58" width="456" height="213"/><rect x="22" y="58" width="'+d+'" height="213" fill="#cdddbb"/><path d="M22 114h'+d+'M22 215h'+d+'"/><rect x="'+x+'" y="95" width="'+w+'" height="140" rx="3" fill="#dfc09a"/>'+dim(22,478,40,width)+
- '<text transform="translate('+(22+d/2+6)+' 165) rotate(-90)" style="font-size:'+Math.min(17,d*.76)+'px">Гарнитур</text><text transform="translate('+(x+w/2+6)+' 165) rotate(-90)">Остров</text>'+
- (g>76?dim(22+d,x,180,gap)+dim(x+w,478,180,gap):'')
- msg.textContent='Два прохода по '+cm(gap)
- layout='Ширина кухни '+cm(width)+', гарнитур '+cm(depth)+', остров '+cm(island)+', проходы по '+cm(gap)
- $('#withPlan').disabled=false
+ const half=space/2,max=Math.floor(half-.5)
+ offset=Math.min(max,Math.max(-max,offset))
+ slider.min=-max;slider.max=max;slider.value=offset
+ const left=half+offset,right=space-left
+ const scale=472/width,d=depth*scale,g=left*scale,w=island*scale,x=24+d+g
+ travel=scale
+ function dim(a,b,y,n){
+  if(b-a<74)return ''
+  return '<path d="M'+a+' '+y+'H'+b+'m-6 -4 5 4-5 4M'+a+' '+y+'l6 -4m-6 4 6 4" stroke="#37533e" stroke-width="1.5"/><text class="dim" x="'+(a+b)/2+'" y="'+(y-10)+'">'+cm(n)+'</text>'
+ }
+ const burners=[[.29,81],[.71,81],[.29,112],[.71,112]].map(([u,v])=>'<circle cx="'+(24+u*d)+'" cy="'+v+'" r="'+Math.max(1,Math.min(11,d*.16))+'"/>').join('')
+ map.innerHTML=`
+ <defs>
+ <pattern id="tile" width="57" height="57" patternUnits="userSpaceOnUse"><rect stroke="none" width="57" height="57" fill="#f3f1e7"/><path d="M0 57V0H57" stroke="#d7d6c9"/></pattern>
+ <pattern id="wood" width="23" height="134" patternUnits="userSpaceOnUse"><rect width="23" height="134" fill="#dabb93"/><path d="M1 0v134M5 0Q14 20 7 50T5 134M12 0C24 50 4 101 12 134M18 0Q10 51 18 98T18 134" stroke="#a98158" opacity=".29" fill="none" stroke-width=".8"/></pattern>
+ <filter id="shade" x="-60%" y="-25%" width="220%" height="155%"><feDropShadow dx="3" dy="6" stdDeviation="3" flood-opacity=".2"/></filter>
+ </defs>
+ <g stroke="none">
+ <rect x="22" y="58" width="476" height="235" fill="url(#tile)" stroke="#5b725c" stroke-width="4"/>
+ <rect x="24" y="60" width="${d}" height="231" fill="#b9c9ad" filter="url(#shade)"/>
+ <rect x="${24+d*.085}" y="66" width="${d*.83}" height="61" rx="3" fill="#334138"/>
+ <g stroke="#cdd7cb" stroke-width="1.2">${burners}</g>
+ <path d="M24 144h${d}M24 206h${d}" stroke="#859a79"/>
+ <rect x="${24+d*.15}" y="223" width="${d*.76}" height="55" rx="6" fill="#526457" stroke="#e8ece8" stroke-width="3"/>
+ <circle cx="${24+d*.53}" cy="250" r="3" fill="#bec3bd"/><path d="M${24+d*.1} 250h${d*.28}" stroke="#fff" stroke-width="4"/>
+ <g data-island="true" filter="url(#shade)">
+ <rect x="${x}" y="96" width="${w}" height="162" rx="5" fill="url(#wood)" stroke="#b48c68"/>
+ <g transform="translate(${x+w/2},123) scale(${Math.min(1,w/53)})"><circle r="20" fill="#ebe1c7" stroke="#fdf9ec" stroke-width="3"/><circle cx="-6" cy="-6" r="8" fill="#8bac55"/><circle cx="7" cy="0" r="8" fill="#d59743"/><circle cx="-4" cy="8" r="7" fill="#6a954b"/></g>
+ <g transform="translate(${x+w/2},179)"><circle r="${Math.min(19,w*.45)}" fill="#214335"/><path transform="scale(${Math.min(1,w/38)})" d="M-11 0h22m-6-5 6 5-6 5M-6-5l-5 5 5 5" fill="none" stroke="white" stroke-width="1.8"/></g>
+ <text x="${x+w/2}" y="231" style="font-size:${Math.min(16,w*.21)}px">Остров</text></g>
+ </g>${dim(24,496,43,width)}${dim(24+d,x,181,left)}${dim(x+w,496,181,right)}`
+ const result=left===right?'Два прохода по '+cm(left):'У гарнитура '+cm(left)+' · у стены '+cm(right)
+ msg.textContent=result;slider.setAttribute('aria-valuetext',result)
+ layout='Ширина кухни '+cm(width)+', гарнитур '+cm(depth)+', остров '+cm(island)+', '+(left===right?'проходы по '+cm(left):result)
 }
-$('#dimensions').oninput=draw;draw()
+$('#dimensions').oninput=()=>{offset=0;draw()}
+slider.oninput=()=>{offset=Number(slider.value);draw()}
+center.onclick=()=>{offset=0;draw()}
+map.onpointerdown=e=>{
+ if(!e.target.closest('[data-island]'))return
+ dragging={start:e.clientX,offset,id:e.pointerId}
+ map.setPointerCapture(e.pointerId)
+}
+map.onpointermove=e=>{
+ if(!dragging||e.pointerId!==dragging.id)return
+ offset=dragging.offset+Math.round((e.clientX-dragging.start)*520/map.getBoundingClientRect().width/travel)
+ draw()
+}
+map.onlostpointercapture=map.onpointercancel=map.onpointerup=()=>{dragging=null}
+draw()
 const types=['Кухня','Шкаф','Прихожая','Гостиная','Детская','Гардеробная','Спальня','Ванная','Кабинет','Другая мебель']
 types.forEach(t=>fields.namedItem('item').add(new Option(t,t)))
 let selection='',busy=false
@@ -208,9 +274,36 @@ examples.forEach(([title,list],i)=>{
  detail.open=i===0
  list.forEach(([name,price,target])=>{
   const button=document.createElement('button')
-  button.innerHTML='<span>'+name+'</span><b>'+rub(price)+'</b>'
+  button.innerHTML=(typeof target==='number'?'<img alt="" width="54" height="54" loading="lazy" src="'+photo(projects[target].pics[0])+'">':'')+'<span>'+name+'</span><b>'+rub(price)+'</b>'
   button.onclick=()=>typeof target==='number'?showProject(target):order(null,'Расчёт стоимости',name+' · '+rub(price),target||['Кухня','Шкаф','Ванная'][i])
   detail.append(button)
  })
  $('#examples').append(detail)
 })
+const stories=[
+ ['Долго искала где заказать гарнитур, но постоянно возвращалась сюда и ни капли не пожалела. Здесь работают настоящие профессионалы своего дела. От макета до установки.','Галина Митрухина','Кухня · ВКонтакте, 17 января 2025'],
+ ['Заказывала шкафы в детскую. Ожидание совпало с реальностью. Отличное исполнение. Очень внимательный и аккуратный мастер-сборщик, он действительно любит то, чем занимается.','Анна Русакова','Шкафы · 2ГИС, 29 октября 2023'],
+ ['При изготовлении гардеробной были учтены все пожелания, даны рекомендации, огромный выбор материалов, точны в сроках, аккуратны при установке, вежливы.','Заказчик гардеробной','Из обсуждения ВКонтакте'],
+ ['Помогли с дизайном, на замеры привезли все образцы материалов для наглядности. Выполнили работу в лучшем виде! После завершения установки убрали за собой мусор, пропылесосили.','Заказчик детской','Детская комната · 2ГИС, 19 октября 2023'],
+ ['Заказывали ранее в «Искусство мебели» всю мебель для новой квартиры. Поэтому не было ни малейших сомнений, куда обратиться за мебелью в баню.','Zohan Z','Мебель для бани · 2ГИС, 29 октября 2023']
+]
+let story=0
+function moveStory(delta){
+ story=(story+stories.length+delta)%stories.length
+ const [text,person,source]=stories[story]
+ $('#quote').textContent=text
+ $('#person').textContent=person
+ const byline=document.createElement('span')
+ byline.textContent=source;$('#person').append(byline)
+ $('#origin').href=story?'https://vk.ru/topic-210994986_48358588':'https://vk.ru/reviews-210994986'
+ $('#origin').textContent=story?'В обсуждении ВК ↗':'Оригинал в ВК ↗'
+ $('#reviewCount').textContent=(story+1)+' / '+stories.length
+}
+gestures($('#stories'),moveStory);moveStory(0)
+const mobile=matchMedia('(max-width:740px)')
+function alignSamples(){
+ const holder=mobile.matches?$('.hero'):$('.intro')
+ holder.append($('.samples'))
+}
+alignSamples()
+mobile.addEventListener('change',alignSamples)

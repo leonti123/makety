@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#213e31">
 <title>Искусство мебели · Кухни и шкафы на заказ в Абакане</title>
 <link rel="icon" href="mark.svg">
-<link rel="stylesheet" href="style.css">
-<script defer src="projects.js"></script><script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="projects.js?v=2"></script><script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -32,11 +32,12 @@
 <div class="city"><svg><use href="#pin"/></svg>Абакан, ул. Арбан, 22</div>
 <h1>Кухни и шкафы<br>на заказ</h1>
 <p>Рассчитаем кухню в трёх вариантах.<br>Изготовим за 30 дней или быстрее.</p>
-<div class="actions"><button class="btn" data-order><svg><use href="#calc"/></svg>Рассчитать стоимость</button><a href="#projects">Наши работы <svg class="down"><use href="#arrow"/></svg></a></div>
+<div class="actions"><button class="btn" data-order><svg><use href="#calc"/></svg>Рассчитать стоимость</button><a href="#projects">Все проекты <svg class="down"><use href="#arrow"/></svg></a></div>
+<div class="samples" aria-label="Детали проекта"></div>
 </div>
 <div class="stage">
-<img id="mainPhoto" src="img/1282.webp" alt="Зелёные фасады и деревянная столешница с мойкой под окном" fetchpriority="high">
-<button id="detail" aria-label="Мойка у окна крупным планом"><span>+</span><b>Мойка у окна</b></button>
+<img id="mainPhoto" src="img/1287.webp" alt="Зелёные фасады и деревянная столешница с мойкой под окном" fetchpriority="high">
+<button id="detail" aria-label="Столешница у окна крупным планом"><span>+</span><b>Столешница у окна</b></button>
 <div class="caption"><div><div class="counter"><span id="number">01</span><i></i>04</div>
 <button id="projectTitle">Зелёная кухня у окна</button></div>
 <div class="arrows"><button aria-label="Предыдущий проект" class="prev"><svg><use href="#arrow"/></svg></button><button aria-label="Следующий проект" class="next"><svg><use href="#arrow"/></svg></button></div></div>
@@ -56,20 +57,22 @@
 <section id="plan"><div class="wrap block">
 <div class="planner">
 <div><h2>Поместится ли остров?</h2>
-<p>Введите ширину кухни от стены до стены. Поставим остров по центру свободного места и покажем ширину обоих проходов.</p>
+<p>Укажите размеры кухни и передвиньте остров на плане. Сравните, сколько места останется у гарнитура и у стены.</p>
 <div id="dimensions"></div>
-<p class="small">Размеры на схеме примерные. На замере дизайнер проверит, как откроются дверцы и хватит ли места для техники.</p>
+<p class="small">Схема учитывает ширину комнаты. На замере проверим длину острова, открывание дверец и место для техники.</p>
 </div>
 <div class="scheme">
-<svg id="map" role="img" aria-label="Вид кухни сверху" viewBox="0 0 500 285"></svg>
+<div class="planTools"><span>Вид сверху</span><button id="center" type="button">По центру</button></div>
+<svg id="map" role="img" aria-label="Вид кухни сверху" viewBox="0 0 520 310"></svg>
+<div id="move"><label for="shift">Положение острова</label><input id="shift" type="range" min="0" max="200" value="100" aria-label="Положение острова"></div>
 <p id="result" aria-live="polite"></p>
 <button class="btn" id="withPlan">Обсудить планировку <svg><use href="#arrow"/></svg></button>
 </div>
 </div>
 <button class="example" data-id="1"><img src="img/1336.webp" width="72" height="72" alt="">Посмотреть кухню с островом <svg><use href="#arrow"/></svg></button>
 </div></section>
-<section id="prices" class="wrap block duo"><div><h2>Примеры цен</h2><p>Стоимость отдельных проектов из каталога ВКонтакте. Для вашей мебели цена зависит от размеров, материалов и наполнения.</p><button class="btn dark" data-order>Узнать стоимость</button></div><div id="examples" class="faq"></div></section>
-<section id="info" class="wrap block duo"><div><h2>До заказа</h2><p>Обсудите проект в салоне или договоритесь о бесплатном выезде дизайнера.</p><button class="btn dark" id="visit">Пригласить дизайнера</button></div>
+<section id="prices" class="wrap block duo"><div class="priceIntro"><h2>Примеры цен</h2><p>Цены готовых проектов из каталога ВКонтакте. Для вашего заказа учтём размеры, материалы и наполнение.</p><button class="pricePhoto" data-id="13"><img src="img/1305.webp" alt=""><span>Кухня со стеклянными антресолями<b>780 000 ₽ ↗</b></span></button><button class="btn dark" data-order>Узнать стоимость</button></div><div id="examples" class="faq"></div></section>
+<section id="info" class="wrap block duo"><div><h2>Вопросы о заказе</h2><p>Обсудите проект в салоне или договоритесь о бесплатном выезде дизайнера.</p><button class="btn dark" id="visit">Пригласить дизайнера</button></div>
 <div class="faq">
 <details open><summary>Как узнать стоимость?</summary>Выберите похожий проект и оставьте заявку. Если знаете примерные размеры, укажите их в комментарии. Для кухни подготовим три варианта расчёта.</details>
 <details><summary>Можно ли заказать технику вместе с кухней?</summary>Да. Поможем подобрать встраиваемую технику и предусмотрим под неё место в проекте. Если техника уже куплена, сообщите модели и размеры.</details>
@@ -77,8 +80,15 @@
 <details><summary>Сколько времени займёт изготовление?</summary>Кухню изготовим за срок до 30 дней. Срок для шкафов, прихожих и другой мебели обсудим после выбора материалов и наполнения.</details>
 <details><summary>Какая гарантия на кухню?</summary>До 25 лет. Уточните у дизайнера условия и срок гарантии для выбранной комплектации.</details>
 </div></section>
-<section id="reviews" class="wrap block"><h2>Отзывы покупателей</h2><div class="quotes"><div class="rating"><strong>5,0</strong><span>★★★★★</span><a href="https://vk.ru/reviews-210994986" target="_blank" rel="noopener">2 отзыва ВКонтакте ↗</a></div>
-<blockquote>«Долго искала где заказать гарнитур, но постоянно возвращалась сюда и ни капли не пожалела. Здесь работают настоящие профессионалы своего дела. От макета до установки».<cite>Галина Митрухина · 17 января 2025</cite></blockquote></div></section>
+<section id="reviews"><div class="wrap block reviewBox">
+<div><h2>Отзывы покупателей</h2>
+<div class="rating"><strong>5,0</strong><span>★★★★★</span><a href="https://vk.ru/reviews-210994986" target="_blank" rel="noopener">2 оценки ВКонтакте ↗</a></div></div>
+<div id="stories">
+<blockquote aria-live="polite"><p id="quote"></p><cite id="person"></cite></blockquote>
+<div class="storyFoot"><a id="origin" target="_blank" rel="noopener"></a>
+<div class="arrows"><button aria-label="Предыдущий отзыв" class="prev"><svg><use href="#arrow"/></svg></button><span id="reviewCount"></span><button aria-label="Следующий отзыв" class="next"><svg><use href="#arrow"/></svg></button></div>
+</div></div>
+</div></section>
 <section id="contacts"><img src="img/1204.webp" alt="Вход в салон НИКА на улице Арбан, 22"><div><h2>Салон в Абакане</h2><p>ул. Арбан, 22 · Вывеска «НИКА»<br>Ежедневно с 10:00 до 18:00</p>
 <p>В салоне можно сравнить оттенки фасадов, выбрать столешницу и обсудить планировку с дизайнером.</p>
 <a class="tel" href="tel:+79831539999">+7 983 153-99-99</a>
