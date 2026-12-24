@@ -4,12 +4,14 @@
 <title>Вкусные букеты — съедобные букеты и боксы в Перми</title>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#212826">
 <link rel="icon" href="mark.svg">
-<link rel="preload" href="img/2511.webp" as="image"><link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<link rel="preload" href="img/2511.webp" as="image"><link rel="stylesheet" href="style.css?v=2">
+<script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
 <defs>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8a5.4 5.4 0 0 1 10-2.6A5.4 5.4 0 0 1 22 8c0 6-7 10-10 13Z"/></symbol>
+<symbol id="slash" viewBox="0 0 132 18"><path d="M1 14Q32 0 130 3L115 5l14 2Q52 8 7 17l11-6Z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8"/></symbol>
 <symbol id="phone" viewBox="0 0 24 24"><path d="M3 4Q6 1 8 4l2 4-2 2c1 3 3 5 6 6l2-2 5 2q2 3-2 5C11 22 1 12 3 4Z"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
@@ -46,37 +48,62 @@
 </div>
 <div class="strip"><div class="wrap"><svg><use href="#spark"/></svg><span>Сборка к точному времени</span><svg><use href="#spark"/></svg><span>Доставка по Перми</span><svg><use href="#spark"/></svg><span>Самовывоз в Закамске</span><svg><use href="#spark"/></svg></div></div>
 <section class="wrap section" id="catalog">
-<div class="heading"><h2>Выберите подарок</h2><label class="sorting"><select id="sort" aria-label="Сортировка"><option value="0">По умолчанию</option><option value="1">Сначала дешевле</option><option value="-1">Сначала дороже</option></select></label></div>
-<div id="filters"></div><div id="grid"></div>
+<div class="heading"><h2>Выберите <span>подарок<svg aria-hidden="true"><use href="#slash"/></svg></span></h2>
+<div class="tools"><button id="saved" aria-pressed="false"><svg aria-hidden="true"><use href="#heart"/></svg> Избранное <span>0</span></button><label class="sorting"><select id="sort" aria-label="Сортировка"><option value="0">По умолчанию</option><option value="1">Сначала дешевле</option><option value="-1">Сначала дороже</option></select></label></div></div>
+<div id="filters"></div>
+<div id="empty" hidden><h3>Здесь будут ваши подарки</h3><p>Нажмите на сердечко у понравившегося букета, чтобы вернуться к нему позже.</p><button class="btn dark" id="browse">К подаркам <svg><use href="#arrow"/></svg></button></div>
+<div id="grid"></div>
 <button class="btn outline" id="more"></button>
 </section>
 <section id="mix" class="wall">
-<div class="wrap builder"><div class="envelope"><img src="img/2685.webp" alt="Мужской конверт с чипсами, фисташками и колбасками"><span>Крутим колбасу<br>на раз-два!</span></div>
-<div class="buildText"><div class="script">Для реальных пацанов</div>
-<h2>Антизефирный<br>отдел</h2>
-<p>Однажды нас попросили собрать в конверт три любимые закуски мужа. Вот что получилось за 2 800 ₽. А что положим в ваш?</p>
-<div id="snacks"><label>Первый продукт<input maxlength="44" value="Чипсы в банке"></label><label>Второй продукт<input maxlength="44" value="Фисташки"></label><label>Третий продукт<input maxlength="44" value="Колбаски"></label></div>
-<p class="hint">Впишите свои варианты. Стоимость нового состава уточним перед сборкой.</p>
-<button class="btn" id="custom">Выбрать время <svg><use href="#arrow"/></svg></button>
+<div class="wrap builder">
+<div class="mixHead">
+<div class="script">Для реальных пацанов</div>
+<h2>Антизефирный<br><span>отдел<svg aria-hidden="true"><use href="#slash"/></svg></span></h2>
+<div class="recipes" role="group" aria-label="Примеры заказов">
+<button aria-pressed="true">Мужу</button><button aria-pressed="false">Маме</button><button aria-pressed="false">Тренеру</button>
+</div>
+</div>
+<div class="envelope">
+<div class="rays" aria-hidden="true"><i></i><i></i><i></i></div>
+<img id="sample" width="600" height="600" src="img/2685.webp" alt="Конверт с чипсами, фисташками и колбасками" loading="lazy">
+<span id="caption">Крутим колбасу<br>на раз-два!</span>
+</div>
+<div class="buildText">
+<p id="story" aria-live="polite"></p>
+<div class="recipeLine"><b>Три главных вкуса</b><button id="resetMix" hidden>Как на фото</button></div>
+<div id="snacks"><label><span>1</span><input aria-label="Первый продукт" maxlength="44" value="Чипсы в банке"></label><label><span>2</span><input aria-label="Второй продукт" maxlength="44" value="Фисташки"></label><label><span>3</span><input aria-label="Третий продукт" maxlength="44" value="Колбаски"></label></div>
+<p class="hint" id="quote" aria-live="polite"></p>
+<div class="mixActions"><button class="btn" id="custom">Выбрать время <svg><use href="#arrow"/></svg></button><button id="example">Состав на фото</button></div>
 </div></div></section>
 <section class="wrap section" id="delivery"><div>
 <h2>Ко скольким<br>собрать?</h2>
 <p>Ангелина и её команда собирают съедобные подарки в Перми с 2023 года. Запасов в мастерской нет. За полтора часа до выдачи покупаем продукты, собираем и упаковываем ваш заказ.</p>
-<p>В день выдачи сдвинуть время нельзя. Если договорились на 17:00, в 16:00 букет ещё будет в работе.</p>
+<p>В день выдачи время уже не сдвинуть. Если заказали на пять вечера, в четыре букет ещё будет в работе.</p>
 <button class="btn dark" id="own">Сборка из ваших продуктов <svg><use href="#arrow"/></svg></button>
-</div><div class="rates"><h3>Самовывоз</h3><p>Пермь, ул. Ласьвинская, 35<br>ТЦ «7 чудес», 1 этаж, 2-я линия</p><h3>Доставка</h3><div id="zones"></div></div></section>
-<section id="reviews"><div class="wrap section">
-<div class="heading"><h2>Отзывы</h2><a href="https://vk.ru/reviews-202635585" target="_blank" rel="noopener">★ 5,0 · 8 отзывов в ВК <svg><use href="#arrow"/></svg></a></div>
-<div class="quotes"><blockquote>«Когда не знаю, что подарить человеку, сразу вспоминаю, что есть такое место, где подарок найдется сам на любой вкус и цвет.»<cite>Ольга Митрофанова</cite></blockquote>
-<blockquote>«Благодарю за прекрасный букет! Заказывали букет на День учителя. Все очень красиво. Ооочень понравился»<cite>Светлана Тихонова</cite></blockquote>
-<blockquote>«Всегда заказываем подарки близким здесь, очень быстро, удобно и вкусно. А главное необычно, девушка очень добрая, общительная, всегда подскажет»<cite>Лилиана Ивановна</cite></blockquote></div>
-</div></section>
-<footer id="contacts"><div class="wrap"><a href="#top" class="brand"><img width="51" height="54" src="mark.svg" alt="">Вкусные<br>букеты</a>
-<a href="https://yandex.ru/maps/?text=Пермь%2C%20Ласьвинская%20улица%2C%2035" rel="noopener" target="_blank"><svg><use href="#pin"/></svg> Пермь, Ласьвинская, 35</a>
-<a href="tel:+79223110915">+7 922 311-09-15</a><a href="https://vk.ru/orexbuket" rel="noopener" target="_blank">ВКонтакте <svg><use href="#arrow"/></svg></a></div><small>Демонстрационный макет · Тестовые заявки получает разработчик Леонтий</small></footer>
+</div><div class="rates"><h3><svg aria-hidden="true"><use href="#pin"/></svg>Самовывоз</h3><p>Пермь, ул. Ласьвинская, 35<br>ТЦ «7 чудес», 1 этаж, 2-я линия</p><h3><svg aria-hidden="true" viewBox="0 0 28 24"><path d="M2 5h14v12H9m-6 0H2M16 8h5l5 6v3h-2m-5 0h-3M1 10h8m-7 3h4"/><circle cx="6" cy="18" r="2.7"/><circle cx="21.5" cy="18" r="2.7"/></svg>Доставка</h3><div id="zones"></div></div></section>
+<section id="reviews" aria-label="Отзывы покупателей"><div class="wrap section">
+<figure><img src="img/2547.webp" width="460" height="510" loading="lazy" alt="Вручение сиреневого букета из орехов и сухофруктов"><figcaption>На день рождения маме <svg viewBox="0 0 40 36"><path d="M19 31Q-6 12 6 6Q14 2 19 14Q27 -2 35 6Q42 15 19 31Z"/></svg></figcaption></figure>
+<div class="feedback">
+<div class="heading"><h2>Отзывы</h2><a href="https://vk.ru/reviews-202635585" target="_blank" rel="noopener"><span>5,0</span> · 8 отзывов в ВК <svg><use href="#arrow"/></svg></a></div>
+<div class="reviewNav"><span aria-label="5 звёзд">★★★★★</span>
+<div><button id="prev" aria-label="Предыдущий отзыв"><svg><use href="#arrow"/></svg></button><span id="num"></span><button id="next" aria-label="Следующий отзыв"><svg><use href="#arrow"/></svg></button></div></div>
+<blockquote aria-live="polite" aria-atomic="true"><p></p><cite></cite><small></small></blockquote>
+</div></div></section>
+<footer id="contacts" class="wall">
+<div class="wrap meet">
+<div class="address">
+<h2>Встретимся<br><em>в Закамске<svg><use href="#slash"/></svg></em></h2>
+<p>Пермь, ул. Ласьвинская, 35<br>ТЦ «7 чудес», 1 этаж, 2-я линия</p>
+<a class="map" href="https://yandex.ru/maps/?text=Пермь%2C%20Ласьвинская%20улица%2C%2035" rel="noopener" target="_blank"><svg><use href="#pin"/></svg>Открыть в Яндекс Картах <svg><use href="#arrow"/></svg></a>
+<div class="reach"><a class="btn" href="tel:+79223110915"><svg><use href="#phone"/></svg>+7 922 311-09-15</a><a class="btn outline" href="https://vk.ru/orexbuket" rel="noopener" target="_blank">ВКонтакте <svg><use href="#arrow"/></svg></a></div>
+</div>
+<div class="shop"><img src="img/2602.webp" alt="Большое сердце из конфет у вывески Вкусные букеты" loading="lazy" width="430" height="494"><svg viewBox="0 0 150 100" aria-hidden="true"><path d="M3 16Q70 139 126 36Q148 -3 111 19Q86 46 145 75M140 47L146 77 115 78"/></svg></div>
+</div>
+<div class="wrap bottom"><a href="#top" class="brand"><img width="51" height="54" src="mark.svg" alt="">Вкусные<br>букеты</a><small>Демонстрационный макет · Тестовые заявки получает разработчик Леонтий</small><a class="up" href="#top" aria-label="Наверх"><svg><use href="#arrow"/></svg></a></div></footer>
 <dialog id="detail" aria-labelledby="productTitle">
 <button class="close" aria-label="Закрыть"><svg><use href="#plus"/></svg></button>
-<div class="product"><div id="gallery"></div><div class="spec"><h3 id="productTitle"></h3><strong id="price"></strong><p id="desc"></p><button id="pick" class="btn dark">Выбрать время <svg><use href="#arrow"/></svg></button><a id="change" href="#mix">Изменить три закуски</a></div></div>
+<div class="product"><div id="gallery"></div><div class="spec"><h3 id="productTitle"></h3><div class="specLine"><strong id="price"></strong><button class="heart" id="wish"><svg><use href="#heart"/></svg></button></div><p id="desc"></p><button id="pick" class="btn dark">Выбрать время <svg><use href="#arrow"/></svg></button><a id="change" href="#mix">Изменить три вкуса</a></div></div>
 </dialog>
 <dialog id="order" aria-labelledby="orderTitle">
 <button class="close" aria-label="Закрыть"><svg><use href="#plus"/></svg></button>
