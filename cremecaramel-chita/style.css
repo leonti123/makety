@@ -348,6 +348,7 @@ form label:nth-of-type(3),form label:nth-of-type(2){grid-column:1/-1}
 /* 25.12: торт в разрезе у бисквитных, горизонтальное фото, три вида тортов */
 .menu>*{min-width:0}
 .mpic.land>img{aspect-ratio:4/3}
+.mpic .tocut{display:none}
 .cut{margin-top:18px}
 .cut h4{font:21px/1.2 Prata,serif;color:var(--rose);margin:0 0 10px}
 .cutrow{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding-bottom:6px}
@@ -355,3 +356,16 @@ form label:nth-of-type(3),form label:nth-of-type(2){grid-column:1/-1}
 .menu .mpic .cutrow img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;box-shadow:none;border-radius:0}
 @media(max-width:930px){.mpic.land>img{aspect-ratio:16/10}}
 @media(max-width:690px){.msub button{padding:8px 4px;white-space:nowrap}}
+/* 25.12: отзывы целиком, цены выше на телефоне, вкладки меню в одну строку */
+.quotes{gap:20px;align-items:stretch}
+.q{display:flex;flex-direction:column;justify-content:space-between;gap:16px;text-align:left;background:#fffaf0;border-radius:20px;padding:26px 26px 22px;box-shadow:0 8px 26px #874c3014}
+.q blockquote{font:17px/1.55 Onest,sans-serif;margin:0}
+.q blockquote:before{content:"“";display:block;height:30px;font:58px/1 Prata,serif;color:#c98f5a}
+@media(min-width:1100px){#tabs[role=tablist]{gap:6px;flex-wrap:nowrap}#tabs[role=tablist] button{padding:10px 13px;white-space:nowrap}}
+@media(max-width:930px){
+ .menu .mpic.land{display:contents}
+ .mpic .tocut{display:inline-block;justify-self:start;margin-top:-8px}#cut{scroll-margin-top:110px}
+ .mpic.land .works{margin-top:-10px}
+ .mpic.land~.mlist{order:1}.mpic.land .cut{order:2;margin-top:4px;min-width:0}.mpic.land>.under:not(.tocut){order:3;justify-self:start;margin-top:-8px}
+}
+@media(max-width:690px){.quotes{gap:14px}.q{padding:20px 20px 18px}.q blockquote{font-size:16px}input::placeholder{font-size:14px}}
