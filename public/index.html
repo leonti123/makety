@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#153f33">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/yeseva-one-400-cyrillic.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/onest-400-cyrillic.woff2">
-<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=2">
+<script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -29,6 +29,36 @@
 <path d="M53 84Q14 61 34 0Q67 29 53 84M58 103Q58 35 110 25Q105 80 58 103M62 116Q8 102 2 65Q52 63 62 116M74 149Q56 93 140 71Q120 129 74 149M83 166Q19 158 3 112Q61 119 83 166M105 189Q87 147 144 119Q142 171 105 189M125 215Q52 212 32 170Q94 175 125 215M143 228Q118 186 173 158Q181 200 143 228"/>
 </g></symbol>
 <symbol id="star" viewBox="0 0 50 50"><path fill="currentColor" d="M25 0Q28 22 50 25Q29 27 25 50Q22 28 0 25Q21 23 25 0"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></symbol>
+<symbol id="squares" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="gift" viewBox="0 0 24 24"><path d="M3 11V7h18v4H3Zm2 0v10h14V11m-7-4v14M12 7c-8 1-8-7-3-5 2 1 3 5 3 5Zm0 0c8 1 8-7 3-5-2 1-3 5-3 5Z"/></symbol>
+<symbol id="enlarge" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+<symbol id="scribble" viewBox="0 0 160 110"><path d="M67 52C-16 21 4-10 42 17c28 17 20 65 64 42s57-64 12-45c-30 13-38 70-76 82M79 54q44 4 53 50M86 46Q66 64 74 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+<linearGradient id="glass">
+<stop stop-color="#aa023a"/><stop offset=".08" stop-color="#ff226f" stop-opacity=".65"/><stop offset=".19" stop-color="#fff" stop-opacity=".45"/><stop offset=".26" stop-color="#fff" stop-opacity="0"/><stop offset=".73" stop-color="#fff" stop-opacity=".05"/><stop offset=".91" stop-color="#a5073e" stop-opacity=".3"/><stop offset="1" stop-color="#e50053"/>
+</linearGradient>
+<linearGradient id="silk" x2="1" y2=".35">
+<stop stop-color="#930732"/><stop offset=".16" stop-color="#ff3d8b"/><stop offset=".3" stop-color="#c00440"/><stop offset=".55" stop-color="#fa2a74"/><stop offset=".65" stop-color="#ff84bd"/><stop offset=".75" stop-color="#ea004a"/><stop offset="1" stop-color="#8f0123"/>
+</linearGradient>
+<clipPath id="window"><rect width="70" height="166" x="11" y="42" rx="9"/></clipPath>
+<g id="tie">
+<path fill="url(#silk)" d="M13 1 26 6 35 0 53 4 64 0 79 4 55 37 78 46 79 53 14 53 14 45 39 36Z"/>
+<path stroke="#ffbad3" fill="none" stroke-width="1.7" d="M39 35 26 7m17 30L35 2m12 34L54 5m-1 30L69 6M20 49l19-11m30 11L52 37"/>
+<path d="M21 5 41 36 33 4m28-1L49 36 76 5" fill="#fff" opacity=".22"/>
+<path d="M44 36C25 12 0 18 6 36c4 11 22 5 38 0-29 17-28 34-40 29l8 13C28 76 22 55 46 38c27 11 14 29 38 32l-7-9 12-4c-20 1-15-16-37-22C67 21 84 14 87 27c6 21-20 21-43 9Z" fill="url(#silk)"/>
+<path d="M42 35Q8 23 11 36q1 7 31-1M52 35q29-15 30-7t-30 7" fill="#92002b"/>
+<path d="M41 39Q8 55 10 42m39-1q17 22 28 11" fill="none" stroke="#fd4b89" stroke-width="2"/>
+<rect x="39" y="30" width="15" height="12" rx="4" fill="url(#silk)"/>
+</g>
+<symbol id="parcel" viewBox="0 0 92 250">
+<g clip-path="url(#window)">
+<rect x="11" y="42" width="70" height="166" fill="#cb0641"/>
+<image href="img/candy.webp" width="675" height="1200" transform="translate(46 125) scale(.282) rotate(54) translate(-282 -710)"/>
+<rect x="11" y="42" width="70" height="166" fill="url(#glass)"/>
+<path stroke="white" opacity=".65" stroke-width="1.1" d="M16 52V194m55-139 4 37m-55 38 4 61m49-72-4 74"/>
+</g>
+<use href="#tie"/><use href="#tie" transform="rotate(180 46 125)"/>
+</symbol>
 </defs></svg>
 <div class="demo">Демоверсия сайта · Тестовые заявки получает Леонтий</div>
 <header><div class="wrap bar">
@@ -60,32 +90,34 @@ M99 245 Q99 198 188 246 Q134 258 102 249Z M134 315 L185 279 Q174 316 134 315Z M2
 </div>
 </section>
 <section class="wrap block" id="catalog">
-<div class="row"><h2>Выберите подарок</h2><label class="price">Бюджет <select id="budget"><option value="0">Любой</option><option value="2000">До 2 000 ₽</option><option value="3000">До 3 000 ₽</option><option value="4000">До 4 000 ₽</option></select></label></div>
+<div class="row"><h2>Выберите подарок</h2><div class="tools"><button class="saved" aria-pressed="false"><svg class="icon"><use href="#heart"/></svg>Избранное <b class="count">0</b></button><label class="price">Бюджет <select id="budget"><option value="0">Любой</option><option value="2000">До 2 000 ₽</option><option value="3000">До 3 000 ₽</option><option value="4000">До 4 000 ₽</option></select></label></div></div>
 <div class="filters" role="group" aria-label="Вид подарка"></div>
 <div class="grid"></div><button class="more outline">Показать ещё</button>
 </section>
 <section id="fit">
 <div class="wrap block fitter">
 <div class="aboutFit"><h2>Конфета в рост ребёнка</h2>
-<p>Сравните рост ребёнка с двумя подарками. На рисунке конфеты высотой 100 и 150 см.</p>
+<p>Введите рост ребёнка. Рядом с ним появятся обе конфеты в одном масштабе.</p>
 <div class="controls"><label for="height">Рост, см</label><input id="height" type="number" inputmode="numeric" min="50" max="200" value="120"><input id="slider" type="range" min="50" max="200" value="120" aria-label="Изменить рост в сантиметрах"></div>
-<div class="real"><img src="img/candy.webp" alt="Большая конфета с розовым бантом в руках" width="104" height="135"><p>Выберите размер, а потом начинку. К сладостям и снекам можно добавить даже тесто для лепки.</p></div></div>
+<div class="real"><button class="enlarge" aria-label="Рассмотреть фото конфеты"><img src="img/candy.webp" alt="Большая конфета с розовым бантом в руках" width="104" height="135"><svg class="icon"><use href="#enlarge"/></svg></button><p><span>Внутри сюрприз!</span>К мармеладу и шоколаду можно добавить сок, чипсы и даже тесто для лепки.</p></div></div>
 <div class="scale"><div class="comparePic">
 <div class="level"></div>
-<img id="kid" src="child.svg" alt="Силуэт ребёнка"><img class="small" src="sweets.svg" alt="Средняя конфета до 100 см"><img class="large" src="sweets.svg" alt="Большая конфета до 150 см"></div>
+<img id="kid" src="child.svg" alt="Силуэт ребёнка"><svg class="small" role="img" aria-label="Средняя конфета до 100 см"><use href="#parcel"/></svg><svg class="large" role="img" aria-label="Большая конфета до 150 см"><use href="#parcel"/></svg></div>
 <div class="legend"><strong id="cm"></strong><strong>90–100 см</strong><strong>140–150 см</strong></div>
 <p class="result" aria-live="polite"></p>
 <div class="choose"><button data-id="26">Средняя <b>2 300 ₽</b></button><button data-id="27">Большая <b>3 000 ₽</b></button></div>
-<small>Размер и цена зависят от наполнения</small>
+<small>На шкале показаны 100 и 150 см. Точные размеры и стоимость зависят от наполнения.</small>
 </div></div>
 </section>
 <section id="reviews" class="wrap block">
 <div class="row"><h2>После вручения</h2><a class="source" href="https://vk.ru/wall-233020636_165" target="_blank" rel="noopener">Отзывы в ВК ↗</a></div>
-<div class="quotes">
-<blockquote>Спасибо большое за такую вкусную, такую свежую корзину с сухофруктами. Не только маме понравилось, но и мне. Успехов тебе!</blockquote>
-<blockquote>Спасибо большое, вживую корзина смотрится еще круче</blockquote>
-<blockquote>Спасибо Вам большое, маме очень понравилось</blockquote>
-</div></section>
+<div class="letters">
+<figure><img src="img/red-ribbon.webp" width="450" height="600" alt="Белая корзина с бутонами из сухофруктов и бордовой лентой"><figcaption>Собрано вручную <svg class="icon"><use href="#heart"/></svg></figcaption></figure>
+<div class="reader" role="group" aria-label="Отзывы покупателей">
+<svg class="curl" aria-hidden="true"><use href="#scribble"/></svg>
+<div class="quote" aria-live="polite" aria-atomic="true"><blockquote></blockquote></div>
+<div class="turn"><button id="prev" aria-label="Предыдущий отзыв">←</button><span id="counter"></span><button id="next" aria-label="Следующий отзыв">→</button><button class="original">Оригинал <svg class="icon"><use href="#enlarge"/></svg></button></div>
+</div></div></section>
 <section id="delivery"><div class="wrap block story">
 <img src="img/20.webp" width="510" height="620" alt="Большой букет сладостей в руках">
 <div><h2>Как заказать</h2><p>Меня зовут Регина. Я собираю подарки в Атяшеве и Саранске. Расскажите, кому готовите сюрприз, что добавить в букет и сколько хотите потратить.</p>
@@ -96,13 +128,19 @@ M99 245 Q99 198 188 246 Q134 258 102 249Z M134 315 L185 279 Q174 316 134 315Z M2
 </div></div></section>
 </main>
 <footer><div class="wrap bar"><a class="brand" href="#top"><svg aria-hidden="true"><use href="#bouquet"/></svg>Регина</a><a href="https://vk.ru/reginka233020636" target="_blank" rel="noopener">Сообщество ВК ↗</a><a href="tel:+79603378349">+7 960 337-83-49</a><a href="#top">Наверх ↑</a></div></footer>
-<dialog aria-labelledby="product">
+<div class="dock" hidden>
+<button class="upCatalog"><svg class="icon"><use href="#squares"/></svg>Каталог</button>
+<button class="favorites"><svg class="icon"><use href="#heart"/></svg><b class="count">0</b>Избранное</button>
+<button class="quick btn"><svg class="icon"><use href="#gift"/></svg><span>Оставить заявку</span></button>
+</div>
+<dialog id="zoom" aria-labelledby="caption"><button class="closeZoom" aria-label="Закрыть просмотр">×</button><h2 id="caption"></h2><img id="proof" alt=""></dialog>
+<dialog id="detail" aria-labelledby="product">
 <button class="close" aria-label="Закрыть окно">×</button>
 <div class="view">
 <div class="pic"><img id="photo" alt=""></div>
 <div class="body">
 <h2 id="product"></h2>
-<p id="desc"></p>
+<p id="desc"></p><button id="sizing" hidden>Сравнить с ростом ребёнка</button>
 <div id="options"></div>
 <strong id="cost"></strong>
 <button class="btn" id="order">Оставить заявку</button>
@@ -110,7 +148,7 @@ M99 245 Q99 198 188 246 Q134 258 102 249Z M134 315 L185 279 Q174 316 134 315Z M2
 </div>
 <form hidden novalidate>
 <button type="button" class="back">← К подарку</button>
-<h2>Заявка на подарок</h2><p id="choice"></p>
+<h2>Заявка на подарок</h2><div class="summary"><img id="thumb" alt="" width="58" height="65"><p id="choice"></p></div>
 <div class="inputs">
 <label>Имя<input name="name" autocomplete="given-name" required maxlength="45"></label>
 <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7 999 123-45-67" required maxlength="22"></label>

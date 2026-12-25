@@ -32,23 +32,73 @@ const items=[
 ['Торт из снеков с боксом',0,3,'Соберу ярусы из напитков, чипсов и сухариков, а рядом положу бокс с любимыми снеками.'],
 ['Своя идея',0,0,'Опишите, кому готовите подарок, какие продукты добавить и на какой бюджет ориентироваться.','20'],
 ['Свежие фрукты в корзине',0,1,'Виноград, бананы, яблоки и цитрусовые. Подберём фрукты по сезону.']
-].map(([name,price,cat,desc,pic],id)=>({id,name,price,cat,desc,src:'img/'+(pic||String(id).padStart(2,'0'))+'.webp'}));
-const sequence=[7,2,19,0,16,5,12,4,26,27,1,30,3,14,9,21,28,8,6,15,20,22,18,17,10,13,11,24,23,25];
+].map(([name,price,cat,desc,pic],id)=>({id,name,price,cat,desc,pic,src:'img/'+(pic||String(id).padStart(2,'0'))+'.webp'}));
+const sequence=[0,2,19,16,5,12,4,7,26,27,1,30,3,14,9,21,28,8,6,15,20,22,18,17,10,13,11,24,23,25];
 const money=n=>n?n.toLocaleString('ru-RU')+' ₽':'По запросу';
 const filters=['Все','Фрукты и орехи','Сладости','Закуски'];
-let category=0,limit=8;
+const saved=new Set();
+try{
+ for(const id of JSON.parse(sessionStorage.getItem('reginka:gifts')||'[]'))if(sequence.includes(id))saved.add(id);
+}catch{}
+const heart='<svg class="icon" aria-hidden="true"><use href="#heart"/></svg>';
+let category=0,expanded=false,onlySaved=false;
 $('.filters').innerHTML=filters.map((s,i)=>'<button data-category="'+i+'">'+s+'</button>').join('');
+function counts(){
+ $$('.count').forEach(el=>{el.textContent=saved.size;el.hidden=!saved.size});
+ $('.saved').setAttribute('aria-pressed',String(onlySaved));
+ $('.favorites').setAttribute('aria-pressed',String(onlySaved));
+}
+function tile(o,first){
+ const isSaved=saved.has(o.id);
+ return `<article class="tile${first?' spotlight':''}">
+ <button class="card" data-id="${o.id}"><span class="frame">${o.pic==='candy'?'<svg aria-hidden="true"><use href="#parcel"/></svg>':'<img src="'+o.src+'" alt="">'}</span>
+ <span class="cardcopy">
+ ${first?'<svg class="flourish" aria-hidden="true"><use href="#scribble"/></svg>':''}
+ <h3>${o.name}</h3>
+ ${first?'<span class="ingredients">Четыре вида орехов, финики, курага и инжир</span>':''}
+ <span class="bottom"><b>${money(o.price)}</b><i aria-hidden="true">↗</i></span>
+ </span></button>
+ <button class="save" aria-pressed="${isSaved}" data-save="${o.id}" aria-label="В избранное · ${o.name}">${heart}</button></article>`;
+}
 function render(){
  const max=+$('#budget').value;
- const found=sequence.map(i=>items[i]).filter(o=>(!category||o.cat===category)&&(!max||o.price&&o.price<=max));
+ const found=sequence.map(i=>items[i]).filter(o=>(!onlySaved||saved.has(o.id))&&(!category||o.cat===category)&&(!max||o.price&&o.price<=max));
+ const featured=found[0]?.id===0&&!onlySaved;
+ const limit=featured?7:8;
  $$('.filters button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===category)));
- $('.grid').innerHTML=found.slice(0,limit).map(o=>`<button class="card" data-id="${o.id}"><span class="frame"><img src="${o.src}" alt=""></span><h3>${o.name}</h3><span class="bottom"><b>${money(o.price)}</b><i aria-hidden="true">↗</i></span></button>`).join('')||'<p class="empty">В этом бюджете пока нет примеров. Измените сумму или выберите другой состав.</p>';
+ counts();
+ $('.grid').innerHTML=found.slice(0,expanded?found.length:limit).map((o,i)=>tile(o,featured&&i===0)).join('')||
+ '<div class="empty"><p>'+(onlySaved&&!saved.size?'Нажмите на сердечко у подарка, чтобы вернуться к нему здесь.':'Подходящих подарков пока нет. Попробуйте другой состав или бюджет.')+'</p><button class="outline reset">Все подарки</button></div>';
  $('.more').hidden=found.length<=limit;
- $('.more').textContent='Показать ещё ('+(found.length-limit)+')';
+ $('.more').textContent=expanded?'Свернуть каталог':'Показать ещё ('+(found.length-limit)+')';
 }
-$('.filters').onclick=e=>{if(e.target.matches('button')){category=+e.target.dataset.category;limit=8;render()}};
-$('#budget').onchange=()=>{limit=8;render()};
-$('.more').onclick=()=>{limit=sequence.length;render();$$('.card')[8]?.focus({preventScroll:true})};
+function resetFilters(favorites){
+ onlySaved=favorites;category=0;expanded=false;$('#budget').value='0';render();
+}
+function toCatalog(favorites){
+ resetFilters(favorites);
+ $('#catalog').scrollIntoView();
+}
+$('.grid').onclick=e=>{
+ if(e.target.closest('.reset'))return toCatalog(false);
+ const button=e.target.closest('.save');if(!button)return;
+ const id=+button.dataset.save;
+ if(saved.has(id))saved.delete(id);else saved.add(id);
+ try{sessionStorage.setItem('reginka:gifts',JSON.stringify([...saved]))}catch{}
+ button.setAttribute('aria-pressed',String(saved.has(id)));
+ if(onlySaved){render();($('.grid .save')||$('.reset')).focus({preventScroll:true})}else counts();
+};
+$('.saved').onclick=()=>resetFilters(!onlySaved);
+$('.favorites').onclick=()=>toCatalog(true);
+$('.upCatalog').onclick=()=>toCatalog(false);
+$('.filters').onclick=e=>{if(e.target.matches('button')){category=+e.target.dataset.category;expanded=false;render()}};
+$('#budget').onchange=()=>{expanded=false;render()};
+$('.more').onclick=()=>{
+ const previous=$$('.card').length;
+ expanded=!expanded;render();
+ if(expanded)$$('.card')[previous]?.focus({preventScroll:true});
+ else $('#catalog').scrollIntoView();
+};
 render();
 const height=$('#height'),slider=$('#slider');
 function compare(){
@@ -57,17 +107,24 @@ function compare(){
  $('#cm').textContent=ok?n+' см':'—';
  $('.comparePic').style.setProperty('--growth',ok?n/2+'%':'0%');
  if(ok)slider.value=n;
+ $$('.choose button').forEach((b,i)=>{
+  const distanceA=Math.abs(n-95),distanceB=Math.abs(n-145);
+  const closest=ok&&(i?distanceB<distanceA:distanceA<distanceB);
+  b.classList.toggle('closest',closest);
+  b.querySelector('.hint')?.remove();
+  if(closest)b.insertAdjacentHTML('beforeend','<span class="hint">Ближе к росту</span>');
+ });
  $$('.choose button').forEach(b=>b.disabled=!ok);
 }
 slider.oninput=()=>{height.value=slider.value;compare()};
 height.oninput=compare;compare();
-const dialog=$('dialog'),form=$('form'),fields=form.elements;
+const dialog=$('#detail'),form=$('form'),fields=form.elements;
 let active,sending=false,fromScale=false;
 function menu(open){$('#links').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',String(open))}
 document.addEventListener('click',e=>{
  if(e.target.closest('#menu'))return menu(!$('#links').classList.contains('open'));
  menu(false);
- const b=e.target.closest('[data-id]');
+ const b=e.target.closest('button[data-id]');
  if(b)show(items[+b.dataset.id],!!b.closest('.choose'));
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
@@ -77,8 +134,9 @@ function total(){return money(active.price+(active.id===3&&options().length?100:
 function show(o,fit){
  active=o;fromScale=fit;dialog.removeAttribute('aria-label');
  $('#success').hidden=form.hidden=true;$('.view').hidden=false;
- $('#photo').src=o.src;$('#photo').alt=o.name;
+ $('#thumb').src=$('#photo').src=o.src;dialog.dataset.id=o.id;$('#photo').alt=o.name;
  $('#product').textContent=o.name;$('#desc').textContent=o.desc;
+ $('#sizing').hidden=!candy()||fit;
  const opts=candy()?['Леденцы','Мармелад','Шоколад','Чипсы','Сок','Кола','Тесто для лепки']:o.id===3?['Топпер (+100 ₽)']:[];
  $('#options').innerHTML=opts.map(s=>'<label><input type="checkbox" value="'+s+'">'+s+'</label>').join('');
  $('#cost').textContent=total();form.reset();
@@ -88,7 +146,7 @@ $('#options').onchange=()=>$('#cost').textContent=total();
 $('.close').onclick=$('#success button').onclick=()=>dialog.close();
 dialog.oncancel=e=>{if(sending)e.preventDefault()};
 dialog.onclick=e=>{if(e.target===dialog&&!sending){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}};
-function selection(){return [active.name,fromScale?'рост '+height.value+' см':'',...options(),total()].filter(Boolean).join(', ')}
+function selection(){return [active.name,fromScale?'рост '+height.value+' см':'',...options(),total()].filter(Boolean).join(', ')}
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).format(new Date());
 $('#order').onclick=()=>{
  $('.view').hidden=true;form.hidden=false;$('#choice').textContent=selection();$('#error').textContent='';
@@ -115,8 +173,66 @@ form.onsubmit=async e=>{
  try{
  const res=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:AbortSignal.timeout(25000)});
  if(!res.ok||!(await res.json()).ok)throw Error();
- form.hidden=true;$('#success').hidden=false;$('#success').focus();dialog.scrollTop=0;
+ draft=null;$('.quick span').textContent='Оставить заявку';form.hidden=true;$('#success').hidden=false;$('#success').focus();dialog.scrollTop=0;
  }catch{
  error.innerHTML='Не удалось подтвердить отправку. Можно <a href="https://vk.ru/im/convo/-233020636" target="_blank" rel="noopener">написать Регине в ВК</a> или <a href="tel:+79603378349">позвонить</a>.';
  }finally{sending=false;controls.forEach(b=>b.disabled=false);$('#submit').textContent='Отправить тестовую заявку'}
+};
+
+// Сообщения из публикации 165. Номера соответствуют порядку вложений.
+const notes=[
+ [0,'Спасибо большое за такую вкусную, такую свежую корзину с сухофруктами. Не только маме понравилось, но и мне. Успехов тебе!'],
+ [2,'Спасибо большое, вживую корзина смотрится еще круче'],
+ [3,'Золотые руки, прям оч хорошо с доставкой. Буду обращаться. Оч удобно'],
+ [8,'Спасибо Вам большое, маме очень понравилось'],
+ [6,'Здравствуйте, спасибо большое за красоту такую']
+];
+let current=0;
+function turn(step){
+ current=(current+step+notes.length)%notes.length;
+ $('blockquote').textContent=notes[current][1];
+ $('#counter').textContent=(current+1)+' / '+notes.length;
+}
+$('#prev').onclick=()=>turn(-1);$('#next').onclick=()=>turn(1);turn(0);
+let touch;
+$('.quote').addEventListener('touchstart',e=>{touch=e.touches[0].clientX},{passive:true});
+$('.quote').addEventListener('touchend',e=>{const delta=e.changedTouches[0].clientX-touch;if(Math.abs(delta)>56)turn(delta<0?1:-1)});
+const zoom=$('#zoom');
+function inspectPhoto(file,label){
+ $('#caption').textContent=label;$('#proof').src='img/'+file+'.webp';$('#proof').alt=label;
+ zoom.showModal();
+}
+$('.original').onclick=()=>inspectPhoto('note'+notes[current][0],'Отзыв из переписки');
+$('.enlarge').onclick=()=>inspectPhoto('candy','Конфета с розовым бантом');
+$('.closeZoom').onclick=()=>zoom.close();
+zoom.onclick=e=>{if(e.target===zoom){const box=zoom.getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)zoom.close()}};
+
+// Панель появляется только после основного действия на обложке.
+const smallScreen=matchMedia('(max-width:760px)');
+function dock(){
+ $('.dock').hidden=!smallScreen.matches||$('.intro .actions').getBoundingClientRect().bottom>=0;
+}
+addEventListener('scroll',dock,{passive:true});
+addEventListener('resize',dock);dock();
+let draft=null;
+function keepDraft(){
+ if(!form.hidden&&active){
+  draft={item:active,cm:fromScale?height.value:'',opts:options(),values:new FormData(form)};
+  $('.quick span').textContent='К заявке';
+ }
+}
+dialog.addEventListener('close',keepDraft);
+$('.quick').onclick=()=>{
+ if(draft?.cm){height.value=draft.cm;compare()}
+ show(draft?.item||items[29],!!draft?.cm);
+ if(draft){
+  for(const field of $$('#options input'))field.checked=draft.opts.includes(field.value);
+  $('#cost').textContent=total();
+  for(const [key,value] of draft.values)if(fields[key])fields[key].value=value;
+ }
+ $('#order').click();
+};
+
+$('#sizing').onclick=()=>{
+ dialog.close();$('#fit').scrollIntoView();height.focus({preventScroll:true});
 };
