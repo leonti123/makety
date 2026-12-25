@@ -5,8 +5,8 @@
 <title>С любовью к сладкому · Трюфели ручной работы в Балашихе</title>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#ffacc9">
 <link rel="icon" href="candy.svg"><link rel="preload" href="fonts/DelaGothicOne-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css?v=2">
+<script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -52,23 +52,54 @@
 </section>
 <div class="ribbon"><div class="wrap"><span>Бельгийский шоколад</span><i>✳</i><span>8 вкусов на выбор</span><i>✳</i><span>От 85 ₽ за трюфель</span><i>✳</i><span>Подарочные наборы</span></div></div>
 <section class="wrap block" id="mix">
-<div class="heading"><div><h2>Соберите коробку</h2><p>Выбирайте по одной конфете или попробуйте все восемь вкусов. Цена указана за штуку.</p></div>
+<div class="heading"><div><h2>Соберите коробку</h2><p>Нажмите «+» у любимого вкуса. Цена указана за один трюфель.</p></div>
 <button id="each">По одному каждого вкуса <b>+</b></button></div>
+<div class="maker">
+<aside tabindex="-1" class="preview" aria-label="Выбранные трюфели">
+<div class="lid"><svg><use href="#gift"/></svg> Ваша коробка <svg><use href="#spark"/></svg></div>
+<div class="chocolates">
+<div id="cells"></div>
+<div id="pager" hidden><button data-turn="-1" aria-label="Предыдущие конфеты">‹</button><span></span><button data-turn="1" aria-label="Следующие конфеты">›</button></div>
+</div>
+<div class="receipt">
+<div aria-live="polite"><b id="quantity"></b><strong id="subtotal"></strong></div>
+<button class="btn open">К заказу <span aria-hidden="true">→</span></button>
+</div>
+<small id="hint"></small>
+</aside>
 <div class="grid" id="flavors"></div>
-<div class="checkout"><div><strong class="total"></strong><small>Упаковку, наличие и доставку уточним при заказе.</small></div><button class="btn open">Моя коробка <svg><use href="#gift"/></svg></button></div>
+</div>
 </section>
-<section id="shop"><div class="wrap block">
-<h2>Сладкая витрина</h2>
-<p>Выбирайте готовые наборы и другие сладости. Их можно добавить к своей коробке.</p>
+<section id="shop">
+<div class="giftBand">
+<div class="wrap giftStory">
+<div class="giftCopy"><div class="script">В подарок</div>
+<h2>Что под лентой?</h2>
+<p>Девять трюфелей, семь вкусов. От малинового букета до шоколада с кайенским перцем.</p>
+<button class="giftView" aria-pressed="false">Развязать бант</button>
+<button class="giftDetails" data-id="8">Ассорти на 9 · 850 ₽ <span>↗</span></button>
+</div>
+<div class="giftPicture">
+<svg class="star" aria-hidden="true"><use href="#spark"/></svg>
+<svg class="swash" viewBox="0 0 640 280" aria-hidden="true"><path d="M2 194Q78 209 110 127C132 68 42 73 69 130S130 179 221 123L470 82C490 108 493 221 549 207S541 117 527 172Q511 222 638 241"/></svg>
+<button class="unwrap" aria-label="Посмотреть конфеты под крышкой" aria-pressed="false">
+<img class="under" src="img/m12.webp" alt="Ассорти из девяти трюфелей">
+<img class="over" src="img/wrap.webp" alt="Та же коробка с бантом">
+</button>
+<svg class="star" aria-hidden="true"><use href="#spark"/></svg>
+</div></div></div>
+<div class="wrap block">
+<div class="catalogTitle"><h2>Сладкая витрина</h2><svg aria-hidden="true" viewBox="0 0 90 72"><path d="M42 64C22 49 -6 21 9 10Q26 -1 42 32C59 -13 110 0 43 65Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<p>Готовые наборы и сладости можно заказать отдельно или добавить к вашим трюфелям.</p>
 <div class="filters"></div><div id="products" class="grid"></div>
 </div></section>
 <section class="wrap block" id="story">
-<div class="portrait"><img decoding="async" src="img/228-0.webp" alt="Коробки на день рождения до и после упаковки"><img src="img/234-0.webp" decoding="async" alt="Подарочный набор, отправленный в Петербург"></div>
+<div class="portrait"><img src="img/228-0.webp" alt="Коробки на день рождения до и после упаковки"><img src="img/234-0.webp" alt="Подарочный набор, отправленный в Петербург"></div>
 <div><h2>Я Варвара,<br>ваш шоколатье</h2>
 <p>По образованию я медик. А в декрете поняла, что хочу делать конфеты. Муж меня поддержал, я пошла учиться к Елене Рузановой и теперь собираю для вас коробочки в Балашихе.</p>
 <p>Люблю придумывать вкусы, которые что-то напоминают. В трюфеле «Осенний грушевый пирог» смешиваю два вида шоколада, запечённую грушу и корицу. А в «Радости» прячется вкус жвачки из детства.</p>
 <div class="sign">С любовью, Варвара</div></div></section>
-<section class="reviews"><div class="wrap block"><h2>После первой конфеты</h2>
+<section class="reviews"><div class="wrap block"><div class="reviewTitle"><h2>После первой конфеты</h2><div class="rating"><b>★ 5,0</b> по 3 отзывам в ВК</div></div>
 <div class="quotes"><blockquote>«Если не знаете какой выбрать вкус, мой совет взять все вкусы по одной шт и попробовать их, найдете своих фаворитов…»<cite>Александра · комментарий в ВК</cite></blockquote>
 <blockquote>«Я тоже перепробовала все, кроме банановых (не люблю бананы во всех исполнениях)) И вот сказать какой именно вкуснее невозможно) Потому что все вкусные»<cite>Наталия · комментарий в ВК</cite></blockquote></div>
 </div></section>
@@ -84,10 +115,15 @@
 <button class="float open" hidden><svg><use href="#gift"/></svg><span></span></button>
 <dialog id="detail" aria-labelledby="name"><button class="close" aria-label="Закрыть">×</button><div id="inside"></div></dialog>
 <dialog id="cart" aria-label="Моя коробка"><button class="close" aria-label="Закрыть">×</button>
-<div id="order"><h3>Моя коробка</h3><div id="lines"></div>
+<div class="cartHead">
+<h3>Моя коробка</h3>
+<div id="amount" hidden><div><small>За сладости</small><strong class="total" aria-live="polite"></strong></div>
+<button type="button" id="jump">К оформлению ↓</button></div>
+</div>
+<div id="order"><div id="lines"></div>
 <form hidden>
-<strong class="total"></strong>
-<p>Стоимость упаковки и доставки, доступные вкусы и дату подтвердит Варвара.</p>
+<h4>Куда и когда доставить?</h4>
+<p>Упаковка и доставка в сумму не входят. Варвара уточнит стоимость и подтвердит дату.</p>
 <div class="fields">
 <label>Ваше имя<input name="name" required autocomplete="given-name" maxlength="60"></label>
 <label>Телефон<input type="tel" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" maxlength="22" required></label>

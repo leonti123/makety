@@ -32,6 +32,7 @@ let sending=false
 const money=n=>n.toLocaleString('ru-RU')+' ₽'
 const price=i=>items[i][3]?money(items[i][3]):'Уточнить'
 const pic=i=>'img/'+items[i][0]+'.webp'
+const thumb=i=>i===0||i===8?pic(i):'img/thumb/'+items[i][0]+'.webp'
 const label=i=>items[i][1]+(i<8?' ('+items[i][2]+')':'')
 function qty(i){
  const n=counts[i],t=items[i][1]
@@ -42,7 +43,7 @@ function row(i){
 }
 function card(i){
  const [,title,sub]=items[i]
- return '<article class="card"><button class="view" data-id="'+i+'"><span class="pic"><img decoding="async" src="'+pic(i)+'" alt="" class="'+([10,11,20,21,22,23].includes(i)?'wide':'')+'"></span><b>'+title+'</b><small>'+sub+'</small></button>'+row(i)+'</article>'
+ return '<article class="card"><button class="view" data-id="'+i+'"><span class="pic"><img src="'+thumb(i)+'" alt="" class="'+([10,11,20,21,22,23].includes(i)?'wide':'')+'"></span><b>'+title+'</b><small>'+sub+'</small></button>'+row(i)+'</article>'
 }
 $('#flavors').innerHTML=items.slice(0,8).map((_,i)=>card(i)).join('')
 const filters=['Все','Ассорти','Один вкус','Другие сладости']
@@ -63,24 +64,104 @@ function totals(){
  const units=counts.reduce((s,n)=>s+n,0), sum=counts.reduce((s,n,i)=>s+n*items[i][3],0)
  return {units,total:(sum?money(sum):'')+(counts[23]?(sum?' + финики':'Цена по запросу'):'')}
 }
-function refresh(){
+const pieces=[]
+let page=0
+const piece=i=>'img/pieces/'+items[i][0].split('-')[0]+'.webp'
+const sampleTotal=items.slice(0,8).reduce((s,t)=>s+t[3],0)
+const each=$('#each')
+function change(i,delta){
+ if(counts[i]+delta<0)return
+ counts[i]+=delta
+ if(i>=8)return
+ if(delta>0){
+  pieces.push(i)
+  page=Math.floor((pieces.length-1)/8)
+ }else{
+  pieces.splice(pieces.lastIndexOf(i),1)
+  page=Math.min(page,Math.max(0,Math.ceil(pieces.length/8)-1))
+ }
+}
+function drawBox(animate=false){
+ const n=pieces.length
+ const pageStart=page*8
+ const cost=pieces.reduce((s,i)=>s+items[i][3],0)
+ const missing=items.slice(0,8).filter((_,i)=>!counts[i])
+ const label=missing.length===8?'По одному каждого вкуса':missing.length?'Добавить недостающие вкусы':'Все 8 вкусов в коробке'
+ const extra=missing.reduce((s,item)=>s+item[3],0)
+ each.innerHTML=label+' <b>'+(extra?(missing.length<8?'+ ':'')+money(extra):'✓')+'</b>'
+ each.disabled=!missing.length
+ $('#cells').innerHTML=Array.from({length:8},(_,index)=>{
+  const k=pageStart+index,i=pieces[k]
+  if(i===undefined)return '<div class="nest" aria-hidden="true"><span>♡</span></div>'
+  return '<button class="nest'+(animate&&k===n-1?' latest':'')+'" data-piece="'+i+'" title="'+items[i][1]+'" aria-label="Открыть трюфель '+items[i][1]+'"><img src="'+piece(i)+'" alt=""></button>'
+ }).join('')
+ $('#pager').hidden=n<=8
+ $('#pager span').textContent=(pageStart+1)+(pageStart+1<n?'–'+Math.min(pageStart+8,n):'')+' из '+n
+ $('#pager button').disabled=page===0
+ $('#pager button:last-child').disabled=pageStart+8>=n
+ $('#quantity').textContent=n?'Трюфели · '+n+' шт.':'Выберите вкус'
+ $('#subtotal').textContent=money(cost)
+ $('#hint').textContent=n?'Нажмите на трюфель в коробке, чтобы изменить количество.':'Начните с любимого вкуса или попробуйте все восемь за '+money(sampleTotal)+'.'
+ $('.receipt button').disabled=!selected().length
+ if(!n&&selected().length){$('#quantity').textContent='В заказе';$('#subtotal').textContent=totals().total}
+}
+function toggleGift(){
+ const isOpen=$('.giftPicture').classList.toggle('unwrapped')
+ $('.giftView').textContent=isOpen?'Завязать бант':'Развязать бант'
+ $('.unwrap').setAttribute('aria-label',isOpen?'Показать коробку с бантом':'Посмотреть конфеты под крышкой')
+ for(const button of all('.giftView,.unwrap'))button.setAttribute('aria-pressed',isOpen)
+}
+const orderList=$('#order')
+function jumpState(){
+ const formTop=form.getBoundingClientRect().top
+ const headerBottom=$('.cartHead').getBoundingClientRect().bottom
+ return formTop<=headerBottom+34 || orderList.scrollTop+orderList.clientHeight>=orderList.scrollHeight-2
+}
+function syncJump(){
+ if(!cart.open||form.hidden)return
+ $('#jump').hidden=orderList.scrollHeight<=orderList.clientHeight+1
+ $('#jump').textContent=jumpState()?'К составу ↑':'К оформлению ↓'
+}
+orderList.addEventListener('scroll',syncJump)
+window.addEventListener('resize',syncJump)
+$('#jump').onclick=()=>{
+ if(jumpState())orderList.scrollTop=0
+ else {
+  orderList.scrollTop+=form.getBoundingClientRect().top-$('.cartHead').getBoundingClientRect().bottom-12
+  fields.name.focus({preventScroll:true})
+ }
+ syncJump()
+}
+function floatState(){
+ const rect=$('.maker').getBoundingClientRect()
+ $('.float').hidden=!selected().length||(innerHeight>500&&rect.top<=innerHeight*.75&&rect.bottom>=innerHeight*.35)
+}
+window.addEventListener('scroll',floatState,{passive:true})
+window.addEventListener('resize',floatState)
+function refresh(animate=false){
+ fields.comment.setCustomValidity('')
  const {units,total}=totals()
  $('.num').textContent=units
- $('.float').hidden=!units
  $('.float span').textContent='Моя коробка · '+total
- all('.total').forEach(e=>e.textContent=units?'За сладости · '+total:'Пока ничего не выбрано')
+ $('.total').textContent=total
+ $('#amount').hidden=!units
+ drawBox(animate)
+ floatState()
  all('.qty').forEach(el=>{el.innerHTML=qty(+el.dataset.i)})
  if($('#addDetail'))$('#addDetail').textContent=counts[+$('#addDetail').dataset.add]?'К коробке':'Добавить в коробку'
- $('#lines').innerHTML=selected().map(i=>'<div class="line"><img alt="" src="'+pic(i)+'"><div>'+items[i][1]+(i<8?'<small>'+items[i][2]+'</small>':'')+'<small>'+price(i)+' × '+counts[i]+'</small></div><div class="qty" data-i="'+i+'">'+qty(i)+'</div></div>').join('')||'<p>Добавьте конфеты или выберите готовый подарок.</p><a class="btn" href="#mix">Выбрать трюфели</a>'
+ $('#lines').innerHTML=selected().map(i=>'<div class="line"><img alt="" src="'+thumb(i)+'"><div>'+items[i][1]+(i<8?'<small>'+items[i][2]+'</small>':'')+'<small>'+price(i)+' × '+counts[i]+'</small></div><div class="qty" data-i="'+i+'">'+qty(i)+'</div></div>').join('')||'<p>Добавьте конфеты или выберите готовый подарок.</p><a class="btn" href="#mix">Выбрать трюфели</a>'
  form.hidden=!units
+ syncJump()
 }
 refresh()
 function openCart(){
  detail.close()
- $('#order').hidden=false
+ $('.cartHead').hidden=false
+ orderList.hidden=false
  $('#done').hidden=true
  cart.showModal()
- cart.scrollTop=0
+ orderList.scrollTop=0
+ syncJump()
 }
 function menu(open){
  $('#links').classList.toggle('show',open)
@@ -93,27 +174,36 @@ document.addEventListener('click',e=>{
  menu(false)
  if(!button)return
  const d=button.dataset
- if(button.matches('.close,.closeDone')||button.closest('#lines a'))button.closest('dialog').close()
+ if(button.matches('.close,.closeDone')||button.closest('#lines a')){
+  button.closest('dialog').close()
+  return
+ }
  if(sending)return
  if(button.matches('.open'))openCart()
  if(d.group!==undefined)filter(+d.group)
  if(d.id!==undefined)show(+d.id)
+ if(d.piece!==undefined)show(+d.piece)
+ if(d.turn){
+  page+=Number(d.turn)
+  drawBox()
+ }
+ if(button.matches('.unwrap,.giftView'))toggleGift()
  if(d.inc){
   const q=button.parentElement,i=+q.dataset.i,scope=q.closest('dialog')||document
-  counts[i]=Math.max(0,counts[i]+Number(d.inc))
-  refresh()
+  change(i,Number(d.inc))
+  refresh(i<8&&d.inc==="1")
   const next=scope.querySelector('.qty[data-i="'+i+'"] [data-inc="'+d.inc+'"]')||scope.querySelector('.qty[data-i="'+i+'"] button')
   next?.focus({preventScroll:true})
  }
  if(d.add!==undefined){
-  if(!counts[d.add])counts[d.add]=1
+  if(!counts[d.add])change(+d.add,1)
   refresh()
   openCart()
  }
  if(button.id==='each'){
-  for(let i=0;i<8;i++)counts[i]++
-  refresh()
-  openCart()
+  for(let i=0;i<8;i++)if(!counts[i])change(i,1)
+  refresh(true)
+  $('.preview').focus({preventScroll:true})
  }
 })
 for(const el of [cart,detail])el.addEventListener('click',e=>{
@@ -122,7 +212,7 @@ for(const el of [cart,detail])el.addEventListener('click',e=>{
 })
 cart.addEventListener('cancel',e=>{if(sending)e.preventDefault()})
 fields.date.min=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).format(new Date())
-form.oninput=e=>{e.target.setCustomValidity('');$('#error').textContent=''}
+form.oninput=e=>{fields.comment.setCustomValidity('');e.target.setCustomValidity('');$('#error').textContent=''}
 const clean=s=>s.replace(/\s+/g,' ').trim()
 form.onsubmit=async e=>{
  e.preventDefault()
@@ -133,8 +223,23 @@ form.onsubmit=async e=>{
   ['city',/\p{L}/u.test(fields.city.value),'Укажите город']]){
    if(!valid){fields[key].setCustomValidity(msg);fields[key].reportValidity();return}
  }
- const details=['Макет konfetasvoimirukami',...selected().map(i=>label(i)+' × '+counts[i]),'Сладости '+totals().total,'Город '+fields.city.value,'Получение '+fields.date.value.split('-').reverse().join('.')].map(clean).join(', ')
- const body=JSON.stringify({site:location.hostname,name:clean(fields.name.value),phone:clean(fields.phone.value),comment:clean(fields.comment.value),details,website:fields.website.value})
+ // Обработчик демо принимает до 500 символов на поле.
+ const title='Макет konfetasvoimirukami'
+ const params=['Сладости '+totals().total,'Город '+fields.city.value,'Получение '+fields.date.value.split('-').reverse().join('.')].map(clean)
+ const build=list=>[title,...list,...params].join(', ')
+ let order=selected().map(i=>label(i)+' × '+counts[i])
+ if(build(order).length>500)order=selected().map(i=>items[i][1]+'×'+counts[i])
+ const rest=[]
+ while(build(order).length>500&&order.length)rest.unshift(order.pop())
+ const details=build(order)
+ const comment=[rest.length?'Ещё '+rest.join(', '):'',clean(fields.comment.value)].filter(Boolean).join('. ')
+ if(comment.length>500){
+  fields.comment.setCustomValidity('Сократите пожелания на '+(comment.length-500)+' символов, чтобы отправить весь состав заказа.')
+  fields.comment.reportValidity()
+  return
+ }
+ const phone=fields.phone.value.replace(/\D/g,'').length===10?'+7'+fields.phone.value.replace(/\D/g,''):clean(fields.phone.value)
+ const body=JSON.stringify({site:location.hostname,name:clean(fields.name.value),phone,comment,details,website:fields.website.value})
  sending=true
  $('#error').textContent=''
  const submit=$('form .btn')
@@ -145,10 +250,13 @@ form.onsubmit=async e=>{
   if(!res.ok||!(await res.json()).ok)throw Error()
   form.reset()
   counts.fill(0)
+  pieces.length=0
+  page=0
   refresh()
-  $('#order').hidden=true
+  $('.cartHead').hidden=true
+  orderList.hidden=true
   $('#done').hidden=false
-  cart.scrollTop=0
+  orderList.scrollTop=0
  }catch{
   $('#error').textContent='Отправку подтвердить не удалось. Данные сохранены в форме. Свяжитесь с Варварой по телефону или в ВК.'
  }finally{
