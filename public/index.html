@@ -9,8 +9,8 @@
 <link rel="preload" href="fonts/cormorantgaramond-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="app.js?v=2" defer></script>
 </head>
 <body id="top">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -29,7 +29,7 @@
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="img/master.webp" alt="" width="58" height="58"><span>Маргарита Сидорова<small>Кондитер в Гостилицах</small></span></a>
 <button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
-<nav id="nav"><a href="#catalog">Каталог</a><a href="#inside">Начинки</a><a href="#about">Обо мне</a><a href="#reviews">Отзывы</a><a href="#contact">Контакты</a></nav>
+<nav id="nav"><a href="#catalog">Каталог</a><a href="#inside">Начинки</a><a href="#estimate">Расчёт</a><a href="#about">Обо мне</a><a href="#reviews">Отзывы</a><a href="#contact">Контакты</a></nav>
 <a class="phone" href="tel:+79692077553" aria-label="Позвонить Маргарите"><svg><use href="#phone"/></svg><span>+7 969 207-75-53</span></a>
 </div></header>
 <main>
@@ -38,7 +38,7 @@
 <div class="place"><svg><use href="#pin"/></svg>Гостилицы <b>·</b> Петергоф <b>·</b> Ломоносов</div>
 <h1>Торты и десерты<br>на заказ<svg class="swash" viewBox="0 0 150 66" aria-hidden="true"><path d="M2 52Q135 5 115 56C82 40 95 3 111 27 140-13 154 18 115 56Q130 44 148 45"/></svg></h1>
 <p>Золотой силуэт, воздушные цветы или рисунок по вашей идее. Выберите начинку, а оформление придумаем вместе.</p>
-<div class="actions"><a class="btn" href="#catalog">Смотреть каталог<svg><use href="#arrow"/></svg></a><button class="link" data-order>Обсудить заказ</button></div>
+<div class="actions"><a class="btn" href="#catalog">Смотреть каталог<svg><use href="#arrow"/></svg></a><a class="link" href="#estimate">Рассчитать торт</a></div>
 </div>
 <div class="art">
 <svg class="sprig" aria-hidden="true"><use href="#bloom"/></svg>
@@ -56,28 +56,53 @@
 <div class="goods"></div>
 </section>
 <section id="inside" class="section"><div class="wrap">
-<div class="heading"><h2>Торты в разрезе</h2><p>Нажмите на фото, чтобы рассмотреть слои. Добавьте разрез к заявке как пример и выберите вкус отдельно.</p></div>
-<div class="cuts"></div>
-<div class="flavors"><h3>Какой вкус вам ближе?</h3><div id="options"></div></div>
+<div class="heading"><h2>Вкусы и разрезы</h2><p>Посмотрите, как выглядят слои. Можно выбрать разрез для примера и попросить другую начинку.</p></div>
+<div class="tasting">
+<div class="gallery">
+<button class="enlarge" aria-label="Рассмотреть разрез крупнее"><img id="slice" src="img/green.webp" alt="Разрез торта с зелёным бисквитом и ягодами"><span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M10 7v6M7 10h6"/></svg></span></button>
+<div class="cuts" aria-label="Фотографии разрезов"></div>
+<span id="caption" aria-live="polite"></span>
+</div>
+<div class="flavors">
+<h3>Выберите начинку</h3>
+<label class="include"><input type="checkbox" id="include"> Добавить выбранное фото к заявке</label><div id="options"></div>
+<p class="tasteHint">Состав и оформление согласуем при заказе.</p>
+</div>
+</div>
 </div></section>
-<section id="about" class="section wrap">
+<section class="wrap section" id="estimate">
+<div class="calcIntro"><h2>Сколько торта<br>нужно на праздник?</h2></div>
+<div class="examples"><img id="examplePhoto" src="img/sakura.webp" alt="Торт с цветущей сакурой">
+<div class="exampleText"><span id="exampleName"></span><span id="exampleTaste"></span></div>
+<div class="examplesList" aria-label="Примеры оформления"></div></div>
+<div class="calc">
+
+<p>Выберите торт, число гостей и вес одной порции.</p>
+<div class="control"><label for="guests">Гостей</label><div class="counter"><button id="minus" aria-label="Убрать одного гостя">−</button><input id="guests" type="number" min="1" max="9999" step="1" inputmode="numeric" value="10"><button id="plus" aria-label="Добавить одного гостя">+</button></div></div>
+<div class="control"><span>На человека</span><div id="sizes" aria-label="Вес порции"><button aria-pressed="false" data-size="150">150 г</button><button aria-pressed="true" data-size="200">200 г</button><button aria-pressed="false" data-size="250">250 г</button></div></div>
+<div id="summary" aria-live="polite"></div>
+<p class="note">Это ориентир без декора и доставки. Минимальный вес и итоговую стоимость уточню по вашему эскизу.</p>
+<button class="btn" id="calculate">К заявке с расчётом<svg><use href="#arrow"/></svg></button>
+</div>
+</section>
+<section id="about" class="section"><div class="wrap bio">
 <div class="author"><img loading="lazy" src="img/master.webp" width="810" height="1080" alt="Маргарита Сидорова с цветами"><svg aria-hidden="true"><use href="#bloom"/></svg></div>
 <div><h2>Меня зовут<br>Маргарита Сидорова</h2>
 <p>Пеку в Гостилицах. Часто идея для декора рождается из рассказа об имениннике.</p>
 <p>Однажды мне заказали торт для восьмилетнего мальчика, увлечённого архитектурой и инженерными системами. До трёх ночи я лепила маленькие шестерёнки из мастики.</p>
 <p>А чем увлекается ваш именинник?</p>
-<button class="btn" data-order>Рассказать о празднике<svg><use href="#arrow"/></svg></button></div>
+<button class="btn" data-order>Рассказать о празднике<svg><use href="#arrow"/></svg></button></div></div>
 </section>
 <section class="section" id="reviews"><div class="wrap">
-<div class="heading"><h2>Отзывы</h2><a href="https://vk.ru/reviews-221007724" target="_blank" rel="noopener">★ 4,8 из 5 · 4 отзыва в ВК <svg><use href="#arrow"/></svg></a></div>
+<svg class="petals" aria-hidden="true"><use href="#bloom"/></svg><div class="heading"><h2>Отзывы о тортах</h2><a href="https://vk.ru/reviews-221007724" target="_blank" rel="noopener">★ 4,8 из 5 · 4 отзыва в ВК <svg><use href="#arrow"/></svg></a></div>
 <div class="quotes"><figure><blockquote>Уже неоднократно заказываем тортики. Всё очень вкусно, красиво и с душой.</blockquote><figcaption>Ксения · 25 октября 2024</figcaption></figure>
 <figure><blockquote>Внешний вид был восторг! Начинка ооооочень вкусная. Рекомендую!!</blockquote><figcaption>Татьяна · 26 октября 2024</figcaption></figure>
-<figure><blockquote>Вкусные торты, хороший дизайн</blockquote><figcaption>Вера · 26 октября 2024</figcaption></figure></div>
+<figure><blockquote>Спасибо большое, торт был восхитительный.</blockquote><figcaption>Ольга · 25 октября 2024</figcaption></figure></div>
 </div></section>
 <section id="contact" class="wrap section">
 <div><h2>Обсудим ваш заказ?</h2><p>Напишите дату, число гостей и ваши пожелания. Заказы на торты принимаю минимум за три дня. Доставку по Санкт-Петербургу и Ленобласти согласуем отдельно.</p>
 <button class="btn" data-order>Оставить заявку<svg><use href="#arrow"/></svg></button></div>
-<div class="contacts"><a href="tel:+79692077553">+7 969 207-75-53</a><a class="max" href="https://max.ru/u/f9LHodD0cOI1b0Uc0qjRnihDjqo84Xbt6C7QgfsDCAPS7I_ZBZLkuCRnWR0" target="_blank" rel="noopener">Написать в MAX <svg><use href="#arrow"/></svg></a><a href="https://vk.ru/sidorovacake" target="_blank" rel="noopener">Сообщество ВКонтакте <svg><use href="#arrow"/></svg></a></div>
+<div class="finalArt"><img src="img/detail.webp" alt="Цветы сакуры и веточки из шоколада крупным планом"><div class="contacts"><a href="tel:+79692077553">+7 969 207-75-53</a><a class="max" href="https://max.ru/u/f9LHodD0cOI1b0Uc0qjRnihDjqo84Xbt6C7QgfsDCAPS7I_ZBZLkuCRnWR0" target="_blank" rel="noopener">Написать в MAX <svg><use href="#arrow"/></svg></a><a href="https://vk.ru/sidorovacake" target="_blank" rel="noopener">Сообщество ВКонтакте <svg><use href="#arrow"/></svg></a></div></div>
 </section>
 </main>
 <footer><div class="wrap"><span>Маргарита Сидорова · Гостилицы</span><a href="#top">Наверх ↑</a></div></footer>
@@ -92,11 +117,13 @@
 <div class="fields">
 <label>Что приготовить<select name="product"></select></label>
 <div id="price"></div>
+<label id="dessert" hidden>Вкус<select name="dessertTaste"></select></label>
 <div id="choices">
 <label>Начинка<select name="flavor"></select></label>
 <label>Разрез для примера<span class="sample"><img id="sliceThumb" alt="" hidden><select name="cut"></select></span></label>
 </div>
-<div class="pair"><label>Дата праздника<input name="date" type="date"></label><label><span id="amount">Гостей</span><input type="number" step="1" min="1" max="9999" name="count" placeholder="Например, 8"></label></div>
+<div class="pair"><label>Дата праздника<input name="date" type="date"></label><label><span id="amount">Гостей</span><input type="number" step="1" min="1" max="9999" inputmode="numeric" name="count" placeholder="Например, 8"></label></div>
+<div id="weight" hidden><label>На человека<select name="portion"><option value="150">150 г</option><option value="200" selected>200 г</option><option value="250">250 г</option></select></label><div id="total" aria-live="polite"></div></div>
 <label>Пожелания<textarea name="comment" rows="2" maxlength="400" placeholder="Увлечения именинника, надпись или ссылка на фото"></textarea></label>
 <div class="pair"><label>Ваше имя *<input autocomplete="name" name="name" maxlength="55" required></label><label>Телефон *<input type="tel" autocomplete="tel" name="phone" maxlength="22" placeholder="+7 (___) ___-__-__" required></label></div>
 <input type="hidden" name="website">
