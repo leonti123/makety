@@ -10,8 +10,8 @@
 <meta property="og:image" content="https://demo.leontiweb.ru/yartoys/img/daisy.webp">
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="fonts/lobster-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=1">
-<script src="app.js?v=1" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="app.js?v=2" defer></script>
 </head>
 <body id="top">
 <div class="demo">Демоверсия сайта · Заявки получает Леонтий</div>
@@ -53,29 +53,33 @@
 <h2 class="center">Как проходит роспись</h2>
 <p class="lead center">Приеду к вам в школу, на день рождения или корпоратив. Всё для занятия привезу с собой.</p>
 <div class="steps">
-<article><img src="img/start.webp" alt="Пряники и материалы для работы"><h3>Знакомимся с пряниками</h3><p>Каждый получает уже испечённые пряники, разноцветную глазурь и посыпки. Узнаем, какие специи придают пряникам аромат.</p></article>
-<article><img src="img/paint.webp" alt="Роспись имбирного пряника глазурью"><h3>Рисуем глазурью</h3><p>Покажу, как вести тонкую линию и заливать контур цветом. Можно повторять за мной или придумать свой узор.</p></article>
-<article><img src="img/daisy.webp" alt="Пряничный человечек и ромашка в подарочной упаковке"><h3>Забираем подарок</h3><p>Упакуем работы, чтобы довезти их домой. Вот такой букет можно подарить маме или съесть за чаем всей семьёй.</p></article>
+<article><button type="button" class="stepPhoto" aria-haspopup="dialog"><img src="img/start.webp" alt="Пряники и материалы для работы"></button><div><h3>Начинаем со специй</h3><p>Узнаем, чем пахнет пряник. Разберём фигурки, цветную глазурь и посыпки.</p></div></article>
+<article><button type="button" class="stepPhoto" aria-haspopup="dialog"><img src="img/paint.webp" alt="Роспись имбирного пряника глазурью"></button><div><h3>Рисуем глазурью</h3><p>Покажу, как обвести контур и заполнить его цветом. Узор можно придумать свой.</p></div></article>
+<article><button type="button" class="stepPhoto" aria-haspopup="dialog"><img src="img/daisy.webp" alt="Пряничный человечек и ромашка в подарочной упаковке"></button><div><h3>Забираем подарок</h3><p>Упакуем пряники. Такой букет можно подарить маме или съесть за чаем всей семьёй.</p></div></article>
 </div>
 </section>
 <section id="programs" class="block"><div class="wrap">
-<h2>Выберите программу</h2>
-<p>Цены из витрины ВКонтакте указаны для ориентира. Итог для вашей группы уточним перед записью.</p>
+<div class="catalogHead"><h2>Выберите программу</h2>
 <div class="filters" role="group" aria-label="Разделы каталога">
-<button aria-pressed="true">Роспись пряников</button><button aria-pressed="false">Другие занятия</button><button aria-pressed="false">Подарки на заказ</button>
+<button aria-pressed="true">Роспись</button><button aria-pressed="false">Другие занятия</button><button aria-pressed="false">Подарки</button>
 </div>
-<div class="grid" id="cards"></div>
+</div>
+<div class="book">
+<div id="cards"></div>
+<div id="reader"></div>
+</div>
+<p class="prices">Цены из витрины ВКонтакте указаны для ориентира. Итог уточним перед заказом.</p>
 </div></section>
 <section id="plan" tabindex="-1" class="block"><div class="wrap planner">
 <div class="summary">
-<h2>Планы на праздник</h2>
-<div class="choice"><button id="enlarge" aria-label="Рассмотреть пример"><img id="sample" alt=""></button><div><h3 id="subject"></h3><strong id="rate"></strong></div></div>
+<h2>Ваш выбор</h2>
+<div class="choice"><img id="ideaIcon" hidden alt=""><button id="enlarge" aria-label="Рассмотреть пример"><img id="sample" alt=""></button><div><h3 id="subject"></h3><span id="variant"></span><strong id="rate"></strong></div></div>
 <p id="info"></p>
-<a class="simple" href="#programs">Изменить выбор</a>
+<a class="simple" href="#programs">Другая программа</a>
 <div class="pair"><label>Желаемая дата<input form="order" name="day" type="date" required></label>
 <label><span id="amount">Участников</span><input form="order" name="qty" type="number" inputmode="numeric" min="1" max="9999" required placeholder="Сколько?"></label></div>
 <p role="alert" id="planerror"></p><div class="sharebox"><h3 id="sharetitle">Для родительского чата</h3><p>Укажите желаемую дату и количество участников. Скопируйте текст с примером для обсуждения.</p>
-<button id="share"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H4Q3 3 3 5v10h2"/></svg>Текст для чата</button></div>
+<button id="share"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H4Q3 3 3 5v10h2"/></svg>Подготовить текст для чата</button></div>
 </div>
 <form id="order" novalidate>
 <h3 id="request">Уточнить свободную дату</h3>
@@ -91,24 +95,26 @@
 <small>Это демо. Заявка придёт только Леонтию. Дата не бронируется.</small>
 </form>
 </div></section>
-<dialog aria-labelledby="shareh"><button id="close" aria-label="Закрыть">×</button><h3 id="shareh">Текст для чата</h3><p>В ссылке сохранятся только выбор, дата и количество.</p><textarea id="message" aria-label="Текст с примером" rows="9" readonly></textarea><button class="btn" id="copy">Скопировать текст</button><p id="status" role="status"></p></dialog>
+<dialog aria-labelledby="shareh"><button id="close" aria-label="Закрыть">×</button><h3 id="shareh">Текст для чата</h3><p>В ссылке сохранятся только ваш выбор, дата и количество.</p><textarea id="message" aria-label="Текст с примером" rows="9" readonly></textarea><button class="btn" id="copy">Скопировать текст</button><p id="status" role="status"></p></dialog>
 <dialog id="zoom" aria-label="Пример работы"><button aria-label="Закрыть фото">×</button><img alt=""></dialog>
 <section class="wrap block bio" id="about">
-<img src="img/master.webp" alt="Мария Антонова">
-<div><h2>Я Мария Антонова</h2><p>Я кондитер четвёртого разряда, педагог и психолог. Пеку медово-имбирные пряники и учу детей и взрослых рисовать глазурью.</p>
+<div class="portrait"><img src="img/master.webp" alt="Мария Антонова на школьном мастер-классе">
+<svg class="scene friend" aria-hidden="true" viewBox="179 350 218 323"><g class="edible"><g clip-path="url(#cookie)"><image href="img/daisy.webp" width="660" height="802" preserveAspectRatio="none"/></g></g></svg></div>
+<div><div class="greeting">Давайте знакомиться!</div><h2>Я Мария Антонова</h2><p>Я кондитер четвёртого разряда, педагог и психолог. Пеку медово-имбирные пряники и учу детей и взрослых рисовать глазурью.</p>
 <p>Для малышей выбираю простые формы, а со старшими пробуем узоры потоньше. Тему придумываем вместе до встречи.</p>
 <details><summary>С какого возраста можно участвовать?</summary><p>Начать роспись можно с трёх лет. Обычно занятие длится 30–60 минут. Для конкретной темы уточним возраст и время отдельно.</p></details>
 <details><summary>Что входит в состав пряников?</summary><p>Мука, мёд, сахар, вода, яйца, сливочное масло и специи. В глазури сухой яичный белок, сахарная пудра, ванилин и пищевой краситель. Об аллергии предупредите заранее.</p></details>
 <details><summary>Можно провести занятие для компании?</summary><p>Да, в том числе с логотипом на пряниках. Работаю как самозанятая, выдаю чек, с организациями работаю по счёту и договору.</p></details></div>
 </section>
-<section id="reviews" class="block"><div class="wrap"><h2>После мастер-класса</h2>
-<p>Оценка в ВКонтакте <b>5,0 из 5</b> по 12 отзывам</p>
+<section id="reviews" class="block"><div class="wrap"><div class="reviewsHead"><h2>После мастер-класса</h2>
+<p class="rating"><span aria-hidden="true">★★★★★</span><strong>5,0</strong> · 12 отзывов в ВК</p></div>
 <div class="reviews">
 <blockquote>Были на мастер-классе по пряникам уже дважды! Дочка их обожает! И делать, и кушать<cite>Светлана · 17 декабря 2025</cite></blockquote>
 <blockquote>У каждого получился свой особенный шедевр. Пряники очень вкусные, домашние, с волшебным уютным ароматом!<cite>Мария · 15 сентября 2025</cite></blockquote>
 <blockquote>Приглашали Марию для проведения мастер-класса на 8 марта. Все доступно и продумано. Детям очень понравилось!<cite>Татьяна · 18 марта 2025</cite></blockquote>
 </div>
-<a class="simple" href="https://vk.ru/reviews-24851188" target="_blank" rel="noopener">Все отзывы в ВК ↗</a></div>
+<div class="reviewEnd"><a class="simple" href="https://vk.ru/reviews-24851188" target="_blank" rel="noopener">Все отзывы в ВК ↗</a>
+<a class="btn" href="#programs">Выбрать программу ↑</a></div></div>
 </section>
 </main>
 <footer><div class="wrap bar"><a class="logo" href="#top"><img src="mark.svg" width="50" height="54" alt="">Пряничная фея</a><span>Мария Антонова · Ярославль</span><a href="tel:+79206535445">+7 920 653-54-45</a><a href="https://vk.ru/im/convo/-24851188" target="_blank" rel="noopener">Написать в ВК ↗</a><a class="btn" href="https://vk.ru/yartoys" target="_blank" rel="noopener">Сообщество ВК ↗</a></div></footer>
