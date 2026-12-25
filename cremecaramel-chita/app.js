@@ -2,7 +2,7 @@ const $=s=>document.querySelector(s)
 const rub=n=>n.toLocaleString('ru-RU')+' ₽'
 // Меню Ирины (прайс из MAX 15.12): [название, состав, цена, от кг]
 const MENU=[
- {id:'biscuit',tab:'Торты',name:'Бисквитный торт',short:'Бисквитный',works:['457242670','457242669','457242619','457242618','457242617','457242616'],pic:'roll-cherry',unit:'kg',album:'278509310',items:[
+ {id:'biscuit',tab:'Торты',name:'Бисквитный торт',short:'Бисквитный',works:['457242670','457242669','457242619','457242618','457242617','457242616'],pic:'roll-cherry-h',land:1,cut:'302738780',unit:'kg',album:'278509310',items:[
   ['Красный бархат','Классический бисквит красный бархат, вишнёвая начинка, крем-чиз. Ягоды по желанию можно заменить',2500],
   ['Сникерс','Шоколадный бисквит, сливочная карамель с арахисом, крем-чиз',2400],
   ['Фисташка-малина','Бисквит с фисташкой, малиновая начинка, крем-чиз с фисташковой пастой',2500],
@@ -16,6 +16,9 @@ const MENU=[
   ['Морковный','Морковный бисквит с кардамоном и жареным арахисом, апельсиновая начинка, мусс на творожном сыре и белом шоколаде',2600],
   ['Тропический','Кокосовый бисквит, начинка со свежим ананасом, кокосовый крем-чиз',2400]]},
  {id:'mousse',tab:'Торты',name:'Муссовый торт',short:'Муссовый',works:['457244279','457244278','457244276','457243555','457243554','457243553'],pic:'cat/457244279',unit:'',album:'280300140',note:'Вкусы и цену муссового торта Ирина подберёт под ваш праздник.',items:[['Подобрать вкус с Ириной','Напишите в пожеланиях, что любите: ягоды, шоколад, орехи, цитрус',0]]},
+ {id:'bomba',tab:'Торты',name:'Торт бомба',short:'Торт бомба',works:['457242501','457244320','457244291','457242618'],pic:'bomba',pos:'50% 34%',unit:'',album:'bomba',note:'Шар из бельгийского шоколада, внутри любой торт из меню весом около 1,5 кг.',items:[
+  ['Торт бомба','Шар диаметром 20 см, украшен шоколадным велюром. Топпер можно сделать по вашему заказу. Бенгальская свеча и молоточек в подарок',0],
+  ['Торт-шар из белого шоколада','Белый бельгийский шоколад, декор может быть любым. На фото шар с воланами в виде фантазийного цветка',7500]]},
  {id:'mac',name:'Макарон',short:'Макарон',works:['457244283','457244282','457244281','457244241','457244240','457243952'],pic:'4480_0',unit:'pc',min:1,album:'280302962',note:'Поштучно из наличия. На заказ один вкус — от 10 штук, ассорти — по согласованию с Ириной.',items:[
   ['Из наличия','Уточните доступные вкусы у Ирины',150],['Ассорти по согласованию','Укажите желаемые вкусы в пожеланиях',150,2],['Кофе-карамель','',150,10],['Фисташка','',150,10],['Апельсин-шоколад','',150,10],['Лесные ягоды','',150,10],['Клубника со сливками','',150,10],['Шоколад','',150,10],['Пять макарон в тубусе','Вкусы из наличия по согласованию с Ириной',800,0,'tube']]},
  {id:'candy',name:'Конфеты',short:'Конфеты',works:['457244039','457244038','457244037','457243387','457243386','457243385'],pic:'4226_0',unit:'pc',min:8,album:'280302902',items:[
@@ -55,11 +58,12 @@ function renderMenu(){
  const c=MENU.find(m=>m.id===category)
  for(const b of $('#tabs').children)b.setAttribute('aria-selected',b.dataset.m===(c.tab||c.id))
  const sub=c.tab?`<div class="msub">${MENU.filter(m=>m.tab===c.tab).map(m=>`<button data-sub="${m.id}" aria-pressed="${m.id===c.id}">${m.short}</button>`).join('')}</div>`:''
+ const cut=c.cut&&CATALOG.find(a=>a.id===c.cut)
  const works=(c.works||[]).map(pid=>`<button data-work="${pid}" aria-label="${c.name}: открыть фото работы"><img loading="lazy" src="img/cat/${pid}.webp" alt=""></button>`).join('')
- $('#menuBox').innerHTML=`${sub}<figure class="mpic"><img src="img/${c.pic}.webp" alt="${c.name}">${works?`<div class="works">${works}</div>`:''}<a class="under" href="#catalog" data-cat="${c.album}">Все фото работ в каталоге ↓</a></figure><div class="mlist"><h3>${c.name}</h3>${c.note?`<p class="mnote">${c.note}</p>`:''}${c.items.map((it,i)=>`<div class="mrow"><div><strong>${it[0]}</strong>${it[1]?`<small>${it[1]}</small>`:''}</div><em>${priceText(c,it)}</em><button class="pick" data-pick="${c.id}|${i}" aria-label="Выбрать: ${c.name}, ${it[0]}">Выбрать</button></div>`).join('')}</div>`
+ $('#menuBox').innerHTML=`${sub}<figure class="mpic${c.land?' land':''}"><img src="img/${c.pic}.webp" alt="${c.name}"${c.pos?` style="object-position:${c.pos}"`:''}>${works?`<div class="works">${works}</div>`:''}${cut?`<div class="cut"><h4>Торт в разрезе</h4><div class="cutrow">${cut.photos.slice(0,7).map(pid=>`<button data-work="${pid}" data-album="${cut.id}" aria-label="Торт в разрезе: открыть фото"><img loading="lazy" src="img/cat/${pid}.webp" alt=""></button>`).join('')}</div></div>`:''}<a class="under" href="#catalog" data-cat="${cut?cut.id:c.album}">${cut?'Все торты в разрезе':'Все фото работ в каталоге'} ↓</a></figure><div class="mlist"><h3>${c.name}</h3>${c.note?`<p class="mnote">${c.note}</p>`:''}${c.items.map((it,i)=>`<div class="mrow"><div><strong>${it[0]}</strong>${it[1]?`<small>${it[1]}</small>`:''}</div><em>${priceText(c,it)}</em><button class="pick" data-pick="${c.id}|${i}" aria-label="Выбрать: ${c.name}, ${it[0]}">Выбрать</button></div>`).join('')}</div>`
  $('#menuBox').querySelector('[data-cat]').onclick=e=>showCat(e.currentTarget.dataset.cat)
  $('#menuBox').querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{category=b.dataset.sub;renderMenu()})
- $('#menuBox').querySelectorAll('[data-work]').forEach(b=>b.onclick=()=>{showCat(c.album,false);openPhoto(cat.photos.indexOf(b.dataset.work))})
+ $('#menuBox').querySelectorAll('[data-work]').forEach(b=>b.onclick=()=>{showCat(b.dataset.album||c.album,false);openPhoto(cat.photos.indexOf(b.dataset.work))})
 }
 renderMenu()
 $('#fillings a[href="#shop"]').onclick=()=>{
@@ -219,7 +223,8 @@ const photo=$('#photo')
 function openPhoto(i){
  pos=(i+cat.photos.length)%cat.photos.length
  $('#big').src=`img/cat/${cat.photos[pos]}.webp`;$('#big').alt=`${cat.name}, фото ${pos+1}`
- $('#pcount').textContent=`${cat.name} · ${pos+1} из ${cat.photos.length}`
+ const label=cat.names?.[cat.photos[pos]]
+ $('#pcount').textContent=`${cat.name}${label?' · '+label:''} · ${pos+1} из ${cat.photos.length}`
  if(!photo.open)photo.showModal()
 }
 $('#gallery').onclick=e=>{const b=e.target.closest('[data-i]');if(b)openPhoto(+b.dataset.i)}
