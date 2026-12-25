@@ -1,0 +1,122 @@
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const items=[
+['Королевская корзина',4400,1,'Грецкие орехи, миндаль, кешью и фундук в пакетиках с лентами. В центре финики, курага, инжир, чернослив и ягоды.'],
+['Орехи и сухофрукты',3100,1,'Каждый сорт орехов упакую отдельно. К ним добавлю вяленую хурму, инжир, финики и киви.'],
+['Букет из фисташек',2400,3,'Фисташковые колоски, красный перец чили и веточки лавра в крафтовой бумаге.'],
+['Корзина с топпером на выбор',3100,1,'Сухофрукты в белой плетёной корзине. Можно добавить поздравительную надпись на шпажке. Базовая цена указана без неё.'],
+['Сумочка с сухофруктами',1800,1,'Небольшая сумочка с фруктовой розочкой. Цвет упаковки подберём при заказе.'],
+['Розы в деревянном ящике',3800,1,'Сухофрукты и цукаты в деревянном ящике с верёвочной ручкой и бантом.'],
+['Розовая сумочка',2400,1,'Композиция с розами из сухофруктов в прозрачной упаковке с атласной лентой.'],
+['Корзина с розами',3100,1,'В середине две жёлтые розы из сухофруктов. Вокруг них разноцветные цукаты и ягоды. На белой ручке розовый бант.'],
+['Сладости в розовом букете',3500,2,'Мармелад, жевательные конфеты и шоколадные батончики. Можно выбрать любимые вкусы.'],
+['Закуски в деревянном ящике',4000,3,'Розочки из мясной нарезки и сыр на шпажках. Текст для топпера можно предложить в заявке.'],
+['Большая корзина с бантом',5000,1,'Сухофрукты и орехи в тёмной корзине с бордовым бантом. Цена на момент публикации, уточню её перед сборкой.'],
+['Сердце из 60 Raffaello',4000,2,'Выложу конфеты в форме сердца и обрамлю розовой бумагой. Оформление центра обсудим отдельно.'],
+['Конверт с закусками',3000,3,'Мясные и сырные закуски, хрустящие снеки в отдельных кулёчках. Упаковка с газетным рисунком.'],
+['Чипсы и шоколад',1900,2,'В одном букете шоколадные батончики, чипсы и газировка. Укажите любимые вкусы.'],
+['Букет с фруктовой розой',3500,1,'Роза в центре, а вокруг неё круги из сухофруктов и орехов.'],
+['Корзина с сыром и колбасками',2700,3,'Сырные шарики и мясные закуски в плетёной корзинке. Размер M.'],
+['Протеиновый букет',4200,2,'Букет из разных протеиновых батончиков с голубой и розовой лентами.'],
+['Букет к ужину',3300,3,'Паста, масло, специи и другие продукты в одном букете. Можно собрать под любимое блюдо.'],
+['Рыбка и снеки',2200,3,'К рыбе добавлю солёные закуски в отдельных пакетиках.'],
+['Детский букет',1600,2,'Вафли, шоколадные батончики и конфеты с большим светлым бантом.'],
+['Букет сладостей XL',4500,2,'Большой круглый букет с разноцветными сладостями. Расскажите, какие конфеты любит ребёнок.'],
+['Сердце из мини-батончиков',2700,2,'Конфеты из молочного шоколада в форме сердца. На фото миниатюрные Snickers, Mars и Twix.'],
+['Круглый букет из конфет',2100,2,'Белые фантики по центру и яркое красное обрамление по краю.'],
+['Мясной букет с перцем',5500,3,'Колбаски, орехи, лайм и острый перец. Точный состав и оформление согласуем отдельно.'],
+['Сырная корзина с орехами',4500,3,'Плетёная корзина с сыром, мясными закусками и орехами в порционных пакетиках.'],
+['Букет с лимоном и сыром',5000,3,'Сыр, колбаски, лимон и фисташковые колоски в светлой упаковке с красной лентой.'],
+['Конфета 90–100 см',2300,2,'Что положить внутрь? От выбора зависят размер и цена.','candy'],
+['Конфета 140–150 см',3000,2,'Что положить внутрь? От выбора зависят размер и цена.','candy'],
+['Торт из снеков с боксом',0,3,'Соберу ярусы из напитков, чипсов и сухариков, а рядом положу бокс с любимыми снеками.'],
+['Своя идея',0,0,'Опишите, кому готовите подарок, какие продукты добавить и на какой бюджет ориентироваться.','20'],
+['Свежие фрукты в корзине',0,1,'Виноград, бананы, яблоки и цитрусовые. Подберём фрукты по сезону.']
+].map(([name,price,cat,desc,pic],id)=>({id,name,price,cat,desc,src:'img/'+(pic||String(id).padStart(2,'0'))+'.webp'}));
+const sequence=[7,2,19,0,16,5,12,4,26,27,1,30,3,14,9,21,28,8,6,15,20,22,18,17,10,13,11,24,23,25];
+const money=n=>n?n.toLocaleString('ru-RU')+' ₽':'По запросу';
+const filters=['Все','Фрукты и орехи','Сладости','Закуски'];
+let category=0,limit=8;
+$('.filters').innerHTML=filters.map((s,i)=>'<button data-category="'+i+'">'+s+'</button>').join('');
+function render(){
+ const max=+$('#budget').value;
+ const found=sequence.map(i=>items[i]).filter(o=>(!category||o.cat===category)&&(!max||o.price&&o.price<=max));
+ $$('.filters button').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===category)));
+ $('.grid').innerHTML=found.slice(0,limit).map(o=>`<button class="card" data-id="${o.id}"><span class="frame"><img src="${o.src}" alt=""></span><h3>${o.name}</h3><span class="bottom"><b>${money(o.price)}</b><i aria-hidden="true">↗</i></span></button>`).join('')||'<p class="empty">В этом бюджете пока нет примеров. Измените сумму или выберите другой состав.</p>';
+ $('.more').hidden=found.length<=limit;
+ $('.more').textContent='Показать ещё ('+(found.length-limit)+')';
+}
+$('.filters').onclick=e=>{if(e.target.matches('button')){category=+e.target.dataset.category;limit=8;render()}};
+$('#budget').onchange=()=>{limit=8;render()};
+$('.more').onclick=()=>{limit=sequence.length;render();$$('.card')[8]?.focus({preventScroll:true})};
+render();
+const height=$('#height'),slider=$('#slider');
+function compare(){
+ const n=height.valueAsNumber,ok=height.validity.valid&&Number.isInteger(n);
+ $('.result').textContent=ok?[[90,100,'Средняя'],[140,150,'Большая']].map(([a,b,label])=>label+(n<a?' выше на '+(a-n)+'–'+(b-n)+' см':n>b?' ниже на '+(n-b)+'–'+(n-a)+' см':' примерно в рост')+'.').join(' '):'Укажите целое число от 50 до 200 см.';
+ $('#cm').textContent=ok?n+' см':'—';
+ $('.comparePic').style.setProperty('--growth',ok?n/2+'%':'0%');
+ if(ok)slider.value=n;
+ $$('.choose button').forEach(b=>b.disabled=!ok);
+}
+slider.oninput=()=>{height.value=slider.value;compare()};
+height.oninput=compare;compare();
+const dialog=$('dialog'),form=$('form'),fields=form.elements;
+let active,sending=false,fromScale=false;
+function menu(open){$('#links').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',String(open))}
+document.addEventListener('click',e=>{
+ if(e.target.closest('#menu'))return menu(!$('#links').classList.contains('open'));
+ menu(false);
+ const b=e.target.closest('[data-id]');
+ if(b)show(items[+b.dataset.id],!!b.closest('.choose'));
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+const candy=()=>active.id===26||active.id===27;
+const options=()=>$$('#options input:checked').map(i=>i.value);
+function total(){return money(active.price+(active.id===3&&options().length?100:0))}
+function show(o,fit){
+ active=o;fromScale=fit;dialog.removeAttribute('aria-label');
+ $('#success').hidden=form.hidden=true;$('.view').hidden=false;
+ $('#photo').src=o.src;$('#photo').alt=o.name;
+ $('#product').textContent=o.name;$('#desc').textContent=o.desc;
+ const opts=candy()?['Леденцы','Мармелад','Шоколад','Чипсы','Сок','Кола','Тесто для лепки']:o.id===3?['Топпер (+100 ₽)']:[];
+ $('#options').innerHTML=opts.map(s=>'<label><input type="checkbox" value="'+s+'">'+s+'</label>').join('');
+ $('#cost').textContent=total();form.reset();
+ dialog.setAttribute('aria-labelledby','product');dialog.showModal();dialog.scrollTop=0;
+}
+$('#options').onchange=()=>$('#cost').textContent=total();
+$('.close').onclick=$('#success button').onclick=()=>dialog.close();
+dialog.oncancel=e=>{if(sending)e.preventDefault()};
+dialog.onclick=e=>{if(e.target===dialog&&!sending){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}};
+function selection(){return [active.name,fromScale?'рост '+height.value+' см':'',...options(),total()].filter(Boolean).join(', ')}
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).format(new Date());
+$('#order').onclick=()=>{
+ $('.view').hidden=true;form.hidden=false;$('#choice').textContent=selection();$('#error').textContent='';
+ fields.date.min=today();dialog.setAttribute('aria-label','Заявка на подарок');dialog.removeAttribute('aria-labelledby');
+ dialog.scrollTop=0;$('.back').focus({preventScroll:true});
+};
+$('.back').onclick=()=>{$('.view').hidden=false;form.hidden=true;dialog.removeAttribute('aria-label');dialog.setAttribute('aria-labelledby','product');dialog.scrollTop=0;$('#order').focus({preventScroll:true})};
+  const LEAD_URL = "https://script.google.com/macros/s/AKfycby3_mdaCfx-Kv0MWD1RiwXnmTO47GtAS9zrH0WZsPcyeEGYHIRrXQjAU_EtMCfIypOW/exec";
+form.oninput=()=>{$('#error').textContent=''};
+form.onsubmit=async e=>{
+ e.preventDefault();if(sending)return;
+ const error=$('#error');
+ function invalid(input,msg){error.textContent=msg;input.focus();error.scrollIntoView({block:'nearest'})}
+ const clean=s=>s.replace(/\s+/g,' ').trim();
+ const name=clean(fields.name.value),phone=clean(fields.phone.value);
+ if((name.match(/\p{L}/gu)||[]).length<2)return invalid(fields.name,'Укажите имя, минимум две буквы.');
+ if(!/^\+?[\d\s()-]+$/.test(phone)||!/^([78]?\d{10})$/.test(phone.replace(/\D/g,'')))return invalid(fields.phone,'Проверьте номер телефона. Пример +7 999 123-45-67.');
+ if(!fields.date.validity.valid)return invalid(fields.date,'Проверьте дату. Выберите сегодня или более поздний день.');
+ const details=['Макет reginka',selection(),fields.city.value,fields.how.value,fields.date.value.split('-').reverse().join('.')].filter(Boolean).join(', ');
+ const payload={site:location.hostname,name,phone,details,comment:clean(fields.comment.value),website:fields.website.value};
+ sending=true;error.textContent='';
+ const controls=$$('form button,form input,form textarea,form select,.close');
+ controls.forEach(b=>b.disabled=true);$('#submit').textContent='Отправляю…';
+ try{
+ const res=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:AbortSignal.timeout(25000)});
+ if(!res.ok||!(await res.json()).ok)throw Error();
+ form.hidden=true;$('#success').hidden=false;$('#success').focus();dialog.scrollTop=0;
+ }catch{
+ error.innerHTML='Не удалось подтвердить отправку. Можно <a href="https://vk.ru/im/convo/-233020636" target="_blank" rel="noopener">написать Регине в ВК</a> или <a href="tel:+79603378349">позвонить</a>.';
+ }finally{sending=false;controls.forEach(b=>b.disabled=false);$('#submit').textContent='Отправить тестовую заявку'}
+};

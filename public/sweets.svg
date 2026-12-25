@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="70" height="250" viewBox="0 0 70 250">
+ <defs>
+ <linearGradient id="film"><stop stop-color="#900939"/><stop offset=".23" stop-color="#e12c53"/><stop offset=".54" stop-color="#ff5871"/><stop offset=".9" stop-color="#c00a49"/><stop offset="1" stop-color="#a10b36"/></linearGradient>
+ <pattern width="57" height="39" patternUnits="userSpaceOnUse" id="sweets" patternTransform="rotate(-17)">
+ <rect width="57" height="39" fill="#be1046"/><rect width="39" height="16" rx="3" x="1" y="1" fill="#ffb534"/><rect x="4" y="5" width="31" height="7" rx="3" fill="#fff0dc"/>
+ <rect width="43" height="18" rx="2" x="12" y="19" fill="#fdf2d8"/><path d="M12 32q10-8 22-4t21-3v12H12" fill="#f24d26"/><circle cx="49" cy="9" r="7" fill="#fda0be"/><circle cx="5" cy="27" r="5" fill="#80b68c"/>
+ </pattern>
+ <g id="bow"><path fill="url(#film)" d="M24 37 6 6 16 8 20 1 32 7 44 2 50 7 64 3 45 37 62 47H8Z"/><path d="M20 3 35 37 45 4M13 8l17 30" fill="none" stroke="#fff" opacity=".35" stroke-width="2"/>
+ <path d="M33 35Q3 10 3 30t30 5Q64 9 65 28t-32 7M34 34Q14 43 2 66M34 34Q57 44 67 57" fill="none" stroke="#e81b65" stroke-width="7"/>
+ <ellipse cx="34" cy="34" rx="7" ry="6" fill="#ac093e"/></g>
+ </defs>
+ <rect x="5" y="43" width="60" height="164" fill="url(#sweets)" rx="7"/><rect x="5" y="43" width="60" height="164" fill="url(#film)" opacity=".22" rx="7"/>
+ <path stroke="white" opacity=".42" stroke-width="4" d="M17 47V201M24 47v47"/>
+ <use href="#bow"/><use href="#bow" transform="rotate(180 35 125)"/>
+</svg>
