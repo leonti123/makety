@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#faf6ea">
+<title>Эдель • Цветочная лавка в Челябинске</title>
+<link rel="icon" href="img/flower.webp">
+<link rel="preload" href="fonts/cormorantgaramond-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/432.webp" as="image">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<div class="demo">Демо-макет сайта <span>·</span> Тестовые заявки получает Леонтий</div>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="img/edel.webp" alt="Эдель"><span>Цветочная лавка</span></a>
+<nav id="menu"><a href="#catalog">Витрина</a><a href="#spring">К 8 Марта</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav>
+<a class="tel" href="tel:+79220190510"><svg viewBox="0 0 24 24"><path d="M7 3H4Q2 3 3 8Q6 19 17 21Q21 22 21 19V17L16 14L13 16Q9 14 8 11L10 8Z"/></svg>+7 922 019-05-10</a>
+<button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+</div></header>
+<main>
+<section class="hero">
+<div class="wrap spread">
+<div class="intro">
+<div class="place"><svg viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0q0 5-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Челябинск, Горького, 12А</div>
+<h1>Цветы с вашей<br><em>открыткой</em></h1>
+<p>Соберём букет или корзину и доставим по&nbsp;Челябинску. А на открытке будут ваши слова.</p>
+</div>
+<div class="portrait" id="portrait">
+<div class="frame"><div class="shot">
+<img src="img/432.webp" width="960" height="1280" alt="В корзине кремовые и жёлтые розы, веточки хвои и лиловая открытка" fetchpriority="high">
+<div class="inscription"><span id="ink"></span></div>
+</div></div>
+</div>
+<div class="write">
+<label for="greeting">Примерьте надпись на открытке</label>
+<div class="field"><svg viewBox="0 0 24 24"><path d="M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4M4 20h16"/></svg><input id="greeting" type="text" maxlength="36" placeholder="Например, Люблю тебя!" value="С днём рождения!"><small id="count"></small></div>
+<div class="actions"><button class="primary" data-order="432">Выбрать корзину</button><a class="link" href="#catalog">Все букеты <span>↓</span></a></div>
+</div>
+</div>
+</section>
+<section class="wrap block" id="catalog">
+<div class="heading"><h2>Витрина <em>Эдель</em></h2><p>Букеты и композиции от 650 ₽. Выберите пример, а флорист уточнит, какие цветы есть на вашу дату и сколько будет стоить работа.</p></div>
+<div class="filters" aria-label="Категории"></div>
+<div class="grid" id="goods"></div>
+<button class="border" id="more">Показать ещё</button>
+</section>
+<section id="spring" class="paper">
+<div class="wrap block split">
+<div class="pair" aria-hidden="true"><strong>8</strong><span>Марта</span></div>
+<div>
+<h2>Тюльпаны<br><em>к 8 Марта</em></h2>
+<p id="offer">При предзаказе до 15 января 2027 года один тюльпан стоит 150 ₽. Выберите количество и любимый оттенок.</p>
+<div class="row"><label>Количество<input id="qty" type="number" min="1" max="9999" step="1" inputmode="numeric" value="15"></label>
+<label>Оттенок<select id="shade"><option>Розовый</option><option>Белый</option><option>Красный</option><option>Кремовый</option><option>Фиолетовый</option><option>Бело-розовый</option><option>Красно-белый</option><option>Красно-жёлтый</option><option>Микс</option></select></label></div>
+<output id="total" for="qty"></output>
+<p class="hint">Оформление и доставку обсудим отдельно.</p>
+<button class="primary" data-order="tulip">Оставить предзаказ</button>
+</div></div></section>
+<section class="wrap block" id="delivery">
+<div class="heading"><h2>Заказ и <em>доставка</em></h2><p>Ксения и Олеся помогут выбрать цветы и оформление. Если у вас есть свой замысел, расскажите о нём флористу.</p></div>
+<div class="split help"><div>
+<details open><summary>Как получить букет?</summary><p>Заберите его в лавке на Горького, 12А или закажите доставку по Челябинску. Стоимость и время доставки флорист уточнит по адресу.</p></details>
+<details><summary>Сколько стоят отдельные цветы?</summary><p>Цены с витрины ВК. Красная роза 220 или 250 ₽, роза микс 150 или 180 ₽, кустовая роза 100 ₽. Хризантема 250 или 350 ₽, одноголовая 400 ₽.</p><p>Диантус 120 ₽, орхидея 180 ₽, альстромерия и гипсофила по 200 ₽, ветка нобилиса 500 ₽. Состав и стоимость готового букета согласуем отдельно.</p><p>Букет дня стоит 950 ₽. Уточните у флориста, какие цветы в него входят.</p></details>
+<details><summary>Что можно добавить к цветам?</summary><p>Подпишем открытку, подберём деревянную бирку, топпер, воздушные шары или мягкую игрушку. Можно надуть ваши шары гелием. В лавке также есть коробки и подарочные пакеты.</p></details>
+<details><summary>А если букет нужен на свадьбу?</summary><p>Укажите дату, оттенки платья и любимые цветы. Подберём оттенки бутонов и зелень к образу невесты.</p></details>
+<details><summary>Как ухаживать за букетом зимой?</summary><p>С мороза оставьте цветы в упаковке на 10–15 минут. Обновите срезы и поставьте в чистую прохладную воду подальше от батарей.</p></details>
+<button class="primary" data-order="own">Обсудить свой букет</button>
+</div><div class="extras"><img src="img/116.webp" alt="Мини-открытки с цветами"><img src="img/052.webp" alt="Букет с мягким мишкой"></div></div>
+</section>
+<section class="reviews" aria-label="Отзывы покупателей"><div class="wrap split">
+<blockquote>«Ксения, отличный флорист. Прикрепила фото, просто восторг. Цветочки все свежие, стояли долго.»<cite>Из отзывов Эдель · 4 декабря 2026</cite></blockquote>
+<blockquote>«Прекрасный букет мне собрали в этой цветочной студии, быстро и с учетом пожеланий!»<cite>Из отзывов Эдель · 11 ноября 2026</cite></blockquote>
+</div></section>
+</main>
+<footer id="contacts">
+<div class="wrap foot">
+<div><a class="brand" href="#top"><img src="img/edel.webp" alt="Эдель"><span>Цветочная лавка</span></a><p class="slogan">Тонко. Красиво. С любовью.</p></div>
+<div><h3>Челябинск</h3><p>ул. Горького, 12А<br>Ежедневно с 9:00 до 21:00</p><p id="holiday">31 декабря до 15:00<br>1–3 января выходные</p><a class="link" target="_blank" rel="noopener" href="https://yandex.ru/maps/56/chelyabinsk/?text=Челябинск%2C%20улица%20Горького%2C%2012А">Открыть на карте ↗</a></div>
+<div><h3>Флористы</h3><p><a href="tel:+79220190510">+7 922 019-05-10 · Ксения</a><br><a href="tel:+79514791619">+7 951 479-16-19 · Олеся</a></p><a target="_blank" rel="noopener" href="https://vk.ru/edel_flowers74" class="link">Мы ВКонтакте ↗</a></div>
+</div></footer>
+<dialog id="order" aria-labelledby="nameOf">
+<button class="close" aria-label="Закрыть">×</button>
+<div class="layout">
+<div class="chosen"><img id="photo" alt=""><h2 id="nameOf"></h2><p id="description"></p></div>
+<form id="request" novalidate>
+<p class="notice">Демо-форма. Заявка придёт только Леонтию. Для проверки укажите вымышленные данные.</p>
+<label>Текст открытки<input id="card" maxlength="36" placeholder="По желанию"></label>
+<div class="row"><label>Получение<select id="how"><option>Самовывоз</option><option>Доставка</option></select></label><label>Дата<input id="day" type="date"></label></div>
+<label>Добавить к заказу<select id="extra"><option>Без дополнений</option><option>Мягкая игрушка</option><option>Топпер</option><option>Воздушные шары</option><option>Деревянная бирка</option></select></label>
+<label>Пожелания<textarea id="wish" rows="2" maxlength="320" placeholder="Бюджет, время, что добавить к цветам"></textarea></label>
+<div class="row"><label>Имя<input id="person" required maxlength="45" autocomplete="off"></label><label>Телефон<input id="phone" type="tel" required maxlength="22" placeholder="+7 999 000-00-00" autocomplete="off"></label></div>
+<input name="website" type="hidden">
+<div role="alert" id="error"></div>
+<button class="primary" id="send">Отправить заявку</button>
+</form>
+<div id="thanks" hidden role="status"><h3>Спасибо, заявка принята!</h3><p>Это тест. Заявка отправлена Леонтию.</p><button class="border" id="back">Вернуться на сайт</button></div>
+</div>
+</dialog>
+</body></html>

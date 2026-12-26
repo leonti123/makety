@@ -1,0 +1,8 @@
+@font-face{font-family:Display;src:url(fonts/cormorantgaramond-italic-cyrillic.woff2);font-weight:500 700;font-style:italic;font-display:swap;unicode-range:U+0400-052F,U+2116,U+20BD}
+@font-face{font-family:Display;src:url(fonts/cormorantgaramond-italic-latin.woff2);font-weight:500 700;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF}
+@font-face{font-family:Display;src:url(fonts/cormorantgaramond-normal-cyrillic.woff2);font-weight:500 700;font-style:normal;font-display:swap;unicode-range:U+0400-052F,U+2116,U+20BD}
+@font-face{font-family:Display;src:url(fonts/cormorantgaramond-normal-latin.woff2);font-weight:500 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF}
+@font-face{font-family:Pen;src:url(fonts/great-vibes-cyrillic.woff2);font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0400-052F,U+2116,U+20BD}
+@font-face{font-family:Pen;src:url(fonts/great-vibes-latin.woff2);font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF}
+@font-face{font-family:Text;src:url(fonts/manrope-normal-cyrillic.woff2);font-weight:400 800;font-style:normal;font-display:swap;unicode-range:U+0400-052F,U+2116,U+20BD}
+@font-face{font-family:Text;src:url(fonts/manrope-normal-latin.woff2);font-weight:400 800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF}
