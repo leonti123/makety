@@ -75,11 +75,7 @@ h2{font-size:clamp(52px,5.3vw,78px)}
 [hidden]{display:none!important}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
 .split p{margin:18px 0}
-.pair,.extras{display:flex;align-items:center}
-.pair{position:relative;min-height:320px;justify-content:center;text-align:center;flex-direction:column;isolation:isolate}
-.pair:before{content:'';position:absolute;inset:auto 0 -18% -16%;z-index:-1;background:url(img/flower.webp) center/cover;aspect-ratio:773/656;width:60%;mask-image:radial-gradient(ellipse,#000 45%,transparent 73%)}
-.pair strong{font:500 235px/.9 Display;color:var(--gold)}
-.pair span{font:normal 75px/1 Pen;color:var(--olive);transform:rotate(-9deg)}
+.extras{display:flex;align-items:center}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .row>*{min-width:0}
 #total{display:block;font-size:34px;margin:24px 0 0}
@@ -95,9 +91,7 @@ details p{font-size:16px!important;margin-bottom:4px!important}
 .extras img{width:53%;aspect-ratio:3/4;border:7px solid white;box-shadow:0 10px 24px #4e482324;transform:rotate(-7deg)}
 .extras img+img{transform:rotate(6deg);margin:65px 0 0 -9%}
 .reviews{background:#374831;color:#fff9e6}
-.reviews .wrap{padding:55px 0;align-items:start}
 blockquote{margin:0;font:500 29px/1.2 Display}
-blockquote cite{display:block;font:500 14px Text;margin-top:18px;color:#eddbb1}
 footer{position:relative;isolation:isolate}
 footer:before{left:0;width:32%;height:100%;background:url(img/peaks.webp) bottom left/cover no-repeat;z-index:-1;opacity:.5}
 .foot{padding:65px 0 85px;align-items:start;gap:30px;line-height:1.9}
@@ -192,15 +186,12 @@ h2{font-size:46px}
 .product small{font-size:12px}
 #more{margin-top:23px}
 .split{display:block}
-.pair{display:none}
 #spring{position:relative;isolation:isolate}
-#spring:after{content:'';position:absolute;top:0;right:0;width:36%;aspect-ratio:1;background:url(img/flower.webp) center/cover;mask-image:radial-gradient(ellipse,#000 42%,transparent 73%);z-index:-1}
 #spring h2{font-size:43px}
 .extras{width:86%;margin:30px auto 0}
 .help{margin-top:4px}
 summary{font-size:25px}
 blockquote{font-size:24px}
-blockquote+blockquote{margin-top:32px}
 .foot{padding:45px 0;gap:24px;flex-direction:column}
 footer:before{width:95%}
 .layout{display:block}
@@ -260,4 +251,140 @@ form input,select,textarea{padding:9px 7px}
 @media(max-width:430px){
   .filters{gap:4px;justify-content:space-between}
   .filters button{font-size:clamp(11px,3.2vw,13px);padding:11px 1.7vw}
+}
+/* Витрина */
+.filters{margin-bottom:14px}
+.tools,#tones,#tones button,.turn,#colors,.quant,#sizes{display:flex;align-items:center}
+.tools{justify-content:space-between;margin-bottom:26px;gap:12px;border-bottom:1px solid #d5c9ad;padding-bottom:12px}
+#tones{gap:4px 26px;flex-wrap:wrap}
+#tones button{gap:8px;font-size:14px;padding:10px 0;position:relative}
+#tones button[aria-pressed=true]{font-weight:750}
+#tones button[aria-pressed=true]:after{content:'';position:absolute;bottom:2px;background:var(--gold);height:1px;width:100%}
+#tones button:not(:first-child):before,#colors button:before{content:'';width:16px;aspect-ratio:1;border-radius:100%;background:var(--swatch);box-shadow:inset 0 0 0 1px #59300c26}
+#shown{white-space:nowrap;opacity:.82}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.product{align-self:stretch;border-radius:9px;overflow:hidden;isolation:isolate;min-width:0;background:#3c462c}
+.product img{border-radius:0;height:100%;aspect-ratio:3/4;position:relative;z-index:-1;transition:scale .45s}
+.product:before{content:'';position:absolute;inset:30% 0 0;background:linear-gradient(transparent 35%,#15190fbd);pointer-events:none}
+.product:after{top:auto;bottom:16px;right:13px;width:32px;line-height:32px;color:#fffdf9;border:1px solid #fffc;font-size:19px;background:#31291e36}
+.caption{position:absolute;left:0;bottom:0;padding:14px 52px 18px 17px;color:#fffefa;text-shadow:0 1px 5px #1c2119a8}
+.product strong{font-size:clamp(21px,1.9vw,28px);line-height:1.04;padding:0;text-wrap:balance}
+.product small{color:inherit;font-weight:600;display:block;margin-top:8px}
+.featured{grid-column:span 2;grid-row:span 2}
+.featured img{position:absolute;inset:0}
+.featured .caption{padding:0 68px 28px 30px}
+.featured strong{font-size:clamp(36px,3.8vw,52px)}
+.featured:after{width:48px;line-height:48px;bottom:30px;right:24px;font-size:25px}
+.count1,.count2,.count3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.count1{grid-template-columns:min(100%,386px);justify-content:center}
+.count2{justify-content:center;grid-template-columns:repeat(2,minmax(0,386px))}
+@media(hover:hover){
+.product:hover img{scale:1.035}
+.product:hover:after{background:#fffaf0;color:var(--ink)}
+}
+/* Схема заказа */
+#spring{background-color:#f7ecd9;background-image:linear-gradient(120deg,#f8dcc578,transparent 70%),var(--texture);border-block:1px solid #d8caae}
+#spring .split{display:grid;grid-template-columns:44% 49%;gap:0;justify-content:space-between;align-items:start}
+.spring-head{align-self:end}
+.study{grid-area:1/1/3/2;position:relative;display:grid;justify-items:center;align-self:center;isolation:isolate}
+#spring .study{padding:0 4% 5%;border:1px solid #bba475;border-radius:53% 53% 6px 6px / 47% 47% 6px 6px;outline:1px solid #bd996a7d;outline-offset:7px;background:#fffcf390}
+.study svg{width:100%;height:auto;stroke:none;fill:none;overflow:visible}
+.study strong{font:500 36px/1.2 Display;margin:12px 0 2px}
+.study small{font-size:13px}
+#spring h2{font-size:clamp(50px,5vw,71px)}
+#spring h2 em{display:block}
+.colorHeading{font-size:14px;font-weight:700}
+#colorName{margin-left:8px;font-weight:500}
+#colors{margin:4px 0 16px;max-width:415px;justify-content:space-between}
+#colors button{width:11%;aspect-ratio:1;display:grid;place-items:center}
+#colors button:before{display:block;width:70%}
+#colors button[aria-pressed=true]:before{outline:2px solid #624d29;outline-offset:3px}
+.quant{gap:12px;margin:9px 0;max-width:415px}
+#sizes{gap:8px;flex:1}
+#sizes button{flex:1;background:#fffdf7ab;border:1px solid var(--line);border-radius:50px;height:46px;font-weight:650}
+#sizes button[aria-pressed=true]{background:var(--olive);color:#fff;border-color:var(--olive)}
+#qty{margin:0;width:26%;text-align:center;height:46px}
+.chosen .study{grid-row:1/3;grid-column:auto}
+.chosen .study :is(strong,small){display:none}
+/* Отзывы */
+.reviews{position:relative;overflow:hidden;background:radial-gradient(ellipse at 30% 80%,#506042,transparent 78%),#2b3c2b}
+#album{display:grid;grid-template-columns:36% 58%;justify-content:space-between;align-items:center;padding:80px 0;min-height:560px;touch-action:pan-y pinch-zoom}
+.souvenir{width:78%;margin:auto;position:relative;transform:rotate(-5deg);background:#fffaf0;padding:10px 10px 32px;box-shadow:0 22px 34px #16271570}
+.souvenir:before{content:'';position:absolute;top:-11px;left:33%;width:34%;height:28px;transform:rotate(8deg);background:#e2c482cf}
+.souvenir img{aspect-ratio:4/5}
+.words{min-width:0}
+.words h2{font-size:clamp(48px,4.7vw,68px)}
+.words em{color:#ebc888}
+.words blockquote{margin:27px 0 18px;line-height:1.24;font-size:clamp(25px,2.1vw,32px);max-width:655px;text-wrap:pretty;letter-spacing:-.01em}
+.words blockquote:before{content:'«'}
+.words blockquote:after{content:'»'}
+#signature{font-size:14px;color:#f5ddb1}
+.turn{gap:18px;margin-top:32px}
+.turn button{border:1px solid #fff9d583;border-radius:50%;width:48px;height:48px;font:24px/1 Arial}
+.turn button:hover{background:#fff1cf;color:var(--ink)}
+#page{font-size:14px}
+@media(max-width:1100px){
+.grid{gap:13px}
+#tones{column-gap:18px}
+.caption{padding:10px 44px 12px 12px}
+.product:after{right:9px;bottom:12px;width:27px;line-height:27px}
+}
+@media(min-width:761px) and (max-width:900px){
+#shown{display:none}
+.product strong{font-size:19px}
+.product:not(.featured):after{display:none}
+.caption{padding-right:10px}
+.featured strong{font-size:32px}
+}
+@media(max-width:760px){
+.tools{margin-bottom:17px;padding-bottom:7px}
+.filters{margin-bottom:9px}
+#tones{gap:0 19px}
+#tones button{font-size:13px;gap:6px}
+#shown{display:none}
+.grid,.grid.count2,.grid.count3{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid.count1{grid-template-columns:min(100%,350px)}
+.product{aspect-ratio:3/4}
+.product img{position:absolute;inset:0}
+.product strong{font-size:clamp(19px,5.1vw,26px)}
+.caption{padding:11px}
+.product small{font-size:12px;margin-top:4px}
+.product:not(.featured):after{right:8px;bottom:auto;top:8px;background:#fffdf3e8;color:var(--ink);font-size:16px}
+.product:before{top:22%;background:linear-gradient(transparent 35%,#131709cf)}
+.featured{grid-row:auto;aspect-ratio:1/1.04}
+.featured strong{font-size:33px}
+.featured:after{bottom:22px;right:17px;width:39px;line-height:39px}
+.featured .caption{padding:0 57px 17px 18px}
+#spring .split{display:flex;flex-direction:column;align-items:stretch}
+#spring h2{font-size:clamp(36px,9.8vw,54px);text-align:center}
+#spring h2 em{display:inline}
+.spring-head{order:-1;align-self:center;text-align:center;text-wrap:balance}
+#spring .study{grid-template-columns:1fr;display:flex;flex-direction:column;width:min(78%,272px);align-items:center;padding:0 4% 8px;outline-offset:4px;margin:11px auto 24px}
+.study strong{display:none}
+.study small{font-size:12px;margin:4px 0}
+#colors,#sizes,.quant{max-width:none}
+#sizes{gap:5px}
+#sizes button{height:44px}
+#total{margin-top:19px;font-size:31px}
+.settings .primary{width:100%}
+#album{display:flex;flex-direction:column;padding:54px 0 46px;min-height:0;text-align:center}
+.words{display:contents}
+.words h2{order:-1;font-size:44px}
+.souvenir{max-width:188px;padding:6px 6px 17px;margin:33px auto 2px;transform:rotate(-4deg);width:52%}
+.souvenir img{aspect-ratio:1}
+.souvenir:before{height:17px;top:-7px}
+.words blockquote{font-size:23px;margin:21px 0 13px}
+.turn{margin-top:23px}
+}
+.settings label span{font-size:13px;font-weight:500;display:inline-block;margin-left:8px}
+#spring .study svg{max-width:455px}
+.words{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.words>div:first-of-type{min-height:220px}
+.words blockquote{margin-top:23px}
+@media(max-width:760px){
+.words{display:contents}
+#album{display:grid;grid-template-columns:1fr;justify-items:center}
+.words>div:first-of-type{min-height:0}
+.turn{grid-area:3/1;margin:24px 0 0}
+.words blockquote{font-size:22px}
 }

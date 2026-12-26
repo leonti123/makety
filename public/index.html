@@ -10,8 +10,8 @@
 <link rel="preload" href="fonts/cormorantgaramond-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/432.webp" as="image">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="app.js?v=3"></script>
 </head>
 <body id="top">
 <div class="demo">Демо-макет сайта <span>·</span> Тестовые заявки получает Леонтий</div>
@@ -43,19 +43,34 @@
 </div>
 </section>
 <section class="wrap block" id="catalog">
-<div class="heading"><h2>Витрина <em>Эдель</em></h2><p>Букеты и композиции от 650 ₽. Выберите пример, а флорист уточнит, какие цветы есть на вашу дату и сколько будет стоить работа.</p></div>
+<div class="heading"><h2>Витрина <em>Эдель</em></h2><p>Букеты и композиции от 650 ₽. Выберите палитру и понравившуюся работу. Флорист уточнит состав и цену на вашу дату.</p></div>
 <div class="filters" aria-label="Категории"></div>
+<div class="tools"><div id="tones" role="group" aria-label="Подбор по оттенку"></div><small id="shown" aria-live="polite"></small></div>
 <div class="grid" id="goods"></div>
 <button class="border" id="more">Показать ещё</button>
 </section>
 <section id="spring" class="paper">
 <div class="wrap block split">
-<div class="pair" aria-hidden="true"><strong>8</strong><span>Марта</span></div>
-<div>
-<h2>Тюльпаны<br><em>к 8 Марта</em></h2>
-<p id="offer">При предзаказе до 15 января 2027 года один тюльпан стоит 150 ₽. Выберите количество и любимый оттенок.</p>
-<div class="row"><label>Количество<input id="qty" type="number" min="1" max="9999" step="1" inputmode="numeric" value="15"></label>
-<label>Оттенок<select id="shade"><option>Розовый</option><option>Белый</option><option>Красный</option><option>Кремовый</option><option>Фиолетовый</option><option>Бело-розовый</option><option>Красно-белый</option><option>Красно-жёлтый</option><option>Микс</option></select></label></div>
+<div class="study">
+<svg viewBox="0 0 420 425" aria-hidden="true">
+<g id="stems"></g>
+<g id="tied" fill="#a47c50">
+<path d="M207 353C109 273 68 389 200 358C94 372 122 313 207 356M216 356C353 263 325 398 215 354C301 376 322 300 216 361Z" fill-rule="evenodd"/>
+<path d="M208 351Q167 367 145 409L159 403L163 414Q183 371 214 358M216 354Q235 359 295 402L282 400L281 412Q256 380 205 359"/>
+<rect x="176" y="338" width="69" height="21" rx="6" fill="#caa05a"/><ellipse cx="211" cy="353" rx="12" ry="13"/>
+</g></svg>
+<strong id="arrangement"></strong><small id="diagramLabel">Схема букета</small>
+</div>
+<div class="spring-head">
+<h2>Тюльпаны <em>к&nbsp;8&nbsp;Марта</em></h2>
+<p id="offer">При предзаказе до 15 января 2027 года один тюльпан стоит 150 ₽.</p>
+</div>
+<div class="settings">
+<div class="colorHeading">Оттенок <span id="colorName"></span></div>
+<div id="colors" role="group" aria-label="Выберите оттенок тюльпанов"></div>
+<div hidden><select id="shade"><option>Розовый</option><option>Белый</option><option>Красный</option><option>Кремовый</option><option>Фиолетовый</option><option>Бело-розовый</option><option>Красно-белый</option><option>Красно-жёлтый</option><option>Микс</option></select></div>
+<label for="qty">Количество <span>Выберите или впишите своё</span></label>
+<div class="quant"><div id="sizes"></div><input id="qty" aria-label="Своё количество" type="number" min="1" max="9999" step="1" inputmode="numeric" value="15"></div>
 <output id="total" for="qty"></output>
 <p class="hint">Оформление и доставку обсудим отдельно.</p>
 <button class="primary" data-order="tulip">Оставить предзаказ</button>
@@ -71,10 +86,18 @@
 <button class="primary" data-order="own">Обсудить свой букет</button>
 </div><div class="extras"><img src="img/116.webp" alt="Мини-открытки с цветами"><img src="img/052.webp" alt="Букет с мягким мишкой"></div></div>
 </section>
-<section class="reviews" aria-label="Отзывы покупателей"><div class="wrap split">
-<blockquote>«Ксения, отличный флорист. Прикрепила фото, просто восторг. Цветочки все свежие, стояли долго.»<cite>Из отзывов Эдель · 4 декабря 2026</cite></blockquote>
-<blockquote>«Прекрасный букет мне собрали в этой цветочной студии, быстро и с учетом пожеланий!»<cite>Из отзывов Эдель · 11 ноября 2026</cite></blockquote>
-</div></section>
+<section class="reviews" aria-label="Отзывы покупателей">
+<div class="wrap" id="album">
+<div class="souvenir"><img id="storyPhoto" src="img/r407.webp" alt="Букет с колосками"></div>
+<div class="words">
+<h2>Ваши <em>отзывы</em></h2>
+<div aria-live="polite" aria-atomic="true">
+<blockquote id="quote"></blockquote><p id="signature"></p>
+</div>
+<div class="turn">
+<button id="prev" aria-label="Предыдущий отзыв">←</button><span id="page"></span><button id="next" aria-label="Следующий отзыв">→</button>
+</div>
+</div></div></section>
 </main>
 <footer id="contacts">
 <div class="wrap foot">
