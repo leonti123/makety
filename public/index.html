@@ -6,8 +6,8 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="mark.svg"><link rel="preload" href="fonts/lobster-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/golos-400-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -23,7 +23,7 @@
 <a class="brand" href="#top"><img src="mark.svg" width="46" height="46" alt="">ФрешСезон59</a>
 <nav id="nav"><a href="#gifts">Подарки</a><a href="#market">Привоз</a><a href="#feedback">Отзывы</a><a href="#delivery">Как получить</a></nav>
 <a class="phone" href="tel:+79922101044">+7 992 210-10-44</a>
-<button id="cart"><svg><use href="#bag"/></svg><span>Заказ</span><b id="count">0</b></button>
+<button id="cart" aria-label="Открыть заказ"><svg><use href="#bag"/></svg><span>Заказ</span><b id="count">0</b></button>
 <button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
 </div></header>
 <main>
@@ -49,29 +49,38 @@
 <label>Бюджет<select id="budget"><option value="0">Любой</option><option value="1000">до 1 000 ₽</option><option value="1500">до 1 500 ₽</option><option value="2000">до 2 000 ₽</option><option value="4500">до 4 500 ₽</option></select></label>
 <label>Вес<select id="weight"><option value="0">Любой</option><option value="1">до 2,5 кг</option><option value="2">около 9 кг</option></select></label>
 </div></div>
-<p class="hint">Фотографии наших сборок для примера. Точный состав и оформление согласуем при заказе.</p>
+<p class="hint">Выберите вес и бюджет. Состав и цвет упаковки согласуем с вами перед сборкой.</p>
 <div id="giftGrid"></div>
 <div class="postbox">
-<div><h2>Пара тёплых слов</h2><p>Напишите поздравление для открытки к&nbsp;подарку. Здесь можно посмотреть, как будет выглядеть текст.</p>
+<div><h2>Пара тёплых слов</h2><p>Выберите цвет открытки и подпишите её. Ваши слова и пожелание по цвету увидим в заказе.</p>
+<div class="tones" role="group" aria-label="Цвет открытки"><button data-tone="Персиковая" class="tone" aria-pressed="true">Персиковая</button><button data-tone="Розовая" class="tone" aria-pressed="false">Розовая</button><button data-tone="Сиреневая" class="tone" aria-pressed="false">Сиреневая</button></div>
 <label for="note">Текст открытки</label><textarea rows="3" maxlength="120" placeholder="Например, маме с любовью!" id="note"></textarea><small id="length">0 / 120</small><button class="btn" id="checkNote">Выбрать подарок</button></div>
-<div class="paper"><img src="mark.svg" alt="" width="44" height="44"><div id="preview">Пусть каждый день будет сладким!</div><small>ФрешСезон59</small></div>
+<div class="letter"><div class="paper"><img src="mark.svg" alt="" width="44" height="44"><div id="preview">Пусть каждый день будет сладким!</div><small>ФрешСезон59</small></div></div>
 </div>
 </section>
 <section class="market" id="market"><div class="wrap section">
-<h2>Сезонный привоз</h2><p class="hint">Можно заказать отдельно или добавить к подарку. Цены для самовывоза по данным на 26 декабря. Наличие уточним при подтверждении.</p>
-<div class="fresh" id="fresh"></div>
+<h2>Сезонный привоз</h2><p class="hint">К подарку или домой. Цены на самовывоз от 26 декабря. Перед поездкой уточните, что осталось в наличии.</p>
+
 <div class="tools"><input type="search" id="search" placeholder="Найти продукт" aria-label="Найти продукт"><select id="category" aria-label="Категория"><option>Все продукты</option><option>Фрукты и ягоды</option><option>Овощи</option><option>Орехи и сладости</option><option>Сок и соус</option></select></div>
-<div id="goods"></div><button class="outline" id="all">Показать всё</button>
+<div id="found" role="status"></div><div id="goods"></div><button class="outline" id="all">Показать всё</button>
 </div></section>
 <section class="wrap section" id="feedback">
 <div class="heading"><h2>Говорят покупатели</h2><a class="second" target="_blank" rel="noopener" href="https://vk.ru/reviews-234638674"><span class="rating">★ 5,0</span> 30 отзывов в ВК <svg><use href="#arrow"/></svg></a></div>
-<div id="reviews"></div></section>
+<div class="voices">
+<figure><img src="img/238.webp" width="1080" height="810" alt="Ряд розовых корзинок с фруктами перед выдачей"><figcaption>Собрали к самовывозу</figcaption></figure>
+<div><div id="reviews" aria-live="polite"></div><div class="turns"><button id="back" aria-label="Предыдущий отзыв"><svg><use href="#arrow"/></svg></button><span id="reviewNo"></span><button id="forward" aria-label="Следующий отзыв"><svg><use href="#arrow"/></svg></button></div></div>
+</div></section>
 <section id="delivery"><div class="wrap section pickup"><div><h2>Как получить заказ</h2>
-<h3>Самовывоз в Перми</h3><p>Склад на ул. Карпинского, 136. С 10:00 до 19:00, а 29, 30 и 31 декабря до 21:00. Позвоните перед выездом, мы можем быть на доставке.</p>
+<h3>Самовывоз в Перми</h3><p>Склад на ул. Карпинского, 136. Позвоните перед выездом, мы можем быть на доставке.</p><div class="hours"><span>Самовывоз<b>10:00 – 19:00</b></span><span>29–31 декабря<b>10:00 – 21:00</b></span></div>
 <h3>Доставка по Пермскому краю</h3><p>Укажите свой населённый пункт и желаемую дату. Уточним ближайший выезд, стоимость доставки и наличие продуктов.</p>
 <div class="contacts"><a href="tel:+79922101044">+7 992 210-10-44</a><a href="tel:+79922226281">+7 992 222-62-81</a></div>
 <a class="btn" href="https://vk.ru/freshsezon59" target="_blank" rel="noopener">ФрешСезон59 в ВК <svg><use href="#arrow"/></svg></a>
-</div><img src="img/252.webp" alt="Сумочки и корзины с фруктами на полке склада" width="1080" height="810"></div></section>
+</div><div class="location">
+<div class="map"><img src="img/map.webp" alt="Карта самовывоза, Пермь, улица Карпинского, дом 136" width="554" height="430">
+<div class="marker"><b>Карпинского, 136</b><svg viewBox="0 0 42 54"><path fill="#b0124c" stroke="white" d="M21 52S1 31 1 21a20 20 0 0 1 40 0Q41 31 21 52Z"/><circle cx="21" cy="21" r="7" stroke="none" fill="white"/></svg></div>
+<small>© участники OpenStreetMap</small></div>
+<a id="route" target="_blank" rel="noopener" href="https://yandex.ru/maps/50/perm/?rtext=~57.959115%2C56.195523&amp;rtt=auto"><svg><use href="#pin"/></svg>Построить маршрут <svg><use href="#arrow"/></svg></a>
+</div></div></section>
 </main>
 <footer><div class="wrap"><a href="#top" class="brand"><img alt="" width="40" height="40" src="mark.svg">ФрешСезон59</a><a href="#top">Наверх ↑</a></div></footer>
 <dialog id="modal" aria-labelledby="modalName"><div class="inside">
@@ -83,7 +92,7 @@
 <form id="form" novalidate>
 <div id="sum"></div>
 <a href="#market" id="addMore" class="second">Добавить продукты</a>
-<div class="field" id="withNote"><label for="cardText">Открытка к подарку</label><textarea rows="2" maxlength="120" placeholder="Ваше поздравление" id="cardText"></textarea><div id="mini" hidden></div></div>
+<div class="field" id="withNote"><label for="cardText">Текст открытки</label><textarea rows="2" maxlength="120" placeholder="Ваше поздравление" id="cardText"></textarea><div id="cardTone"></div><div id="mini" hidden></div></div>
 <div class="pair"><label>Получение<select id="method"><option>Самовывоз</option><option>Доставка</option></select></label><label>Желаемая дата<input id="date" type="date" required></label></div>
 <div id="where">Пермь, ул. Карпинского, 136</div>
 <label id="townField" hidden>Населённый пункт<input id="town" maxlength="60" placeholder="Например, Добрянка"></label>
