@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ФрешСезон59 • Фруктовые подарки и сезонные фрукты в Перми</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="mark.svg"><link rel="preload" href="fonts/lobster-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos-400-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body id="top">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 1 1 8 0v3"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+<symbol id="gift" viewBox="0 0 24 24"><path d="M4 12v9h16v-9M2 7h20v5H2Zm10 0v14M12 7C3 8 3 2 7 2q3-1 5 5c9 1 9-5 5-5q-3-1-5 5Z"/></symbol>
+<symbol id="shine" viewBox="0 0 40 48"><path d="M20 0Q18 22 0 24Q18 26 20 48Q22 26 40 24Q22 22 20 0" fill="currentColor" stroke="none"/></symbol>
+<symbol id="leaf" viewBox="0 0 110 90"><path fill="#547d41" d="M3 85Q-3 20 109 10Q87 83 3 85"/><path d="M3 85Q35 41 92 20" fill="none" stroke="#ffe2c8" stroke-width="2.5"/><path fill="#82a353" d="M1 82Q-6 10 43 0Q43 40 1 82"/></symbol>
+</svg>
+<div class="demo">Демо-макет сайта · Тестовые заявки получает Леонтий</div>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img src="mark.svg" width="46" height="46" alt="">ФрешСезон59</a>
+<nav id="nav"><a href="#gifts">Подарки</a><a href="#market">Привоз</a><a href="#feedback">Отзывы</a><a href="#delivery">Как получить</a></nav>
+<a class="phone" href="tel:+79922101044">+7 992 210-10-44</a>
+<button id="cart"><svg><use href="#bag"/></svg><span>Заказ</span><b id="count">0</b></button>
+<button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</div></header>
+<main>
+<section class="hero">
+<div class="wrap intro">
+<div class="copy">
+<div class="city"><svg><use href="#pin"/></svg> Пермь и Пермский край</div>
+<h1>Фрукты<br>в подарок<svg viewBox="0 0 100 90" class="heart" aria-hidden="true"><path d="M39 77C-15 18 18-7 41 34C68-16 121 18 39 77Z" stroke-width="6"/><path d="m81 58 13-7m-13 18 11 4" stroke-width="4"/></svg></h1>
+<p>Соберём корзину или сумочку из&nbsp;спелых фруктов перед вашим приездом. Добавим открытку с&nbsp;вашими словами.</p>
+<div class="actions"><a href="#gifts" class="btn"><svg><use href="#gift"/></svg>Подобрать подарок</a><a class="second" href="#market">Фрукты и ягоды <svg><use href="#arrow"/></svg></a></div>
+</div>
+<div class="feature">
+<svg class="sprig" aria-hidden="true"><use href="#leaf"/></svg>
+<div class="frame"><img id="heroPic" width="1080" height="1440" src="img/270.webp" alt="Две плетёные корзины с ананасом, виноградом, открытками и атласными лентами" fetchpriority="high"></div>
+<a class="seal" href="#gifts"><small>Подарки</small><strong>от 800 ₽</strong></a>
+<svg class="star s1"><use href="#shine"/></svg><svg class="star s2"><use href="#shine"/></svg><svg class="star s3"><use href="#shine"/></svg>
+<div class="pager"><button id="prev" aria-label="Предыдущее фото"><svg><use href="#arrow"/></svg></button><span aria-live="polite" id="position">1 / 4</span><button id="next" aria-label="Следующее фото"><svg><use href="#arrow"/></svg></button></div>
+</div>
+</div>
+</section>
+<section class="wrap section" id="gifts">
+<div class="heading"><h2>Выберите подарок</h2><div class="filters">
+<label>Бюджет<select id="budget"><option value="0">Любой</option><option value="1000">до 1 000 ₽</option><option value="1500">до 1 500 ₽</option><option value="2000">до 2 000 ₽</option><option value="4500">до 4 500 ₽</option></select></label>
+<label>Вес<select id="weight"><option value="0">Любой</option><option value="1">до 2,5 кг</option><option value="2">около 9 кг</option></select></label>
+</div></div>
+<p class="hint">Фотографии наших сборок для примера. Точный состав и оформление согласуем при заказе.</p>
+<div id="giftGrid"></div>
+<div class="postbox">
+<div><h2>Пара тёплых слов</h2><p>Напишите поздравление для открытки к&nbsp;подарку. Здесь можно посмотреть, как будет выглядеть текст.</p>
+<label for="note">Текст открытки</label><textarea rows="3" maxlength="120" placeholder="Например, маме с любовью!" id="note"></textarea><small id="length">0 / 120</small><button class="btn" id="checkNote">Выбрать подарок</button></div>
+<div class="paper"><img src="mark.svg" alt="" width="44" height="44"><div id="preview">Пусть каждый день будет сладким!</div><small>ФрешСезон59</small></div>
+</div>
+</section>
+<section class="market" id="market"><div class="wrap section">
+<h2>Сезонный привоз</h2><p class="hint">Можно заказать отдельно или добавить к подарку. Цены для самовывоза по данным на 26 декабря. Наличие уточним при подтверждении.</p>
+<div class="fresh" id="fresh"></div>
+<div class="tools"><input type="search" id="search" placeholder="Найти продукт" aria-label="Найти продукт"><select id="category" aria-label="Категория"><option>Все продукты</option><option>Фрукты и ягоды</option><option>Овощи</option><option>Орехи и сладости</option><option>Сок и соус</option></select></div>
+<div id="goods"></div><button class="outline" id="all">Показать всё</button>
+</div></section>
+<section class="wrap section" id="feedback">
+<div class="heading"><h2>Говорят покупатели</h2><a class="second" target="_blank" rel="noopener" href="https://vk.ru/reviews-234638674"><span class="rating">★ 5,0</span> 30 отзывов в ВК <svg><use href="#arrow"/></svg></a></div>
+<div id="reviews"></div></section>
+<section id="delivery"><div class="wrap section pickup"><div><h2>Как получить заказ</h2>
+<h3>Самовывоз в Перми</h3><p>Склад на ул. Карпинского, 136. С 10:00 до 19:00, а 29, 30 и 31 декабря до 21:00. Позвоните перед выездом, мы можем быть на доставке.</p>
+<h3>Доставка по Пермскому краю</h3><p>Укажите свой населённый пункт и желаемую дату. Уточним ближайший выезд, стоимость доставки и наличие продуктов.</p>
+<div class="contacts"><a href="tel:+79922101044">+7 992 210-10-44</a><a href="tel:+79922226281">+7 992 222-62-81</a></div>
+<a class="btn" href="https://vk.ru/freshsezon59" target="_blank" rel="noopener">ФрешСезон59 в ВК <svg><use href="#arrow"/></svg></a>
+</div><img src="img/252.webp" alt="Сумочки и корзины с фруктами на полке склада" width="1080" height="810"></div></section>
+</main>
+<footer><div class="wrap"><a href="#top" class="brand"><img alt="" width="40" height="40" src="mark.svg">ФрешСезон59</a><a href="#top">Наверх ↑</a></div></footer>
+<dialog id="modal" aria-labelledby="modalName"><div class="inside">
+<button id="close" aria-label="Закрыть">×</button>
+<section id="product"></section>
+<section id="checkout" hidden>
+<h2 id="orderTitle">Ваш заказ</h2>
+<div id="lines"></div>
+<form id="form" novalidate>
+<div id="sum"></div>
+<a href="#market" id="addMore" class="second">Добавить продукты</a>
+<div class="field" id="withNote"><label for="cardText">Открытка к подарку</label><textarea rows="2" maxlength="120" placeholder="Ваше поздравление" id="cardText"></textarea><div id="mini" hidden></div></div>
+<div class="pair"><label>Получение<select id="method"><option>Самовывоз</option><option>Доставка</option></select></label><label>Желаемая дата<input id="date" type="date" required></label></div>
+<div id="where">Пермь, ул. Карпинского, 136</div>
+<label id="townField" hidden>Населённый пункт<input id="town" maxlength="60" placeholder="Например, Добрянка"></label>
+<div class="pair"><label>Ваше имя<input id="client" autocomplete="name" maxlength="45" required></label><label>Телефон<input type="tel" id="tel" autocomplete="tel" maxlength="22" placeholder="+7 999 000-00-00" required></label></div>
+<label>Пожелания<textarea id="comment" rows="2" maxlength="230" placeholder="Что заменить, как оформить"></textarea></label>
+<input name="website" type="text" hidden tabindex="-1" autocomplete="off">
+<p class="msg">Демо-форма. Тест получит только Леонтий, заказ в магазин не уйдёт. Используйте вымышленные данные.</p>
+<label class="consent"><input type="checkbox" id="consent">Согласен на обработку данных для ответа на заявку</label>
+<p id="error" role="alert"></p>
+<div id="fallback" hidden>Не удалось отправить. <a href="tel:+79922101044">Позвонить в магазин</a> или <a target="_blank" rel="noopener" href="https://vk.ru/freshsezon59">открыть ВК</a></div>
+<button id="submit" class="btn">Отправить заявку</button>
+</form>
+</section>
+</div></dialog>
+</body></html>
