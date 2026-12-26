@@ -18,10 +18,25 @@ const money=n=>n?n.toLocaleString('ru-RU').replace(/^(\d)(\d{3})$/,'$1 $2')+' 
 const img=(id,alt='')=>`<img src="img/${id}.webp" alt="${alt}" style="object-position:50% ${products[id]?.[5]||'center'}">`
 const arrow='<svg class="icon" aria-hidden="true"><use href="#arr"/></svg>'
 const cats=['Все','Букеты','Корзины','Боксы']
-function filter(category){
- $('.filters').innerHTML=cats.map(c=>`<button aria-pressed="${c===category}" data-filter="${c}">${c}</button>`).join('')
- $('.grid').innerHTML=Object.entries(products).filter(([,p])=>category==='Все'||p[2]===category).map(([id,[name,price,,intro]])=>`
- <button class="card" data-product="${id}">${img(id)}<h3>${name}</h3><p>${intro}</p><span class="line">${id==='football'?'Пример · ':''}${money(price)}<i aria-hidden="true">↗</i></span></button>`).join('')
+const savedKey='byketkonfet1-favorites'
+let saved=new Set(),category='Все'
+try{saved=new Set(JSON.parse(localStorage.getItem(savedKey)||'[]').filter(id=>Object.hasOwn(products,id)))}catch{}
+const love='<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg>'
+const daisy='<svg class="daisy" aria-hidden="true"><use href="#flower"/></svg>'
+const sample=id=>`<span class="sample ${id}" aria-hidden="true">${daisy+daisy}<span>${img(id==='light'?'light2':id)}</span></span>`
+const favButton=id=>`<button class="save" aria-pressed="${saved.has(id)}" aria-label="В избранное, ${products[id][0]}" data-save="${id}">${love}</button>`
+function filter(next){
+ category=next
+ $('.filters').innerHTML=cats.map(c=>`<button aria-pressed="${c===category}" data-filter="${c}">${c}</button>`).join('')+`<button class="saved" data-filter="Избранное" aria-label="Избранное, ${saved.size}" aria-pressed="${category==='Избранное'}">${love}<span>${saved.size}</span></button>`
+ $('.grid').innerHTML=Object.entries(products).filter(([id,p])=>category==='Все'||p[2]===category||category==='Избранное'&&saved.has(id)).map(([id,[name,price,,intro]])=>`
+ <article class="item"><button class="card" data-product="${id}">${sample(id)}<h3>${name}</h3><p>${intro}</p><span class="line">${id==='football'?'Пример · ':''}${money(price)}<i aria-hidden="true">↗</i></span></button>${favButton(id)}</article>`).join('')||'<div class="empty">Нажмите на сердечко у подарка, чтобы сохранить его здесь.<button data-filter="Все">Посмотреть все подарки</button></div>'
+}
+function toggleSaved(id){
+ if(saved.has(id))saved.delete(id)
+ else saved.add(id)
+ try{localStorage.setItem(savedKey,JSON.stringify([...saved]))}catch{}
+ filter(category)
+ ;($('[data-save="'+id+'"]')||$('.saved')).focus({preventScroll:true})
 }
 filter('Все')
 const modal=$('dialog'), view=$('#view')
@@ -37,29 +52,77 @@ function display(content,mode='',focus=''){
  const target=focus?$(focus):$('#modalTitle')
  if(target){target.tabIndex=focus?0:-1;target.focus({preventScroll:true})}
 }
-function product(id,picked=false){
+function product(id,picked=false,time='day'){
  chosen=id;fromPicker=picked
  let [name,price,,intro,text,,two]=products[id]
- display(`<div class="photo">${img(id,intro)}${two?'<button class="swap">Другой ракурс · 1/2</button>':''}</div>
+ const evening=id==='light'&&time==='night'
+ const shots=id==='light'?['Днём','Сверху','Вечером']:['Фото 1','Фото 2']
+ const gallery=two?`<div class="angles">${shots.map((shot,n)=>`<button data-angle="${n}" aria-pressed="${evening?n===2:n===0}">${shot}</button>`).join('')}</div>`:''
+ display(`<div class="photo">${img(evening?'night':id,evening?'Корзина с огоньками вечером':intro)}${gallery}</div>
  <div class="copy">${picked?'<button class="return" data-back>К подбору</button>':''}<h2 id="modalTitle">${name}</h2><strong class="price">${money(price)}</strong><p>${text}</p>
  <button class="primary" data-order>Хочу такой подарок</button><small>Доставка по Ярославлю или самовывоз</small></div>`,'product')
+}
+function angle(n){
+ const image=$('.photo img')
+ image.src='img/'+[chosen,chosen+'2','night'][n]+'.webp'
+ image.alt=products[chosen][0]+', '+$('.angles [data-angle="'+n+'"]').innerText.toLowerCase()
+ document.querySelectorAll('[data-angle]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.angle===n))
 }
 function options(arr,index,group){
  return '<div class="options">'+arr.map((x,i)=>`<button aria-pressed="${i===index}" data-${group}="${i}">${x}</button>`).join('')+'</div>'
 }
+const budgets=[0,2000,2500,3500,5000]
+const snacks=['Брускетты','Орехи','Цитрусы']
+const fillings=[['milky','light','mini','sour','caramel','party','choco','happy','cloud','star'],['heart','football'],['light','star'],[]]
+let limit=0,position=0
+const ingredients=new Set()
 function picker(focus){
  fromPicker=true
- chosen=examples[who][kind]||''
+ const preferred=examples[who][kind]
+ const matches=fillings[kind].filter(id=>!limit||(products[id][1]&&products[id][1]<=limit))
+ if(matches.includes(preferred))matches.unshift(...matches.splice(matches.indexOf(preferred),1))
+ position=matches.length?(position+matches.length)%matches.length:0
+ chosen=matches[position]||''
  const suggestion=products[chosen]
- display(`<h2 id="modalTitle">Подбор подарка</h2>
+ const multiple=matches.length>1
+ const oldTop=focus?modal.scrollTop:0
+ const prev='<button class="step" data-step="-1" aria-label="Предыдущий подарок">'+arrow+'</button>'
+ const next='<button class="step" data-step="1" aria-label="Следующий подарок">'+arrow+'</button>'
+ const result=suggestion?`<div class="result">
+  ${multiple?prev:''}
+  <button data-detail class="proposed">${sample(chosen)}<b>${suggestion[0]}</b><span>${chosen==='football'?'Пример · ':''}${money(suggestion[1])}</span><u>Что внутри?</u></button>
+  ${multiple?next:''}
+  <small>${position+1} из ${matches.length}</small>
+ </div>`:`<div class="result request"><img src="bear.svg" alt="">
+  ${kind===3?`<b>Букет с закусками</b><p>Что добавить в букет?</p><div class="options">${snacks.map((name,i)=>`<button data-snack="${i}" aria-pressed="${ingredients.has(name)}">${name}</button>`).join('')}</div>
+  <small>Можно выбрать несколько. Точный состав и стоимость согласуем.</small>`:`<b>Индивидуальный заказ</b><p>В этом бюджете пока нет примера с указанной ценой.</p><small>Уточним, что получится собрать до ${money(limit)}.</small>`}
+ </div>`
+ display(`<h2 id="modalTitle">Подбор подарка</h2><div class="pair">
+ <div class="settings">
  <div class="label">Кому дарите?</div>${options(people,who,'who')}
  <div class="label">Что положить внутрь?</div>${options(tastes,kind,'kind')}
- <div aria-live="polite">${suggestion?`<button class="result" data-detail>${img(chosen)}<span>Подойдёт, например<b>${suggestion[0]}</b>${money(suggestion[1])}</span>${arrow}</button>`:`<div class="result"><span><b>Букет с закусками</b>Брускетты, орехи или цитрусы. Состав и стоимость обсудим индивидуально.</span></div>`}</div>
- <button class="primary" data-order>Обсудить подарок</button>`)
- if(focus)$(focus).focus({preventScroll:true})
+ <label class="budget">Бюджет<select name="budget">${budgets.map(n=>`<option value="${n}" ${n===limit?'selected':''}>${n?'До '+money(n):'Любой'}</option>`).join('')}</select></label>
+ </div>
+ <div class="ideas" aria-live="polite">${result}</div>
+ </div><button class="primary" data-order>${chosen?'Хочу такой подарок':'Обсудить состав'}</button>`,'finder')
+ if(focus){
+  $(focus)?.focus({preventScroll:true})
+  modal.scrollTop=oldTop
+ }
 }
+document.addEventListener('change',e=>{
+ if(e.target.name==='budget'){
+  limit=Number(e.target.value)
+  position=0
+  picker('[name=budget]')
+ }
+})
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).format(new Date())
-const preference=()=>[fromPicker?people[who]+' · '+tastes[kind]:'',chosen?products[chosen][0]+' · '+money(products[chosen][1]):'Букет с закусками · по запросу'].filter(Boolean).join(' · ')
+function preference(){
+ const productName=chosen?products[chosen][0]+' · '+(chosen==='football'?'пример за ':'')+money(products[chosen][1]):kind===3?'Букет с закусками':'Индивидуальный заказ'
+ if(!fromPicker)return productName
+ return [people[who],tastes[kind],productName,kind===3?[...ingredients].join(', '):'',limit?'Бюджет до '+money(limit):''].filter(Boolean).join(' · ')
+}
 const draft={}
 function order(){
  display(`<h2 id="modalTitle">Заявка на подарок</h2>
@@ -125,20 +188,36 @@ document.addEventListener('click',e=>{
  const d=b.dataset
  if(b.matches('.close,[data-done]'))modal.close()
  if(d.filter){filter(d.filter);$(`[data-filter="${d.filter}"]`).focus({preventScroll:true})}
- if(d.product)product(d.product)
- if(b.matches('.swap')){
-  const second=b.textContent.includes('1/2')
-  $('.photo img').src='img/'+chosen+(second?'2':'')+'.webp'
-  b.textContent='Другой ракурс · '+(second?'2/2':'1/2')
+ if(d.save)toggleSaved(d.save)
+ if(d.product)product(d.product,false,b.closest('.story')?.dataset.time)
+ if('angle' in d)angle(d.angle)
+ if('pick'in d){who=kind=position=limit=0;ingredients.clear();picker()}
+ if('who'in d){who=+d.who;position=0;picker('[data-who="'+who+'"]')}
+ if('kind'in d){kind=+d.kind;position=0;ingredients.clear();picker('[data-kind="'+kind+'"]')}
+ if(d.step){
+  position+=Number(d.step)
+  picker('[data-step="'+d.step+'"]')
  }
- if('pick'in d){who=0;kind=0;picker()}
- if('who'in d){who=+d.who;picker('[data-who="'+who+'"]')}
- if('kind'in d){kind=+d.kind;picker('[data-kind="'+kind+'"]')}
+ if('snack'in d){
+  const snack=snacks[d.snack]
+  if(ingredients.has(snack))ingredients.delete(snack)
+  else ingredients.add(snack)
+  b.setAttribute('aria-pressed',ingredients.has(snack))
+ }
  if('detail'in d)product(chosen,true)
  if('back'in d)picker()
  if('change'in d){
   if(fromPicker)picker()
-  else{modal.close();filter('Все');$('#shop').scrollIntoView()}
+  else{modal.close();$('#shop').scrollIntoView()}
  }
  if('order'in d)order()
+})
+
+document.querySelectorAll('[data-hour]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const time=button.dataset.hour
+  $('.story').dataset.time=time
+  document.querySelectorAll('[data-hour]').forEach(b=>b.setAttribute('aria-pressed',b===button))
+  document.querySelectorAll('.frame img').forEach((image,i)=>image.setAttribute('aria-hidden',i!==(time==='night'?1:0)))
+ })
 })
