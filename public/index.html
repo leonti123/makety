@@ -7,8 +7,8 @@
 <title>Воздушные признания • Шары и фотозоны в Череповце</title>
 <link rel="icon" href="img/logo.webp">
 <link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=1">
-<script defer src="catalog.js?v=1"></script><script defer src="app.js?v=1"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="catalog.js?v=2"></script><script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -21,7 +21,7 @@
 <div class="demo">Демо-макет <span>♥</span> Тестовые заявки получает Леонтий</div>
 <header><div class="wrap bar">
 <a class="signature" href="#top"><img src="img/logo.webp" alt="Воздушные признания" width="74" height="74"><span>Студия аэродизайна<small><svg class="ico"><use href="#pin"/></svg>Череповец</small></span></a>
-<nav id="menu"><a href="#sets">Каталог</a><a href="#about">О студии</a><a href="#reviews">Отзывы</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav>
+<nav id="menu"><a href="#sets">Каталог</a><a href="#zones">Фотозоны</a><a href="#about">О студии</a><a href="#reviews">Отзывы</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav>
 <a class="phone" href="tel:+79602906212" aria-label="Позвонить +7 960 290-62-12"><svg class="ico"><use href="#phone"/></svg><span>+7 960 290-62-12</span></a>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><i></i><i></i></button>
 </div></header>
@@ -49,9 +49,14 @@
 </section>
 <div class="perks"><div class="wrap"><span>Своя надпись на шаре</span><svg><use href="#heart"/></svg><span>Фото перед отправкой</span><svg><use href="#heart"/></svg><span>Доставка по городу 24/7</span></div></div>
 <section class="wrap section" id="sets">
-<h2>Шары для твоего праздника</h2>
-<p class="center">Выбери композицию, чтобы узнать состав и указать свои цвета.</p>
+<h2>Шары для <em>твоего праздника</em></h2>
+<p class="center">Выбери повод и бюджет. В каждом наборе можно поменять оттенки.</p>
 <div id="tabs" aria-label="Подборки"></div>
+<div class="filters">
+<span id="result" aria-live="polite"></span>
+<label><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7h6m4 0h10M2 17h12m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg><select id="budget" aria-label="Бюджет на композицию"><option value="0">Любой бюджет</option><option value="2000">До 2 000 ₽</option><option value="3500">До 3 500 ₽</option><option value="5000">До 5 000 ₽</option><option value="7000">До 7 000 ₽</option></select></label>
+</div>
+<div id="none" hidden><p>В этой подборке нет работ в пределах бюджета.</p><button class="sub" id="clear">Снять ограничение по цене</button></div>
 <div class="gallery"></div>
 <button class="outline" id="more"></button>
 <details id="price"><summary>Весь прайс студии<span>От отдельных шаров до готовых наборов</span></summary>
@@ -59,10 +64,27 @@
 <label>Раздел<select id="kind"></select></label></div>
 <div id="count" aria-live="polite"></div><div id="rows"></div></details>
 </section>
+<section id="zones">
+<div class="wrap zoneGrid">
+<h2>Фотозоны <em>из шаров</em></h2>
+<div class="stack">
+<button class="snap" aria-label="Чёрный с золотом"><img src="img/party.webp" alt="Два фонтана с золотыми акцентами" width="810" height="1080"><span>Black Party</span></button>
+<button class="snap" aria-label="Именная звезда"><img src="img/game.webp" alt="Звезда с именем, джойстик и красные шары" width="608" height="1080"><span>Именная звезда</span></button>
+<button class="snap" aria-label="Цифра и звёзды"><img src="img/number.webp" alt="Синяя четвёрка, звёзды и шары под потолком" width="608" height="1080"><span>Цифра и звёзды</span></button>
+</div>
+<div class="story">
+<div class="turn"><button id="prev" aria-label="Предыдущий пример"><svg class="ico"><use href="#arrow"/></svg></button><span></span><button id="nextZone" aria-label="Следующий пример"><svg class="ico"><use href="#arrow"/></svg></button></div>
+<div aria-live="polite"><h3></h3><p></p></div>
+<button class="btn" data-id="-2">Обсудить фотозону <svg class="ico"><use href="#arrow"/></svg></button>
+<small>Рассчитаю стоимость по размеру площадки и составу.</small>
+</div>
+</div>
+</section>
+
 <section class="studio" id="about"><div class="wrap profile">
 <div class="portrait"><img src="img/katya.webp" width="950" height="1425" alt="Катя с красным шаром в форме сердца"></div>
 <div><h2>Привет, я Катя!</h2><p>«Воздушные признания» — моя домашняя студия в Череповце. Я занимаюсь аэродизайном больше пяти лет. Люблю придумывать детали под конкретного человека. Для малышки это может быть карета с золотыми колёсами, а для мамы — несколько слов на прозрачном шаре.</p><p>Подберу оттенки, ленты, бантики и даже грузики в тон. Перед отправкой пришлю фото готовой композиции.</p>
-<button class="sub" data-id="-2">Обсудить фотозону <svg class="ico"><use href="#arrow"/></svg></button></div>
+<button class="sub" data-id="-1">Обсудить свою идею <svg class="ico"><use href="#arrow"/></svg></button></div>
 </div></section>
 <section class="section wrap" id="reviews"><h2>Отзывы о студии</h2><p class="center">Оценка в магазине ВКонтакте — 5,0 по трём отзывам</p><div class="quotes">
 <blockquote>«Фотозона благодаря этим фонтанам стала настоящей изюминкой вечера — все гости хотели там фотографироваться!»<cite>Вероничка</cite></blockquote>
@@ -70,8 +92,16 @@
 <blockquote>«Радовалась, как ребенок, когда подружки вручили мне эту красоту!)))»<cite>Оля</cite></blockquote></div>
 <a class="sub source" href="https://vk.ru/topic-239960408_67826897" target="_blank" rel="noopener">Читать в обсуждении ВК ↗</a></section>
 <section id="delivery" class="section"><div class="wrap info">
-<div><h2>Заказ и доставка</h2><p>Отвечаю ежедневно с 10:00 до 20:00.<br>Доставляю по Череповцу круглосуточно.</p><button class="btn" data-id="-1">Обсудить заказ <svg class="ico"><use href="#arrow"/></svg></button></div>
-<div id="answers">
+<div class="mail">
+<div class="stamp"><img src="img/logo.webp" alt="" width="68" height="68"></div>
+<h2>Доставка</h2><p>По Череповцу круглосуточно.<br>Принимаю заказы с 10:00 до 20:00.</p>
+<label>Куда привезти?<select id="place"></select></label>
+<div class="periods" aria-label="Время доставки"><button aria-pressed="true">Днём <small>9:00 – 21:00</small></button><button aria-pressed="false">Ночью <small>21:00 – 9:00</small></button></div>
+<div class="cost" aria-live="polite"><span>Стоимость доставки</span><strong></strong></div>
+<p class="terms"></p>
+<button class="btn" data-id="-1" id="ship">Обсудить заказ <svg class="ico"><use href="#arrow"/></svg></button>
+</div>
+<div id="answers"><h2>Частые вопросы</h2>
 <details open><summary>Когда лучше заказать?</summary><p>Желательно за неделю или раньше, чтобы я успела заказать нужные оттенки и аксессуары. Если праздник уже скоро, соберу из того, что есть в студии.</p></details>
 <details><summary>Сколько стоит доставка?</summary><p>С 9:00 до 21:00 по Заягорбскому району — 250 ₽, в Зашекснинский, Индустриальный и Северный — 300 ₽, в Новые Углы — 350 ₽. Интервал доставки 30 минут. С 21:00 до 9:00 действует двойной тариф. В праздники и для крупных заказов стоимость выше, обсудим её отдельно.</p></details>
 <details><summary>Можно забрать самостоятельно?</summary><p>Да, по договорённости с 8:00 до 23:00. После подтверждения заказа пришлю адрес в личном сообщении. Промокод ЗАБЕРУ даёт скидку 5% на самовывоз.</p></details>
@@ -92,6 +122,9 @@
 <form novalidate>
 <div id="first">
 <p id="desc"></p>
+<div id="event" hidden><label>Повод<input name="occasion" maxlength="60" placeholder="Например, день рождения"></label>
+<label>Где будет праздник?<input name="venue" maxlength="80" placeholder="Дома, в кафе или в зале"></label>
+<label>Размер места для фото<input name="space" maxlength="48" placeholder="Например, стена шириной 3 м"></label></div>
 <label id="num">Цифра на праздник<input name="age" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="Например, 3"></label>
 <fieldset id="colors"><legend>Цветовая гамма</legend></fieldset>
 <label id="custom" hidden>Твои оттенки<input name="palette" maxlength="70" placeholder="Например, молочный и персиковый"></label>
