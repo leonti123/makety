@@ -122,6 +122,13 @@ document.addEventListener('click',e=>{
 function closeOrder(){if(!busy)modal.close()}
 document.querySelector('.close').onclick=$('back').onclick=closeOrder;
 modal.onclick=e=>{if(e.target===modal)closeOrder()};
+modal.onclose=()=>{
+ if(!$('thanks').hidden){
+   personalized=false;
+   greeting.value=sample;
+   write();
+ }
+};
 modal.oncancel=e=>{if(busy)e.preventDefault()};
 function problem(id,text){
  error.textContent=text;$(id).focus();
@@ -142,7 +149,7 @@ form.onsubmit=async e=>{
  try{
    const res=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body,signal:controller.signal});
    if(!res.ok||!(await res.json()).ok)throw Error();
-   form.reset();form.hidden=true;$('thanks').hidden=false;current='';personalized=false;greeting.value=sample;write();
+   form.reset();form.hidden=true;$('thanks').hidden=false;current='';
    $('back').focus();
  }catch{
    error.innerHTML='Отправка не подтверждена. Данные сохранены в форме. Телефон лавки <a href="tel:+79220190510">+7 922 019-05-10</a>.';
