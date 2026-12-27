@@ -9,8 +9,8 @@
 <link rel="icon" href="flower.svg">
 <link rel="preload" href="fonts/yeseva-one-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/plate.webp" as="image">
-<link rel="stylesheet" href="style.css?v=1">
-<script src="app.js?v=1" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="app.js?v=2" defer></script>
 </head>
 <body id="top">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -44,22 +44,27 @@
 <i class="fl f4"></i><i class="fl f5"></i></div></section>
 <section class="wrap section" id="box">
 <h2>Соберите коробочку</h2>
-<p class="lead">Выберите десерт и укажите, сколько штук каждого вкуса положить.</p>
+<p class="lead">Добавляйте любимые вкусы по одному или попробуйте готовое ассорти.</p>
 <div class="types" id="types"></div>
 <div class="builder">
-<div class="sample"><img id="boxPhoto" alt=""><div class="caption" id="caption"></div></div>
-<div class="configure"><div id="sizes"></div><div class="space"><h3>Начинки</h3><button class="under" id="mix">Собрать ассорти</button></div>
+<div class="preview">
+<div class="preview-head"><img id="boxPhoto" alt=""><div><h3 id="caption"></h3><span id="trayCount"></span><a id="toOrder" class="under" href="#order" hidden></a></div></div>
+<div class="gift-tray"><div id="tray" role="group" aria-label="Состав коробочки"></div></div>
+<small class="trayNote">Нажмите на десерт, чтобы убрать его</small>
+<i class="fl petal"></i><i class="fl petal2"></i></div>
+<div class="configure"><div id="sizes"></div><small role="status" id="sizeError"></small><div class="space"><h3>Начинки</h3><button class="under" id="mix">Собрать ассорти</button></div>
 <div id="flavors"></div>
-<div class="total"><div aria-live="polite"><b id="score"></b><small id="cost"></small></div><button class="btn" id="add">К заявке</button></div>
-<div id="hint" role="status"></div>
+<div class="total"><div aria-live="polite"><b id="score"></b><small id="cost"></small></div><button class="btn" id="add">В заказ</button></div>
+<button class="under" id="cancel" hidden>Отменить правку</button><div id="hint" role="status"></div>
 </div></div>
 </section>
 <section id="menu"><div class="wrap section">
-<h2>Торты и десерты</h2><p class="lead">В карточках тортов можно посмотреть разрезы. Цены из ВК указаны для ориентира, итог зависит от веса, количества и декора.</p>
-<div id="filters"></div><div id="goods"></div>
+<h2>Торты и десерты</h2><p class="lead">Цены из витрины ВК указаны для ориентира. Итог зависит от веса, количества и декора.</p>
+<div id="filters"></div>
+<div class="modes"><div id="switch" aria-label="Вид тортов" role="group"><button aria-pressed="true">Целиком</button><button aria-pressed="false">В разрезе</button></div><span>Посмотрите, что внутри!</span></div><div id="goods"></div>
 </div></section>
 <section id="about" class="wrap section duo">
-<div class="portrait"><img src="img/583.webp" alt="Олеся Панарина с свадебным тортом"><i class="fl"></i></div>
+<div class="portrait"><img src="img/583.webp" alt="Олеся Панарина со свадебным тортом"><i class="fl"></i></div>
 <div><h2>Я Олеся Панарина</h2>
 <p>Пеку торты и делаю десерты на заказ в Тольятти. На фото мой свадебный торт с прозрачным ярусом. Внутри него цветы, а наверху инициалы молодожёнов.</p>
 <p>Для свадебных и юбилейных тортов я вручную делаю съедобные цветы из сахара и вафельной бумаги. Расскажите, в каких цветах будет праздник, и я предложу оформление.</p>
@@ -73,7 +78,7 @@
 </div></section>
 <section id="order" class="wrap section duo">
 <div><h2>Ваш заказ</h2><div id="summary"></div>
-<a class="more" href="#menu">К витрине ↑</a>
+<div class="back"><a class="more" href="#menu">Ещё десерты ↑</a><a class="more" href="#box">Ещё коробочка ↑</a></div>
 <div class="faq">
 <details><summary>Как выбрать вес торта?</summary>Укажите в пожеланиях число гостей и повод. Олеся поможет подобрать вес и оформление.</details>
 <details><summary>Как получить заказ?</summary>Укажите район Тольятти и удобное время. Условия доставки или самовывоза нужно согласовать с Олесей.</details>
@@ -88,6 +93,7 @@
 <input type="hidden" name="website">
 <div id="status" role="alert"></div><button type="submit" class="btn">Отправить тестовую заявку</button></form>
 </section></main>
+<a href="#order" id="bag" hidden><svg class="icon"><use href="#gift"/></svg>Мой заказ <b>0</b></a>
 <footer id="contacts"><div class="wrap"><b>Олеся Панарина</b><span>Тольятти</span><a href="tel:+79171392343">+7 917 139-23-43</a><a href="https://vk.ru/cake_panarina" target="_blank" rel="noopener">ВКонтакте ↗</a><a href="#top">Наверх ↑</a></div></footer>
 <dialog aria-labelledby="product"><button class="close" aria-label="Закрыть">×</button><div class="bigWrap"><img id="big" alt=""><button id="inside" class="under">Показать разрез</button></div><div class="cardbody"><h3 id="product"></h3><p id="desc"></p><strong id="price"></strong><button class="btn" id="choose">Выбрать</button></div></dialog>
 </body></html>
