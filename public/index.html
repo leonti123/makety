@@ -10,14 +10,14 @@
 <link rel="preload" href="fonts/cormorantgaramond-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/432.webp" as="image">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css?v=3">
-<script defer src="app.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script defer src="app.js?v=4"></script>
 </head>
 <body id="top">
 <div class="demo">Демо-макет сайта <span>·</span> Тестовые заявки получает Леонтий</div>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="img/edel.webp" alt="Эдель"><span>Цветочная лавка</span></a>
-<nav id="menu"><a href="#catalog">Витрина</a><a href="#spring">К 8 Марта</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav>
+<nav id="menu"><a href="#catalog">Витрина</a><a href="#prices">Цены</a><a href="#decor">Игрушки и декор</a><a href="#spring">К 8 Марта</a><a href="#delivery">Доставка</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav>
 <a class="tel" href="tel:+79220190510"><svg viewBox="0 0 24 24"><path d="M7 3H4Q2 3 3 8Q6 19 17 21Q21 22 21 19V17L16 14L13 16Q9 14 8 11L10 8Z"/></svg>+7 922 019-05-10</a>
 <button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
 </div></header>
@@ -43,11 +43,25 @@
 </div>
 </section>
 <section class="wrap block" id="catalog">
-<div class="heading"><h2>Витрина <em>Эдель</em></h2><p>Букеты и композиции от 650 ₽. Выберите палитру и понравившуюся работу. Флорист уточнит состав и цену на вашу дату.</p></div>
+<div class="heading"><h2>Витрина <em>Эдель</em></h2><p>Букеты и композиции от 650 ₽. На фото работы наших флористов. Выберите понравившуюся, и мы соберём такую же или похожую из свежих цветов.</p></div>
 <div class="filters" aria-label="Категории"></div>
 <div class="tools"><div id="tones" role="group" aria-label="Подбор по оттенку"></div><small id="shown" aria-live="polite"></small></div>
 <div class="grid" id="goods"></div>
 <button class="border" id="more">Показать ещё</button>
+</section>
+<section class="paper" id="prices">
+<div class="wrap block">
+<div class="heading"><h2>Цветы <em>поштучно</em></h2><p>Соберите свой букет по одному цветку. Цены указаны за штуку на 27 декабря 2026 года.</p></div>
+<div class="pricelist">
+<div><h3>Розы</h3><ul><li><img src="img/p-kenya.webp" width="160" height="160" alt="" loading="lazy"><span>Роза Кения</span><b>100 ₽</b></li><li><img src="img/p-rose-mix.webp" width="160" height="160" alt="" loading="lazy"><span>Роза микс</span><b>180 ₽</b></li><li><img src="img/p-rose-bush.webp" width="160" height="160" alt="" loading="lazy"><span>Роза кустовая</span><b>200 ₽</b></li><li><img src="img/p-rose-red.webp" width="160" height="160" alt="" loading="lazy"><span>Роза красная</span><b>220–250 ₽</b></li></ul></div>
+<div><h3>Хризантемы и гвоздики</h3><ul><li><img src="img/p-chrys.webp" width="160" height="160" alt="" loading="lazy"><span>Хризантема</span><b>250 ₽</b></li><li><img src="img/p-chrys-white.webp" width="160" height="160" alt="" loading="lazy"><span>Хризантема белая</span><b>350 ₽</b></li><li><img src="img/p-chrys-one.webp" width="160" height="160" alt="" loading="lazy"><span>Хризантема одноголовая</span><b>400 ₽</b></li><li><img src="img/p-dianthus.webp" width="160" height="160" alt="" loading="lazy"><span>Диантус</span><b>120 ₽</b></li><li><img src="img/p-kiwi.webp" width="160" height="160" alt="" loading="lazy"><span>Гвоздика Киви</span><b>200 ₽</b></li></ul></div>
+<div><h3>Другие цветы и зелень</h3><ul><li><img src="img/p-orchid.webp" width="160" height="160" alt="" loading="lazy"><span>Орхидея</span><b>180 ₽</b></li><li><img src="img/p-alstro.webp" width="160" height="160" alt="" loading="lazy"><span>Альстромерия</span><b>200 ₽</b></li><li><img src="img/p-gypsophila.webp" width="160" height="160" alt="" loading="lazy"><span>Гипсофила</span><b>200 ₽</b></li><li><img src="img/p-nobilis.webp" width="160" height="160" alt="" loading="lazy"><span>Ветка нобилиса</span><b>700 ₽</b></li></ul></div>
+</div>
+<div class="also"><p><span>Букет дня</span><b>950 ₽</b></p><p><span>Гелий в ваши шары</span><b>100 ₽</b></p><button class="primary" data-order="own">Собрать свой букет</button></div>
+</div></section>
+<section class="wrap block" id="decor">
+<div class="heading"><h2>Игрушки <em>и&nbsp;декор</em></h2><p>Добавим к букету мягкую игрушку, шары или подарочную упаковку. Наличие и цену подскажет флорист.</p></div>
+<div class="gifts" id="gifts"></div>
 </section>
 <section id="spring" class="paper">
 <div class="wrap block split">
@@ -63,7 +77,7 @@
 </div>
 <div class="spring-head">
 <h2>Тюльпаны <em>к&nbsp;8&nbsp;Марта</em></h2>
-<p id="offer">При предзаказе до 15 января 2027 года один тюльпан стоит 150 ₽.</p>
+<p id="offer">При предзаказе до 15 февраля 2027 года один тюльпан стоит 150 ₽.</p>
 </div>
 <div class="settings">
 <div class="colorHeading">Оттенок <span id="colorName"></span></div>
@@ -79,13 +93,25 @@
 <div class="heading"><h2>Заказ и <em>доставка</em></h2><p>Ксения и Олеся помогут выбрать цветы и оформление. Если у вас есть свой замысел, расскажите о нём флористу.</p></div>
 <div class="split help"><div>
 <details open><summary>Как получить букет?</summary><p>Заберите его в лавке на Горького, 12А или закажите доставку по Челябинску. Стоимость и время доставки флорист уточнит по адресу.</p></details>
-<details><summary>Сколько стоят отдельные цветы?</summary><p>Цены с витрины ВК. Красная роза 220 или 250 ₽, роза микс 150 или 180 ₽, кустовая роза 100 ₽. Хризантема 250 или 350 ₽, одноголовая 400 ₽.</p><p>Диантус 120 ₽, орхидея 180 ₽, альстромерия и гипсофила по 200 ₽, ветка нобилиса 500 ₽. Состав и стоимость готового букета согласуем отдельно.</p><p>Букет дня стоит 950 ₽. Уточните у флориста, какие цветы в него входят.</p></details>
 <details><summary>Что можно добавить к цветам?</summary><p>Подпишем открытку, подберём деревянную бирку, топпер, воздушные шары или мягкую игрушку. Можно надуть ваши шары гелием. В лавке также есть коробки и подарочные пакеты.</p></details>
 <details><summary>А если букет нужен на свадьбу?</summary><p>Укажите дату, оттенки платья и любимые цветы. Подберём оттенки бутонов и зелень к образу невесты.</p></details>
 <details><summary>Как ухаживать за букетом зимой?</summary><p>С мороза оставьте цветы в упаковке на 10–15 минут. Обновите срезы и поставьте в чистую прохладную воду подальше от батарей.</p></details>
 <button class="primary" data-order="own">Обсудить свой букет</button>
-</div><div class="extras"><img src="img/116.webp" alt="Мини-открытки с цветами"><img src="img/052.webp" alt="Букет с мягким мишкой"></div></div>
+</div><div class="extras"><img src="img/489.webp" alt="Кремовые розы с хлопком и хвоей в золотистой упаковке" loading="lazy"><img src="img/492.webp" alt="Персиковые розы, голубые хризантемы и заснеженные ягоды" loading="lazy"></div></div>
 </section>
+<section class="wrap" id="about">
+<div class="visit">
+<img src="img/team.webp" width="760" height="974" alt="Флорист Ксения у праздничной карусели" loading="lazy">
+<div class="card">
+<h2>О <em>нас</em></h2>
+<p>Мы превращаем эмоции в букеты. Расскажите, что хотите сказать без слов, а мы подберём цветы и оттенки. Поможем, если сложно выбрать, и подскажем, как надолго сохранить свежесть.</p>
+<dl>
+<div><dt>Ксения, флорист</dt><dd><a href="tel:+79220190510">+7 922 019-05-10</a></dd></div>
+<div><dt>Олеся</dt><dd><a href="tel:+79514791619">+7 951 479-16-19</a></dd></div>
+<div><dt>Лавка</dt><dd>Челябинск, Горького, 12А</dd></div>
+<div><dt>Каждый день</dt><dd>с 9:00 до 21:00</dd></div>
+</dl>
+</div></div></section>
 <section class="reviews" aria-label="Отзывы покупателей">
 <div class="wrap" id="album">
 <div class="souvenir"><img id="storyPhoto" src="img/r407.webp" alt="Букет с колосками"></div>

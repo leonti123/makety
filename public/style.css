@@ -388,3 +388,52 @@ form input,select,textarea{padding:9px 7px}
 .turn{grid-area:3/1;margin:24px 0 0}
 .words blockquote{font-size:22px}
 }
+
+/* Цены, игрушки, визитка */
+nav{gap:clamp(14px,2.1vw,30px);white-space:nowrap}
+.pricelist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4.4vw,62px);margin-top:46px}
+.pricelist h3{font-size:30px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.pricelist ul{list-style:none;margin:0;padding:0}
+.pricelist li{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid #d9ccae;line-height:1.25}
+.pricelist li img{width:58px;height:58px;border-radius:50%;border:2px solid #fffdf7;box-shadow:0 0 0 1px var(--line)}
+.pricelist b,.also b{font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.also{display:flex;align-items:center;gap:16px 44px;margin-top:38px;flex-wrap:wrap}
+.also p{display:flex;gap:12px;font-size:17px}
+.also .primary{margin-left:auto}
+#prices{border-block:1px solid #d8caae}
+.gifts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px;margin-top:42px}
+.gifts button{text-align:left;min-width:0}
+.gifts img{height:auto;aspect-ratio:1/1.1;border-radius:9px;transition:filter .25s}
+.gifts span{display:block;font:600 24px/1.1 Display;letter-spacing:-.02em;padding-top:12px}
+#about{padding-bottom:94px}
+.visit{display:grid;grid-template-columns:38% 1fr;background:#faf6ea var(--texture);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.visit>img{height:100%;object-position:50% 70%}
+.visit .card{padding:clamp(30px,4.6vw,64px);align-self:center;min-width:0}
+.visit .card>p{font-size:17px;line-height:1.6;margin:20px 0 26px;max-width:560px;color:#414536}
+.visit dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;border-top:1px solid var(--line);padding-top:24px}
+.visit dt{font-size:14px;color:#615f4c}
+.visit dd{margin:2px 0 0;font-size:18px;font-weight:700}
+@media(hover:hover){.gifts button:hover img{filter:brightness(1.06)}.visit dd a:hover{color:var(--gold)}}
+@media(max-width:1100px){nav{gap:13px;font-size:14px}.pricelist{gap:26px}.pricelist li{grid-template-columns:46px 1fr auto;gap:10px;font-size:15px}.pricelist li img{width:46px;height:46px}.pricelist h3{font-size:26px}}
+@media(max-width:1000px) and (min-width:901px){.bar .tel svg{display:none}nav{gap:10px;font-size:13px}}
+@media(max-width:900px){nav{font-size:16px}.pricelist{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+.pricelist{grid-template-columns:1fr;gap:28px;margin-top:26px}
+.pricelist li{grid-template-columns:52px 1fr auto;gap:13px;font-size:16px;padding:8px 0}
+.pricelist li img{width:52px;height:52px}
+.pricelist h3{font-size:28px;padding-bottom:10px}
+.also{display:block;margin-top:26px}
+.also p{justify-content:space-between;font-size:16px;padding:6px 0}
+.also .primary{width:100%;margin-top:18px}
+.gifts{grid-template-columns:1fr 1fr;gap:20px 12px;margin-top:24px}
+.gifts span{font-size:20px;padding-top:9px}
+#about{padding-bottom:53px}
+.visit{display:block}
+.visit>img{height:auto;aspect-ratio:1/1.05}
+.visit .card{padding:26px 20px 28px}
+.visit .card>p{font-size:15px;margin:14px 0 20px}
+.visit dl{gap:16px 14px;padding-top:20px}
+.visit dt{font-size:13px}.visit dd{font-size:15px}
+}
+.gifts button{align-self:start}
+@media(min-width:761px){.featured .caption{padding-right:92px}}
