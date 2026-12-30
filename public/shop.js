@@ -119,7 +119,7 @@ form.onsubmit=async e=>{
  const [id,file,title,p]=choice
  if(id===922&&day&&[0,6].includes(new Date(day).getUTCDay()))return invalid(fields.day,'Для подписки выберите будний день.')
  const terms=id===922?[fields.size.value,fields.freq.value]:[money(p)]
- const details=['Макет rascvetay40',title,id<900?'товар ВК №'+file.split('-')[1]:'пост ВК №'+id,...terms,id===919?'В бутике':fields.method.value,day?day.split('-').reverse().join('.'):'Дата по согласованию'].join(', ')
+ const details=['Макет rascvetay40',title,id<900?'товар ВК №'+file.split('-')[1]:'пост ВК №'+(id===922?456:id),...terms,id===919?'В бутике':fields.method.value,day?day.split('-').reverse().join('.'):'Дата по согласованию'].join(', ')
  const data={site:location.hostname,name,phone,details,comment:clean(fields.note.value),website:fields.website.value}
  sending=true
  $('#fields').disabled=$('#close').disabled=true;err.textContent=''
