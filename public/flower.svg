@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-54 -54 108 108" fill="none" stroke="#90334f" stroke-width="2.6">
+<defs><g id="p"><path d="M0 -8C-13 -21 -13 -50 0 -50S13 -21 0 -8Z"/><path d="M0 -13Q-3 -21 0 -36" stroke-width="1.5"/></g>
+<g id="q"><use href="#p"/><use href="#p" transform="rotate(30)"/><use href="#p" transform="rotate(60)"/></g></defs>
+<use href="#q"/><use href="#q" transform="rotate(90)"/><use href="#q" transform="rotate(180)"/><use href="#q" transform="rotate(270)"/><circle r="8" fill="#90334f"/></svg>
