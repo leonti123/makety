@@ -75,8 +75,8 @@ em{font-weight:600;color:var(--rose)}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:35px 21px}
 .card{text-align:left;display:flex;flex-direction:column;position:relative}
 .frame{display:block;aspect-ratio:5/6;overflow:hidden;border-radius:22px;width:100%;background:var(--pink)}
-.frame img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
-.card:hover img{transform:scale(1.035)}
+.frame img{width:100%;height:100%;object-fit:cover;transition:scale .35s}
+.card:hover img{scale:1.04}
 .card strong{margin:14px 0 6px;font-weight:500;font-size:18px;line-height:1.33}
 .card b{color:var(--rose);font-size:17px;margin-top:auto}
 .card .round{position:absolute;right:13px;top:13px;background:var(--paper);width:39px;height:39px;border:none;transform:rotate(-45deg)}
@@ -206,3 +206,114 @@ dialog{width:min(96vw,470px);max-height:94dvh}
 .card[data-item="20"] img,.card[data-item="16"] img{object-position:50% 80%}
 @media(min-width:1121px) and (max-width:1390px){.h20{width:87%}.h917{width:71%}}
 @media(min-width:741px) and (max-width:940px){.h6{height:119%!important;top:-23%}}
+
+/* Витрина */
+#searchHint{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;margin:-4px 0 20px}
+#searchHint .under{min-height:36px}
+.card{scroll-margin-top:16px}
+.card .frame{border-radius:18px}
+.card[data-item="4"] img,.card[data-item="911"] img{object-position:center}
+.card[data-item="14"] img{object-position:50% 85%}
+.card[data-item="25"] img{transform:scale(1.04);transform-origin:50% 62%}
+.card[data-item="6"] img{object-position:50% 100%}
+.card[data-item="8"] img,.card[data-item="11"] img,.card[data-item="1"] img,.card[data-item="52"] img{transform:scale(1.07)}
+.card[data-item="18"] img{object-position:50% 58%}
+.card .round{opacity:.94}
+#bundle{margin:0 0 15px}
+#pairing{background:#ffefef;border-radius:17px;border:1px solid #efced4;display:flex;align-items:center;padding-right:8px}
+#pairing:hover{border-color:#b76079}
+#add{display:flex;gap:12px;align-items:center;flex:1;padding:12px 6px 12px 12px;min-width:0;text-align:left;border-radius:16px}
+#previews{display:flex;flex-shrink:0}
+#previews img{width:42px;height:42px;object-fit:cover;border-radius:50%;border:2px solid #ffefef}
+#previews img:not(:first-child){margin-left:-17px}
+#previews img:only-child{width:54px;height:64px;border:none;border-radius:10px}
+#extras{display:grid;gap:2px;line-height:1.3}
+#extras strong{font-size:16px;font-weight:500}
+#extras span{font-size:14px;color:var(--rose)}
+#pickIcon,#remove{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;font:24px/1 Onest;color:var(--rose);margin-left:auto;flex:none;background:var(--paper)}
+#remove{width:44px;height:44px}
+#remove:hover,#add:hover #pickIcon{background:var(--rose);color:white}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:3px 12px;flex-wrap:wrap;margin-top:8px}
+#amount{font-weight:700;color:var(--rose);font-size:17px}
+#amount:empty{display:none}
+#shipping{font-size:13px;color:#754656}
+#picker{width:min(820px,96vw)}
+#picker::backdrop{background:#40162694}
+.pickerTop{position:sticky;top:0;padding:24px 28px 16px;z-index:2;background:var(--paper);border-bottom:1px solid var(--edge)}
+.pickerTop .row{flex-direction:row;align-items:center}
+.pickerTop h2{font-size:43px}
+#base{margin:4px 0 14px;font-size:15px}
+#pickClose{font:28px/1 Onest}
+.find{display:grid;grid-template-columns:1fr auto;gap:10px}
+.find input,.find select{font-size:15px;min-height:44px}
+#options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 14px;padding:22px 28px 32px}
+#options button{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;font-size:15px;line-height:1.35;position:relative}
+#options b{color:var(--rose);margin-top:auto}
+#options .frame{border-radius:13px}
+#options button:hover img{scale:1.04}
+#options button[aria-pressed=true] .frame{outline:2px solid var(--rose);outline-offset:2px}
+#options button[aria-pressed=true]:after{content:"Выбрано";position:absolute;left:8px;top:8px;background:var(--rose);color:white;border-radius:20px;padding:5px 10px;font-size:12px}
+#empty{text-align:center;padding:35px 10px}
+#big{border-radius:12px}
+#photo{align-self:start;position:sticky;top:0;min-height:min(770px,92dvh);background:linear-gradient(145deg,#f9e4e6,#f4cfd6);padding:16px}
+#order .inside{background:linear-gradient(to right,#f4cfd6 45%,var(--paper) 45%)}
+#order .detail{padding-top:31px}
+#order .detail p{font-size:14px;margin:6px 0 14px}
+#order .detail h2{margin-bottom:5px}
+#swap{bottom:22px}
+#submit{gap:6px}
+@media(min-width:741px) and (max-width:940px){
+ #order .inside{background:linear-gradient(to right,#f4cfd6 39%,var(--paper) 39%)}
+}
+@media(max-width:740px){
+ .card .frame{border-radius:14px}
+ #order .inside{background:var(--paper)}
+ #photo{position:relative;min-height:0;padding:0}
+ #big{border-radius:0;height:30dvh}
+ #order .detail{padding-top:18px}
+ #picker{width:96vw}
+ .pickerTop{padding:12px 16px}
+ .pickerTop .row{gap:4px}
+ .pickerTop h2{font-size:32px}
+ #base{font-size:14px;margin-bottom:12px}
+ .find{grid-template-columns:1fr minmax(0,44%);gap:8px}
+ .find input,.find select{padding:8px;font-size:14px}
+ #options{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;padding:16px}
+ #add{gap:9px;padding:10px}
+ #extras strong{font-size:15px}
+ #extras span{font-size:13px}
+ #previews img{width:37px;height:37px}
+ #pickIcon{width:32px;height:32px}
+ #swap{bottom:10px}
+}
+@media(max-width:520px){
+ #options{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:370px){
+ #previews img:nth-child(3){display:none}
+ .find{grid-template-columns:1fr}
+ #add{padding-right:2px}
+ #pickIcon{width:28px;height:28px}
+ .pickerTop h2{font-size:29px}
+}
+
+body:has(#picker[open]) #order{visibility:hidden}
+body:has(#picker[open]) #order::backdrop{background:transparent}
+#picker::backdrop{background:#3715289c}
+#options button{scroll-margin-top:205px}
+#picker .pickerTop{box-shadow:0 6px 12px #78263d08}
+#order .detail h2{line-height:1.06}
+.card strong{text-wrap:pretty}
+#picker .find input,.search input{font-size:16px}
+#order .detail small{line-height:1.38}
+@media(max-width:740px){
+ .find{grid-template-columns:1fr 132px}
+ .find input{width:100%}
+ .find select{font-size:14px}
+ #picker .find input::placeholder{font-size:14px}
+ .sorts select{font-size:14px}
+}
+@media(max-width:370px){
+ .find{grid-template-columns:1fr}
+ .sorts select{font-size:13px}
+}

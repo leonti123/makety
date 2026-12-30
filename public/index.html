@@ -8,8 +8,8 @@
 <link rel="icon" href="flower.svg">
 <link rel="preload" href="img/20-14164856.webp" as="image">
 <link rel="stylesheet" href="fonts/type.css">
-<link rel="stylesheet" href="style.css">
-<script defer src="catalog.js"></script><script defer src="shop.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="catalog.js?v=3"></script><script defer src="shop.js?v=3"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -34,7 +34,7 @@
 <div class="intro">
 <div class="eyebrow"><span></span>Цветочный бутик</div>
 <h1>Букеты с доставкой<br><em>по Калуге</em></h1>
-<p>Соберём букет в любимых оттенках — от&nbsp;пудровых роз до винных Бигуди.</p>
+<p>От пудровых роз до винных Бигуди. Соберём букет в любимых оттенках.</p>
 <div class="actions"><a href="#shop" class="btn">Выбрать букет <svg><use href="#arrow"/></svg></a><a class="under" href="#special">Редкие сорта</a></div>
 </div>
 <div class="show">
@@ -52,15 +52,16 @@
 </div></div>
 <section class="wrap block" id="shop">
 <div class="row"><h2>Витрина бутика</h2>
-<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="Найти цветы или подарок" aria-label="Поиск по витрине" id="search"></label></div>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="Розы, Бигуди, мишка…" aria-label="Поиск по витрине" id="search"></label></div>
 <div class="filters"><div id="types" role="group" aria-label="Формат подарка"></div>
 <div class="sorts"><select aria-label="Бюджет" id="budget"><option value="0">Любой бюджет</option><option value="1">До 2 000 ₽</option><option value="2">2 001 – 3 500 ₽</option><option value="3">От 3 501 ₽</option></select>
-<select id="sort" aria-label="Сортировка"><option value="0">Выбор бутика</option><option value="1">Сначала дешевле</option><option value="-1">Сначала дороже</option></select></div></div>
+<select id="sort" aria-label="Сортировка"><option value="0">Выбор бутика</option><option value="1">Дешевле</option><option value="-1">Дороже</option></select></div></div>
+<div id="searchHint" hidden><span></span><button class="under">Снять фильтры</button></div>
 <div class="cards" id="list"></div>
 <div class="more"><button id="more" class="line"></button><span id="count" aria-live="polite"></span></div>
 </section>
 <section id="special"><div class="wrap feature">
-<div class="pair"><img src="img/911-457253359.webp" alt="Винные Бигуди с эвкалиптом в белой корзине"><img src="img/917-457253428.webp" alt="Крупный план хризантемы Бигуди с кремовыми розами"></div>
+<div class="pair"><img src="thumb/911-457253359.webp" alt="Винные Бигуди с эвкалиптом в белой корзине"><img src="thumb/917-457253428.webp" alt="Крупный план хризантемы Бигуди с кремовыми розами"></div>
 <div><div class="eyebrow"><span></span>Редкие сорта</div><h2>Винная хризантема <em>Бигуди</em></h2>
 <p>У каждого лепестка свой завиток. В корзине мы добавили к Бигуди эвкалипт и ароматную лилию, а в букете оттенили глубокий цвет кремовыми розами.</p>
 <p>Эти хризантемы быстро разбирают. Выберите композицию и дату, а флорист уточнит наличие и стоимость.</p>
@@ -68,8 +69,8 @@
 </div></div></section>
 <section class="block wrap" id="extra"><h2>Подарки и подписка</h2>
 <div class="services">
-<article><img src="img/919-457253432.webp" alt="Подарочная бумага, красная лента и еловая ветка"><div><h3>Упаковка подарков</h3><p>Принесите подарок в бутик. Подберём бумагу, ленты и детали к празднику.</p><button class="under" data-item="919">Обсудить упаковку</button></div></article>
-<article><img src="img/922-457253510.webp" alt="Работа бутика в розовых и белых оттенках"><div><h3>Цветочная подписка</h3><p>Новый букет каждую неделю или раз в две недели. Сертификаты от 8&nbsp;000&nbsp;₽.</p><button class="under" data-item="922">Выбрать подписку</button></div></article>
+<article><img src="thumb/919-457253432.webp" alt="Подарочная бумага, красная лента и еловая ветка"><div><h3>Упаковка подарков</h3><p>Принесите подарок в бутик. Подберём бумагу, ленты и детали к празднику.</p><button class="under" data-item="919">Обсудить упаковку</button></div></article>
+<article><img src="thumb/922-457253510.webp" alt="Работа бутика в розовых и белых оттенках"><div><h3>Цветочная подписка</h3><p>Новый букет каждую неделю или раз в две недели. Сертификаты от 8&nbsp;000&nbsp;₽.</p><button class="under" data-item="922">Выбрать подписку</button></div></article>
 </div></section>
 <section id="reviews"><div class="wrap block">
 <div class="row"><h2>Слова покупателей</h2><a class="under" href="https://vk.ru/reviews-217227841">5,0 ★ &nbsp; 22 отзыва в ВК ↗</a></div>
@@ -92,6 +93,17 @@
 <h2 id="name"></h2><strong id="price"></strong><p id="desc"></p>
 <form id="request" novalidate>
 <fieldset id="fields">
+<div id="bundle">
+<div id="pairing">
+<button type="button" id="add" aria-haspopup="dialog">
+<span id="previews"></span>
+<span id="extras"><strong></strong><span></span></span>
+<span id="pickIcon" aria-hidden="true">+</span>
+</button>
+<button type="button" id="remove" aria-label="Убрать дополнение" hidden>×</button>
+</div>
+<div class="total" aria-live="polite"><div id="amount"></div><span id="shipping"></span></div>
+</div>
 <div class="two" id="subscription" hidden>
 <label>Сертификат<select name="size"><option>S · 8 000 ₽</option><option>M · 12 000 ₽</option><option>L · 16 000 ₽</option></select></label>
 <label>Доставка<select name="freq"><option>Раз в неделю</option><option>Раз в две недели</option></select></label>
@@ -101,9 +113,19 @@
 <label>Пожелания<textarea name="note" rows="2" maxlength="400" placeholder="Оттенки, повод, район доставки"></textarea></label>
 <input type="hidden" name="website">
 <small>Это демо. Заявку получит только разработчик Леонтий. Для проверки используйте вымышленные данные. Заказ и бронь в бутике не оформляются.</small>
-<div id="error" role="alert"></div><button class="btn" type="submit">Отправить заявку</button>
+<div id="error" role="alert"></div><button class="btn" type="submit" id="submit">Отправить заявку</button>
 </fieldset></form>
 <div hidden id="thanks" role="status"><h3>Спасибо, заявка принята!</h3><p>Тест отправлен разработчику.</p><button class="line" id="done">Закрыть</button></div>
 </div></div>
+</dialog>
+<dialog id="picker" aria-labelledby="pickTitle">
+<div class="pickerTop">
+<div class="row"><h2 id="pickTitle"></h2><button class="round" id="pickClose" autofocus aria-label="Вернуться к заказу">×</button></div>
+<div id="base"></div>
+<div class="find"><input type="search" id="query" aria-label="Поиск дополнения">
+<select aria-label="Порядок товаров" id="pickSort"><option value="0">Выбор бутика</option><option value="1">Дешевле</option><option value="-1">Дороже</option></select></div>
+</div>
+<div id="options"></div>
+<div id="empty" hidden>Таких вариантов нет. <button class="under">Очистить поиск</button></div>
 </dialog>
 </body></html>
