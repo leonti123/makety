@@ -9,7 +9,8 @@ const ctx=document.createElement('canvas').getContext('2d');
 function preview(){
  const value=clean($('phrase').value);
  $('count').textContent=$('phrase').value.length+'/32';
- let words=(value||'Люблю тебя!').split(' ').flatMap(w=>Array.from(w).length>15?w.match(/.{1,12}/gu):[w]),size=91,lines;
+ $('clear').hidden=!$('phrase').value;
+ let words=value.split(' ').flatMap(w=>Array.from(w).length>15?w.match(/.{1,12}/gu):[w]),size=91,lines;
  for(;size>=13;size--){
   ctx.font='700 '+size+'px Caveat';
   lines=[''];
@@ -46,6 +47,8 @@ for(const [name,color] of Object.entries(paints)){
  $('colors').append(btn);
 }
 $('phrase').oninput=preview;
+$('phrase').onfocus=()=>{if($('phrase').value===$('phrase').defaultValue)$('phrase').select()};
+$('clear').onclick=()=>{$('phrase').value='';preview();$('phrase').focus()};
 $('message').oninput=()=>{$('phrase').value=$('message').value;preview()};
 preview();
 document.fonts.ready.then(preview);
@@ -70,81 +73,144 @@ const groups=[
  ['Другие вкусы','Цену уточню','','',['Три шоколада','Матча, манго и мандарин','Чизкейк','Черничный йогурт','Манго и матча','Матча и мандарин'].map(s=>[s,''])]
 ];
 const works=[
- ['mountains','Горы и сердечки','Молочный ломтик',1.14,0],
- ['bow','Алые бантики','Манго и матча',1.52,-16],
- ['kitty','Два котика','',1.78,-40],
- ['pearl','Жемчужины на розовом','Дубайский шоколад',1.36,3],
- ['passport','Первый паспорт','Чизкейк',1.14,0],
- ['heart','Шутка для двоих','Черничный йогурт',1.13,3],
- ['dragon','Новогодний шар','Матча, манго и мандарин',1.13,0],
- ['party','Бенто на девичник','Матча и мандарин',1,0]
+ ['mountains','Горы и сердечки','Молочный ломтик',640,'76 131 353 353',1.01,'M86 305C84 213 155 141 244 142C347 143 415 213 419 307C421 397 344 476 254 475C159 470 89 399 86 305Z'],
+ ['bow','Алые бантики','Манго и матча',720,'112 291 264 264',1.14,'M157 422L145 419 132 420 126 415 135 392Q125 362 150 383L156 399 157 374 168 356 178 354 192 341 202 336 184 335 192 322 203 322 227 330Q239 304 261 309L247 329 283 332 304 344 328 364 314 345Q299 319 330 328L333 365 359 379 354 386 364 407 360 426 360 465 353 477 354 434 346 410 345 426Q352 475 323 499L311 504 289 481 310 508 319 511Q268 545 202 517L188 531 184 542 182 526 192 514 169 494 168 466 166 491 148 519 159 480 158 447 152 441 147 420Z M135 398L147 412 137 414Z M311 337Q331 322 329 360Z'],
+ ['kitty','Два котика','',640,'125 317 204 204',1.31,'M139 408C139 357 182 323 228 323C277 322 315 356 316 408L311 452C302 499 266 520 227 517C185 516 154 489 149 453Z'],
+ ['pearl','Жемчужины','Дубайский шоколад',640,'92 165 280 280',1.13,'M99 286C99 222 162 178 225 176C297 176 361 226 364 280C365 300 360 326 344 350L327 390C295 455 163 446 132 389L112 342Q99 316 99 286Z'],
+ ['passport','Первый паспорт','Чизкейк',640,'49 125 364 364',1.13,'M60 306C63 209 139 138 231 137C324 138 404 209 402 302C401 401 323 476 229 476C134 473 59 399 60 306Z'],
+ ['heart','Шутка для двоих','Черничный йогурт',853,'42 234 377 377',1.04,'M56 389C56 302 143 248 231 247C323 246 406 316 406 386Q406 426 386 468C354 567 306 600 231 605C143 604 97 551 66 460Q54 417 56 389Z'],
+ ['dragon','Новогодний шар','Матча, манго и мандарин',640,'47 144 366 366',1.15,'M58 325C60 232 138 156 229 157C324 158 400 232 402 320C405 410 322 499 230 498C138 499 55 421 58 325Z'],
+ ['party-set','На девичник','Матча и мандарин',853,'108 296 272 272',1.12,'M120 425C121 361 178 306 246 306C313 307 368 365 369 428C370 499 308 561 244 561C176 558 119 502 120 425Z']
+];
+const pictures=[
+ [['milk','Молочный ломтик','Шоколадные коржи и молочный крем.'],['berry','Малиновый йогурт','Йогуртовый бисквит и малиновый крем.']],
+ [['mousse','Муссовые бенто','Пример градиентного покрытия. Декор согласуем отдельно.'],['pearl','Дубайский шоколад','Один из вариантов оформления с надписью.']],
+ [['winter','Праздничные бенто','У каждой начинки свой цвет и форма.'],['inside','Бенто в разрезе','Слева пекан, справа мандарин, сверху клюква, снизу вишня.']]
 ];
 const flavors=new Map();
 const confirm='Обсудить с кондитером';
-$('taste').add(new Option(confirm,confirm));
-groups.forEach(([kind,price,img,note,items],g)=>{
- const a=g===3?$('extra'):document.createElement('article');
+const rose='Розы из крема, как в примерке';
+const standard='Форма выбранной начинки';
+let preferred=rose;
+const taste=$('taste'),look=$('look');
+const festive=()=>flavors.get(taste.value)?.g===2;
+taste.add(new Option(confirm,confirm));
+let category=0, slide=0;
+function showSlide(n){
+ const set=pictures[category];
+ slide=(n+set.length)%set.length;
+ const [file,label]=set[slide];
+ $('slice').src='images/'+file+'.webp';
+ $('slice').alt=label;
+ $('caption').textContent=label;
+ $('zoom').dataset.file=file;
+}
+function showCategory(g){
+ category=g;
+ $('spread').dataset.group=g;
+ $('subtitle').textContent=groups[g][3];
+ [...$('categories').children].forEach((btn,i)=>{
+  btn.setAttribute('aria-pressed',g===i);
+  $('list'+i).hidden=g!==i;
+ });
+ showSlide(0);
+}
+$('next').onclick=()=>showSlide(slide+1);
+$('prev').onclick=()=>showSlide(slide-1);
+$('zoom').onclick=()=>{
+ const see=()=>openPicture(...pictures[category][slide],category===2?(slide?'Смотреть оформление':'Смотреть разрез'):'Другое фото',()=>{
+  showSlide(slide+1);
+  see();
+ });
+ see();
+};
+groups.forEach(([kind,price,,,items],g)=>{
+ const a=g===3?$('extra'):document.createElement('div');
  if(g!==3){
-  a.innerHTML='<img src="images/'+img+'.webp" alt="'+(g===0?'Молочный ломтик в разрезе':kind+' бенто')+'"><div><h3>'+kind+'</h3><b>'+price+'</b> · 500 г<p>'+note+'</p></div>';
-  $('catalog').append(a);
+  const button=document.createElement('button');
+  button.innerHTML='<span>'+kind+'</span><b>'+price+'</b>';
+  button.onclick=()=>showCategory(g);
+  $('categories').append(button);
+  a.id='list'+g;
+  $('options').append(a);
  }
  const opt=document.createElement('optgroup');opt.label=kind;
  for(const [name,info] of items){
   flavors.set(name,{price,g,info});
   const b=document.createElement('button');b.className='flavor';
-  b.innerHTML='<span>'+name+'<small>'+info+'</small></span>';
+  b.innerHTML='<span>'+name+(info?'<small>'+info+'</small>':'')+'</span>';
   b.onclick=()=>openForm(name);
+  b.dataset.flavor=name;
   a.append(b);
   opt.append(new Option(name,name));
  }
- $('taste').append(opt);
+ taste.append(opt);
 });
-const rose='Розы из крема, как в примерке';
-const standard='Форма выбранной начинки';
-let preferred=rose;
+showCategory(0);
 function showPrice(){
- const f=flavors.get($('taste').value),special=f?.g===2;
+ const f=flavors.get(taste.value),special=festive();
  $('summary').textContent=(f?.price||'Цену уточню')+' · 500 г. '+(special?'Фигурный бенто. Возможность надписи уточню отдельно.':'Декор и доставку согласуем отдельно.');
- $('look').replaceChildren();
- for(const n of special?[standard]:[rose,...works.map(w=>w[1]),confirm])$('look').add(new Option(n,n));
- $('look').disabled=special;
- $('look').value=special?standard:preferred;
+ look.replaceChildren();
+ for(const n of special?[standard]:[rose,...works.map(w=>w[1]),confirm])look.add(new Option(n,n));
+ look.disabled=special;
+ look.value=special?standard:preferred;
+ $('browse').hidden=special;
+ $('selected').hidden=!f;
+ $('chosen').textContent=f?taste.value+' · '+f.price:'';
+ $('designHelp').textContent=special?'У праздничного бенто своя форма. Чтобы выбрать другой декор, сначала смените начинку.':'Выберите оформление по фото. Надпись можно заменить на свою.';
+ for(const b of document.querySelectorAll('.flavor'))b.classList.toggle('picked',b.dataset.flavor===taste.value);
 }
-$('look').onchange=()=>{preferred=$('look').value};
-$('taste').onchange=showPrice;
+look.onchange=()=>{preferred=look.value};
+taste.onchange=showPrice;
 function openForm(flavor){
  $('date').min=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).format(new Date());
- $('taste').value=flavor||confirm;
+ if(flavor) taste.value=flavor;
+ $('message').value=$('phrase').value;
  showPrice();
  $('request').showModal();$('request').scrollTop=0;
 }
-$('order').onclick=()=>openForm();
+$('order').onclick=$('resume').onclick=()=>openForm();
+$('browse').onclick=()=>{
+ $('request').close();
+ $('works').scrollIntoView();
+ $('gallery').firstElementChild.focus({preventScroll:true});
+};
 function openPicture(file,title,caption,action,cb){
+ const photo=works.find(w=>w[0]===file);
+ const zoomable=!!photo;
+ const frame=$('frame'),expand=$('expand');
+ expand.hidden=!zoomable;
+ function focusCake(crop){
+  frame.classList.toggle('tight',crop);
+  expand.textContent=crop?'Всё фото':'Приблизить';
+  expand.onclick=()=>focusCake(!crop);
+  if(!crop){$('picture').removeAttribute('style');return}
+  const [x,y,w]=photo[4].split(' ').map(Number);
+  const side=Math.min(480,w*1.14);
+  const left=Math.max(0,Math.min(480-side,x+(w-side)/2));
+  $('picture').style.cssText='width:'+48000/side+'%;left:'+(-100*left/side)+'%;top:'+(-100*(y+(w-side)/2)/side)+'%;filter:brightness('+photo[5]+')';
+ }
+ focusCake(zoomable);
  $('picture').src='images/'+file+'.webp';$('picture').alt=title;
  $('pictureTitle').textContent=title;$('pictureCaption').textContent=caption;
  $('choosePhoto').textContent=action;
  $('choosePhoto').onclick=()=>{$('photo').close();cb()};
  $('photo').showModal();$('photo').scrollTop=0;
 }
-works.forEach(([file,title,flavor,scale,y])=>{
+works.forEach(([file,title,flavor,h,view,brightness,path],i)=>{
  const b=document.createElement('button');b.className='tile';
- b.style.setProperty('--crop','translateY('+y+'%) scale('+scale+')');
- b.innerHTML='<img src="images/'+file+'.webp" alt="'+title+'">';
- b.onclick=()=>openPicture(file,title,(flavor?'На фото бенто «'+flavor+'». ':'')+(file==='party'?'Капкейки заказываются отдельно. ':'')+'Детали и стоимость декора согласуем.','Хочу такое оформление',()=>{preferred=title;openForm(flavor)});
+ b.innerHTML=`<span class="tray"><svg viewBox="0 0 800 800" aria-hidden="true" class="paper"><circle cx="400" cy="400" r="355" fill="#fffcf3"/><use href="#laceRing"/><circle cx="400" cy="400" r="329" fill="url(#shade)" stroke-dasharray="5 9" stroke="#dcadb2" stroke-width="3"/></svg>
+ <svg class="sample" viewBox="${view}" aria-hidden="true"><clipPath id="cut${i}"><path d="${path}" clip-rule="evenodd"/></clipPath><image width="480" height="${h}" style="filter:brightness(${brightness}) saturate(1.09)" href="images/${file}.webp" clip-path="url(#cut${i})"/></svg></span>
+ <span class="tileName">${title}</span>`;
+ b.onclick=()=>{
+  const text=(flavor?'На фото бенто «'+flavor+'». ':'')+(file==='party-set'?'Капкейки заказываются отдельно. ':'');
+  const help=festive()?'У выбранного праздничного бенто своя форма. Для этого декора выберите другую начинку.':taste.value!==confirm?'Ваш выбор «'+taste.value+'» сохранится.':'Детали и стоимость декора согласуем.';
+  openPicture(file,title,text+help,festive()?'Вернуться к заявке':'Хочу такое оформление',()=>{
+   if(!festive())preferred=title;
+   openForm(taste.value===confirm?flavor:undefined);
+  });
+ };
  $('gallery').append(b);
-});
-const pictures=[['milk','Молочный ломтик','Шоколадные коржи и молочный крем.'],['berry','Малиновый йогурт','Йогуртовый бисквит и малиновый крем.'],['mousse','Муссовые бенто','Пример оформления с градиентом.'],['winter','Праздничные бенто','У каждой начинки свой цвет и форма.'],['inside','Бенто в разрезе','Слева пекан, справа мандарин, сверху клюква, снизу вишня.']];
-document.querySelectorAll('article').forEach((a,i)=>{
- const pic=a.firstElementChild,trigger=document.createElement('button');
- const indices=[[0,1],[2],[3,4]][i];
- trigger.className='zoom';trigger.setAttribute('aria-label','Увеличить фото · '+groups[i][0]);
- pic.replaceWith(trigger);trigger.append(pic);
- const text=document.createElement('span');text.textContent=['Два разреза','Увеличить','Смотреть разрез'][i]+' ↗';trigger.append(text);
- function see(j){
-  const n=indices[j],p=pictures[n];
-  openPicture(...p,indices.length===1?'К начинкам':i===0?pictures[indices[1-j]][1]:j?'Смотреть оформление':'Смотреть разрез',()=>{if(indices.length>1)see(1-j)});
- }
- trigger.onclick=()=>see(0);
 });
 for(const d of document.querySelectorAll('dialog')){
  d.querySelector('.close').onclick=()=>d.close();
@@ -176,10 +242,6 @@ $('request').addEventListener('close',()=>{
  if(!$('success').hidden){
   $('lead').reset();$('lead').hidden=false;$('success').hidden=true;
   $('send').disabled=false;$('send').textContent='Отправить заявку';
-  preferred=rose;$('phrase').value='';preview();
+  preferred=rose;taste.value=confirm;showPrice();$('phrase').value=$('phrase').defaultValue;$('colors').firstElementChild.click();
  }
 });
-const pack=document.createElement('div');
-pack.className='pack';
-pack.innerHTML='<img src="images/box.webp" width="100" height="100" alt="Бенто в коробке с розовым бантом"><span>В подарок<small>Хотите коробку с бантом? Укажите это в пожеланиях.</small></span>';
-document.querySelector('article').append(pack);

@@ -8,8 +8,8 @@
 <meta name="description" content="Примерьте надпись на бенто, выберите начинку и уточните дату у Любови Миловановой. Санкт-Петербург, посёлок Песочный.">
 <link rel="icon" href="cake.svg" type="image/svg+xml">
 <link rel="preload" href="images/roses.webp" as="image">
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -28,7 +28,7 @@
 <main id="top">
 <section class="hero"><div class="wrap stage">
 <div class="intro"><div class="where"><svg class="icon"><use href="#pin"/></svg> Санкт-Петербург, п. Песочный</div>
-<h1>Бенто-торты <span>с вашей надписью</span></h1><p class="leadtext">Введите свою фразу, чтобы увидеть её на торте.</p></div>
+<h1>Бенто-торты <span>с вашей надписью</span></h1><p class="leadtext">Замените надпись на свою или оставьте эту.</p></div>
 <div class="display">
 <svg class="hearts"><use href="#hearts"/></svg>
 <svg class="plate" viewBox="0 0 800 800" aria-hidden="true">
@@ -55,17 +55,27 @@
 </div>
 <div class="try">
 <label for="phrase">Что написать на торте?</label>
-<div class="field"><svg class="icon"><use href="#pen"/></svg><input id="phrase" placeholder="Например, «Люблю тебя!»" maxlength="32" autocomplete="off"><small id="count">0/32</small></div>
+<div class="field"><svg class="icon"><use href="#pen"/></svg><input id="phrase" value="Люблю тебя!" placeholder="Введите свою фразу" maxlength="32" autocomplete="off"><small id="count">11/32</small><button id="clear" aria-label="Убрать надпись" title="Убрать надпись">×</button></div>
 <div class="inks"><span>Цвет надписи</span><div id="colors"></div></div>
 <a class="cta" href="#tastes">Выбрать начинку <svg class="icon"><use href="#arrow"/></svg></a>
 </div></div></section>
 <section class="wrap section" id="tastes">
-<div class="title"><h2>Что внутри?</h2><p>Выберите вкус для бенто 500 г.<br>Стоимость декора и доставки уточню отдельно.</p></div>
-<div id="catalog"></div>
+<div class="title"><h2>Что внутри? <svg aria-hidden="true"><use href="#hearts"/></svg></h2><p>Выберите начинку для бенто 500 г.<br>Декор и доставку обсудим отдельно.</p></div>
+<div id="catalog">
+<div id="categories" role="group" aria-label="Виды бенто"></div>
+<div id="spread">
+<div class="illustration">
+<button id="zoom" aria-label="Увеличить фото"><img id="slice" alt=""><svg viewBox="0 0 24 24" class="icon"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg></button>
+<div class="flip"><button id="prev" aria-label="Предыдущее фото"><svg class="icon"><use href="#arrow"/></svg></button><span id="caption" aria-live="polite"></span><button id="next" aria-label="Следующее фото"><svg class="icon"><use href="#arrow"/></svg></button></div>
+</div>
+<div class="list"><p id="subtitle"></p><div id="options"></div><div class="pack"><img src="images/box.webp" width="72" height="72" alt="Бенто с розовым бантом"><div><strong>В подарок</strong><p>Хотите коробку с бантом? Укажите это в пожеланиях.</p></div></div></div>
+</div>
+</div>
 <details id="more"><summary>Ещё вкусы из моих работ</summary><p>Цену и возможность приготовить к вашей дате уточню при заказе.</p><div id="extra"></div></details>
 </section>
 <section id="works" class="section"><div class="wrap">
-<div class="title"><h2>Как украсим?</h2><p>Откройте фото, чтобы выбрать оформление.<br>Надпись можно заменить на свою.</p></div>
+<div class="title"><h2>Как украсим?</h2><p id="designHelp">Выберите оформление по фото. Надпись можно заменить на свою.</p></div>
+<div id="selected" hidden><span id="chosen"></span><button id="resume">К заявке <svg class="icon"><use href="#arrow"/></svg></button></div>
 <div id="gallery"></div></div></section>
 <section class="wrap section about" id="about">
 <img src="images/love.webp" alt="Кондитер Любовь Милованова" width="720" height="720">
@@ -87,7 +97,7 @@
 </div></footer>
 </main>
 <dialog id="photo" aria-labelledby="pictureTitle"><button class="close" aria-label="Закрыть фото">×</button>
-<img id="picture" alt=""><div><h3 id="pictureTitle"></h3><p id="pictureCaption"></p><button class="cta" id="choosePhoto">Хочу такое оформление</button></div></dialog>
+<div id="frame"><img id="picture" alt=""><button id="expand">Всё фото</button></div><div><h3 id="pictureTitle"></h3><p id="pictureCaption"></p><button class="cta" id="choosePhoto">Хочу такое оформление</button></div></dialog>
 <dialog id="request" aria-label="Заявка на бенто">
 <button class="close" aria-label="Закрыть заявку">×</button>
 <form id="lead">
@@ -95,7 +105,7 @@
 <p class="notice">Демо-заявку получит только Леонтий. Для заказа напишите Любови в ВК.</p>
 <label>Начинка<select id="taste"></select></label>
 <div id="summary"></div>
-<label>Оформление<select id="look"></select></label>
+<div class="lookRow"><label for="look">Оформление</label><button type="button" class="textlink" id="browse">Выбрать по фото</button></div><select id="look"></select>
 <label id="note">Надпись на торте<input id="message" maxlength="32" placeholder="По желанию"></label>
 <div class="row"><label>Дата<input type="date" id="date" required></label><label>Получение<select id="method"><option>Самовывоз</option><option>Яндекс Такси</option></select></label></div>
 <div class="row"><label>Ваше имя<input id="client" autocomplete="name" maxlength="48" required></label>
