@@ -7,8 +7,8 @@
 <title>Солопуша · Торты на заказ в Оренбурге | Светлана Солопова</title>
 <link rel="preload" href="fonts/prata-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/initials.webp" as="image">
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="app.js?v=2"></script>
 </head>
 <body id="top">
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -21,7 +21,7 @@
 <div class="demo">Демо-макет сайта <i>✦</i> Тестовые заявки получает Леонтий</div>
 <header><div class="wrap bar">
 <a class="brand" href="#top"><svg><use href="#cake"/></svg>Солопуша</a>
-<nav id="nav"><a href="#catalog">Каталог</a><a href="#flavors">Начинки</a><a href="#about">Обо мне</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+<nav id="nav"><a href="#catalog">Каталог</a><a href="#monogram">Инициалы</a><a href="#flavors">Начинки</a><a href="#about">Обо мне</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
 <a class="tel" href="tel:+79198537525" aria-label="Позвонить Светлане"><svg><use href="#tel"/></svg><span>+7 919 853-75-25</span></a>
 <button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><span></span></button>
 </div></header>
@@ -32,7 +32,7 @@
 <div class="intro">
 <a class="author" href="#about"><img src="img/face.webp" alt=""><span>Кондитер Светлана Солопова</span></a>
 <h1>Торты на заказ <em>в Оренбурге</em></h1>
-<p>Свадебные с золотыми инициалами, детские с&nbsp;фигурками из шоколада и маленькие бенто с&nbsp;огнём.</p>
+<p>Свадебные с <a class="personal" href="#monogram" aria-label="Примерить золотые инициалы на торте">золотыми инициалами</a>, детские с&nbsp;фигурками из шоколада и маленькие бенто с&nbsp;огнём.</p>
 <div class="actions"><a href="#catalog" class="btn">Выбрать торт <svg><use href="#arr"/></svg></a><a href="#order" class="date"><svg><use href="#date"/></svg>Уточнить дату</a></div>
 </div>
 <div class="show">
@@ -45,45 +45,67 @@
 <section id="catalog">
 <div class="band"><div id="types" class="wrap" aria-label="Категории"></div></div>
 <div class="wrap section works">
-<div class="heading"><h2 id="collection">Торты и десерты</h2><p id="guide">Нажмите на фото, чтобы рассмотреть детали и выбрать оформление для своего праздника.</p></div>
+<div class="heading"><h2 id="collection">Торты и десерты</h2><p id="guide">Выберите работу за основу. Цвета, надпись и детали декора подберём под ваш праздник.</p></div>
 <div id="items" class="grid"></div>
 <button class="border" id="more">Показать ещё</button>
+<div id="monogram">
+<div class="sample">
+<div class="samplePhoto">
+<img src="img/heart.webp" alt="Белый торт с золотыми шарами и двумя сердцами">
+<div id="letters" class="letters" aria-hidden="true"></div>
+</div>
+</div>
+<div class="custom">
+<h3>Примерьте инициалы</h3>
+<p>Введите две буквы и выберите цвет. Так будет выглядеть ваша монограмма на торте «Два сердца».</p>
+<div class="tools">
+<div class="pair"><input id="one" placeholder="А" aria-label="Первая буква" maxlength="1" autocomplete="off"><span>&amp;</span><input id="two" placeholder="М" aria-label="Вторая буква" maxlength="1" autocomplete="off"></div>
+<div id="metals" role="group" aria-label="Цвет инициалов"><button aria-pressed="true">Золото</button><button aria-pressed="false">Графит</button></div>
+</div>
+<span id="letterError" role="alert"></span>
+<button class="btn" id="useLetters">Выбрать этот торт <svg><use href="#arr"/></svg></button>
+<small>Это эскиз. Размер букв и стоимость декора согласуем отдельно.</small>
+</div>
+</div>
 </div></section>
 <section id="flavors"><div class="wrap section">
-<div class="heading"><h2>Что внутри?</h2><p>В каталоге 25 начинок. Цены взяты из витрины ВК. Итоговую стоимость уточню по весу и оформлению.</p></div>
+<div class="heading"><h2>Палитра начинок</h2><p>Выберите вкус из 25 вариантов. Нажмите на название, чтобы увидеть разрез и описание слоёв.</p></div>
 <div id="taste"></div>
 <div id="slices" class="grid"></div>
-<button id="expand" class="border">Все начинки</button>
+<button id="expand" class="border">Все начинки</button><p class="pricing">Цены из витрины ВК. Итоговая стоимость зависит от веса и декора.</p>
 </div></section>
 <section id="about"><div class="wrap section bio">
 <img src="img/sveta.webp" alt="Светлана Солопова со свадебным тортом и белой птицей">
 <div><h2>Я Светлана Солопова</h2><em>Можно просто Солопуша</em>
-<p>Я переехала в Оренбург из Илекского района. Первые торты пекла дома в декрете. Помню, как дрожали руки, когда собирала первые торты.</p>
+<p>Я переехала в Оренбург из Илекского района. Печь начала дома, в декрете. До сих пор помню, как дрожали руки, когда собирала первые торты.</p>
 <p>Теперь я сама учу других кондитеров. В 2025 году записала авторские уроки для школы Love Cake. А ещё провожу мастер-классы по росписи пряников для детей и взрослых.</p>
 <p>Фигурки леплю вручную из пластичного шоколада. Для начинок беру сливки 33%, творожный сыр и ягоды с маминого огорода.</p>
 <a class="under" href="#order">Обсудить свою идею <svg><use href="#arr"/></svg></a></div></div></section>
-<section class="wrap section" id="reviews">
-<div class="heading"><h2>Отзывы</h2><a class="under" href="https://vk.ru/reviews-211591923" target="_blank" rel="noopener">★ 5,0 · Все 7 отзывов ВКонтакте ↗</a></div>
-<div class="quotes">
-<blockquote>Заказывали торт на 1 год дочке, выбрали начинку манго-маракуя, с дизайном договорились и наши ожидания и реальность полностью совпали. Торт всем гостям понравился, очень вкусный.<cite>Маргарита</cite></blockquote>
-<blockquote>Заказала тортик клубничное облако, ну какой он вкусный и нежный, все гости остались в восторге, именинница осталась довольна, это самое главное.<cite>Виктория</cite></blockquote>
-<blockquote>Очень приятный кондитер, всё рассказала и проконсультировала. Сама доставила заказ. Торт внешне очень красивый, заказывала в подарок, очень понравился.<cite>Алёна</cite></blockquote>
+<section id="reviews"><div class="wrap section">
+<div class="heading"><h2>После праздника</h2><a class="under" href="https://vk.ru/reviews-211591923" target="_blank" rel="noopener"><span aria-hidden="true">★★★★★</span> 5,0 · 7 отзывов ВКонтакте ↗</a></div>
+<div class="quotes" id="quotes" aria-live="polite"></div>
+<div class="pager"><button id="older" aria-label="Предыдущий отзыв"><svg><use href="#arr"/></svg></button><span id="counter"></span><button id="newer" aria-label="Следующий отзыв"><svg><use href="#arr"/></svg></button></div>
 </div></section>
 <section id="order"><div class="wrap section">
-<div class="heading"><h2>На какую дату?</h2><p>Выберите день праздника. Я проверю, смогу ли взять заказ, и уточню стоимость. Заявка сама по себе дату не бронирует.</p></div>
+<div class="heading"><h2>На какую дату?</h2><p>Отметьте день праздника. Если дата гибкая, добавьте запасную. Я проверю расписание и подтвержу дату лично.</p></div>
 <form novalidate>
 <div>
 <div class="calendar">
 <div class="month"><button type="button" aria-label="Предыдущий месяц" id="before"><svg><use href="#arr"/></svg></button><strong id="month" aria-live="polite"></strong><button type="button" aria-label="Следующий месяц" id="after"><svg><use href="#arr"/></svg></button></div>
-<div id="days"></div><p id="chosen" tabindex="-1" aria-live="polite"></p></div>
+<div id="days"></div>
+<div class="dates"><button type="button" id="primary" aria-pressed="true"><span>Основная дата</span><strong id="chosen" aria-live="polite">Выберите день</strong></button>
+<button type="button" id="backup" aria-pressed="false"><span>Запасная дата</span><strong id="second" aria-live="polite">+ Добавить</strong></button></div>
+<button type="button" id="removeBackup" hidden>Убрать запасную дату</button>
+<p class="schedule" id="hint" role="status">Выберите день для запроса. Дата бронируется после согласования.</p></div>
 <p class="fast">Торт на сегодня или завтра? Позвоните <a href="tel:+79198537525">+7 919 853-75-25</a>. Возможность срочного заказа зависит от загрузки.</p>
 </div>
 <div class="fields">
 <div class="full" id="summary"></div>
+<div class="full" id="monoNote" hidden><span></span><a href="#monogram">Изменить</a><button type="button" id="removeLetters" aria-label="Убрать инициалы">×</button></div>
 <label class="full">Что приготовить<select name="product" id="product"></select></label>
 <label id="fillLabel" class="full">Начинка<select name="fill" id="fill"></select></label>
-<label>Имя<input name="name" autocomplete="given-name" maxlength="60" placeholder="Как к вам обращаться"></label>
-<label>Телефон<input type="tel" name="phone" autocomplete="tel" maxlength="20" placeholder="+7 999 000-00-00"></label>
+<label>Имя<input name="name" autocomplete="given-name" maxlength="60" placeholder="Ваше имя"></label>
+<label>Телефон<input type="tel" name="phone" autocomplete="tel" maxlength="20" placeholder="+7 …"></label>
 <label>Гостей<input type="number" min="1" max="9999" name="guests" placeholder="По желанию"></label>
 <label>Получение<select name="how"><option>Самовывоз</option><option>Доставка</option><option>Решу позже</option></select></label>
 <label class="full">Пожелания<textarea name="comment" rows="2" maxlength="400" placeholder="Инициалы, надпись, вес или идея оформления"></textarea></label>
@@ -106,5 +128,5 @@
 </div></section>
 </main>
 <footer><div class="wrap bar"><a class="brand" href="#top"><svg><use href="#cake"/></svg>Солопуша</a><a href="https://vk.ru/solopysha_cake" target="_blank" rel="noopener">Группа ВКонтакте ↗</a><a href="https://vk.ru/im/convo/-211591923" target="_blank" rel="noopener">Написать в ВК ↗</a><a class="tel" href="tel:+79198537525">+7 919 853-75-25</a></div></footer>
-<dialog aria-labelledby="modalName"><button id="close" aria-label="Закрыть">×</button><div class="inside"><img id="large" alt=""><div><h3 id="modalName"></h3><p id="desc"></p><strong id="price"></strong><button class="btn" id="pick"></button></div></div></dialog>
+<dialog aria-labelledby="modalName"><button id="close" aria-label="Закрыть">×</button><div class="inside"><img id="large" alt=""><div><div class="pager" id="browse"><button id="backWork" aria-label="Назад"><svg><use href="#arr"/></svg></button><span id="where"></span><button id="forwardWork" aria-label="Вперёд"><svg><use href="#arr"/></svg></button></div><h3 id="modalName" aria-live="polite"></h3><p id="desc"></p><strong id="price"></strong><button class="btn" id="pick"></button><button id="try" class="under">Примерить буквы на торте «Два сердца»</button></div></div></dialog>
 </body></html>
