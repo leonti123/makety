@@ -8,8 +8,8 @@
 <meta name="description" content="Примерьте надпись на бенто, выберите начинку и уточните дату у Любови Миловановой. Санкт-Петербург, посёлок Песочный.">
 <link rel="icon" href="cake.svg" type="image/svg+xml">
 <link rel="preload" href="images/roses.webp" as="image">
-<link rel="stylesheet" href="style.css?v=4">
-<script defer src="app.js?v=4"></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script defer src="app.js?v=5"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -20,9 +20,10 @@
 </svg>
 <div class="demo">Демо-макет · Тестовые заявки получает Леонтий</div>
 <header><div class="wrap bar">
-<a class="logo" href="#top"><img src="cake.svg" width="56" height="56" alt="">Любовь Милованова</a>
+<a class="logo" href="#top"><img src="cake.svg" width="56" height="56" alt=""><span>Любовь Милованова</span></a>
 <nav id="links"><a href="#tastes">Начинки</a><a href="#works">Оформление</a><a href="#about">Обо мне</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
-<a aria-label="Написать в ВК" class="vk" target="_blank" rel="noopener" href="https://vk.ru/im?sel=-55208040"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 5h4c.4 4.5 2.2 7 4 7.7V5h3.8v4.4c1.9-.3 4-2.7 4.6-4.4h3.9c-.5 2.8-3.1 5.7-5 6.7 2 .8 5 3.3 6 7.3h-4.1c-.8-2.5-2.7-4.8-5.4-5.2V19C5.7 19 2.2 13.4 2 5"/></svg>Написать в ВК</a>
+<div class="messengers"><a aria-label="Написать в ВК" class="vk" target="_blank" rel="noopener" href="https://vk.ru/im?sel=-55208040"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 5h4c.4 4.5 2.2 7 4 7.7V5h3.8v4.4c1.9-.3 4-2.7 4.6-4.4h3.9c-.5 2.8-3.1 5.7-5 6.7 2 .8 5 3.3 6 7.3h-4.1c-.8-2.5-2.7-4.8-5.4-5.2V19C5.7 19 2.2 13.4 2 5"/></svg><span>Написать в ВК</span></a>
+<a class="max" aria-label="Написать в MAX" target="_blank" rel="noopener" href="https://max.ru/u/f9LHodD0cOIMtjH6qT-PdEFWKWTUvo28NM9s1pDRNcpoH5soynVLeGtKQSQ"><span>Написать в </span>MAX</a></div>
 <button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
 </div></header>
 <main id="top">
@@ -92,8 +93,10 @@
 <blockquote>Заказывала к 23-му февраля в подарок коллегам, все остались очень довольны!<cite>Надежда о капкейках</cite></blockquote>
 </div></section>
 <footer id="contacts"><div class="wrap">
-<div><h2>Как забрать бенто</h2><p>Самовывоз по договорённости или доставка<br>на Яндекс Такси до вашего адреса.</p>
-<a class="textlink" target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=Санкт-Петербург%2C%20посёлок%20Песочный%2C%20Садовая%20улица%2C%2085">Санкт-Петербург, п. Песочный, ул. Садовая, 85 ↗</a></div>
+<div><h2>Как забрать бенто</h2><p>Самовывоз по договорённости или доставка на Яндекс Такси до вашего адреса.</p>
+<address>Санкт-Петербург, п. Песочный, ул.&nbsp;Садовая,&nbsp;85</address>
+<div class="maps"><a class="textlink" target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=Санкт-Петербург%2C%20посёлок%20Песочный%2C%20Садовая%20улица%2C%2085">Яндекс Карты ↗</a>
+<a class="textlink" target="_blank" rel="noopener" href="https://2gis.ru/spb/geo/70030076174358171">2ГИС ↗</a></div></div>
 <div><a class="phone" href="tel:+79657668792">+7 (965) 766-87-92</a><button class="cta" id="order">Уточнить дату</button></div>
 </div></footer>
 </main>
@@ -117,7 +120,7 @@
 <button class="close" aria-label="Закрыть заявку">×</button>
 <form id="lead">
 <h3>Ваш бенто · 500 г</h3>
-<p class="notice">Демо-заявку получит только Леонтий. Для заказа напишите Любови в ВК.</p>
+<p class="notice">Демо-заявку получит только Леонтий. Для заказа напишите Любови в ВК или MAX.</p>
 <label>Начинка<select id="taste"></select></label>
 <div id="summary"></div>
 <div class="lookRow"><label for="look">Оформление</label><button type="button" class="textlink" id="browse">Выбрать по фото</button></div><select id="look"></select><small id="chosenAngle" hidden></small>
@@ -127,7 +130,7 @@
 <label>Телефон<input id="tel" type="tel" autocomplete="tel" placeholder="+7 999 123-45-67" maxlength="23" required></label></div>
 <label>Пожелания<textarea id="comment" rows="2" maxlength="350" placeholder="Время, детали рисунка или адрес доставки"></textarea></label>
 <input name="website" hidden autocomplete="off" tabindex="-1">
-<p id="error" role="alert" hidden>Не удалось подтвердить отправку. Напишите в ВК или позвоните по номеру <a href="tel:+79657668792">+7 (965) 766-87-92</a>.</p>
+<p id="error" role="alert" hidden>Не удалось подтвердить отправку. Напишите в ВК, MAX или позвоните по номеру <a href="tel:+79657668792">+7 (965) 766-87-92</a>.</p>
 <button class="cta" id="send">Отправить заявку</button>
 </form>
 <div id="success" role="status" hidden><h3>Спасибо, заявка принята!</h3><p>Тестовая заявка отправлена Леонтию. Дата не забронирована.</p></div>

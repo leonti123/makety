@@ -27,9 +27,10 @@ header{position:relative;z-index:3}
 .logo{font:clamp(20px,1.8vw,27px) Yeseva;letter-spacing:-.05em;gap:10px;white-space:nowrap;color:#78253c}
 nav{gap:clamp(18px,2.4vw,36px);font-size:15px}
 nav a:hover,.textlink:hover{color:var(--jam);text-decoration:underline}
-.vk{gap:9px;color:var(--jam);padding:11px 20px;border-radius:33px;border:1.5px solid;font-weight:600;font-size:15px}
+.messengers{display:flex;align-items:center;gap:8px}
+.messengers a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:46px;line-height:22px;gap:6px;color:var(--jam);padding:11px 20px;border-radius:33px;border:1.5px solid;font-weight:600;font-size:15px}
 .vk svg{width:22px;height:22px}
-.vk:hover{background:var(--pink)}
+.messengers a:hover{background:var(--pink)}
 #menu{display:none}
 .hero{background-color:#ffe6ea;background-image:linear-gradient(90deg,#ffbac316 50%,transparent 50%),linear-gradient(0deg,#ffbac316 50%,transparent 50%);background-size:66px 66px;position:relative}
 .hero:after,#works:after{content:'';position:absolute;bottom:-1px;width:100%;height:22px;background:radial-gradient(ellipse 29px 21px at 50% 100%,var(--paper) 97%,transparent 100%) center bottom/56px 22px repeat-x}
@@ -112,7 +113,7 @@ blockquote:nth-child(3){background:var(--blue)}
 details{margin-top:24px;border-bottom:1px solid var(--line);padding:4px 0 18px}
 summary{font-size:20px;font-weight:600;color:var(--jam);padding:8px 0}
 details p{margin:12px 0 18px}
-#extra{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px}
+#extra{display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px}
 #extra button{font:600 17px Golos;letter-spacing:0}
 #works{position:relative;padding-bottom:100px;background:#fce2e6}
 #works:before{content:'';position:absolute;top:-1px;left:0;right:0;height:22px;background:radial-gradient(ellipse 29px 21px at 50% 0%,var(--paper) 97%,transparent 100%) center top/56px 22px repeat-x}
@@ -141,6 +142,10 @@ cite{font:600 16px Golos;margin-top:auto;padding-top:20px}
 footer{background:#fce0e3;padding:65px 0}
 .phone{font:28px Yeseva;display:block;margin-bottom:18px}
 footer .cta{width:100%}
+footer address{font-style:normal;font-weight:600}
+.maps{display:flex;gap:24px;align-items:center}
+.maps a{padding:10px 0;min-height:44px;border:0;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:921px) and (max-width:1360px){.messengers span{display:none}.messengers a{padding:8px 14px;min-width:60px}.bar{gap:12px}}
 dialog{background:var(--paper);border:0;border-radius:24px;padding:32px;width:min(560px,94%);max-height:92dvh;color:inherit;overscroll-behavior:contain}
 dialog::backdrop{background:#3d1725a1}
 .close{z-index:2;position:absolute;right:10px;top:10px;background:white;border-radius:50%;width:42px;height:42px;font:30px/1 Arial}
@@ -210,19 +215,19 @@ textarea{resize:vertical;height:68px}
 #summary{font-size:14px;margin:7px 0;color:#7a2a3e}
 #send{width:100%;margin-top:18px}
 @media(max-width:1100px){
-.wrap{width:92%}.bar{height:76px}nav{gap:15px;font-size:14px}.logo img{width:44px}.vk{padding:9px 13px}.stage{grid-template-columns:53% 47%}.stamp{right:0}.section{padding:60px 0}
+.wrap{width:92%}.bar{height:76px}nav{gap:15px;font-size:14px}.logo img{width:44px}.messengers a{padding:8px 13px}.stage{grid-template-columns:53% 47%}.stamp{right:0}.section{padding:60px 0}
 }
 @media(max-width:920px){
 nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:8px 6% 20px;font-size:16px;box-shadow:0 12px 16px #62253118}
 nav.open{display:grid;gap:0}nav a{padding:13px 0;border-top:1px solid var(--line)}
 #menu{width:44px;height:44px;display:grid;align-content:center;justify-items:center;gap:6px;background:var(--pink);border-radius:50%}#menu i{height:2px;width:20px;background:var(--jam)}
-.bar{gap:12px}.vk{margin-left:auto}
+.bar{gap:12px}.messengers{margin-left:auto}
 h1{font-size:6.25vw;margin:21px 0 28px}.where{font-size:14px}.try .cta{font-size:16px;padding:15px 24px}.stamp{width:29%}
 .title p{font-size:14px}.about p,footer p,blockquote{font-size:16px}blockquote{padding:18px}
 #extra{grid-template-columns:1fr 1fr}
 }
 @media(max-width:700px){
-.wrap{width:89%}.demo{font-size:10px}.bar{height:66px;gap:5px}.logo{font-size:clamp(16px,4.95vw,22px);gap:5px}.logo img{width:38px;height:40px}.vk{font-size:0;gap:0;padding:8px}#menu{width:40px;height:40px;flex:none}
+.wrap{width:89%}.demo{font-size:10px}.bar{height:66px;gap:5px}.logo{font-size:clamp(16px,4.95vw,22px);gap:5px}.logo img{width:38px;height:40px}.messengers{gap:5px}.messengers a{padding:0;width:40px;min-height:40px;font-size:12px}.messengers span{display:none}#menu{width:40px;height:40px;flex:none}
 .hero{background-size:48px 48px}
 .stage{display:flex;flex-direction:column;align-items:center;text-align:center;padding:23px 0 56px}
 .where{justify-content:center;font-size:13px;gap:4px}.where .icon{width:17px;height:17px}
@@ -241,7 +246,7 @@ h2{font-size:clamp(33px,9vw,44px)}h3{font-size:26px}
 footer{padding:40px 0 13px}footer .wrap{gap:28px}
 dialog{padding:20px 16px 25px}.notice{font-size:13px}.row{gap:7px}form input,select{padding:7px}#photo .cta{font-size:15px;padding:14px 18px}
 }
-@media(max-width:360px){.wrap{width:92%}.bar{gap:4px}.logo img{width:31px}.field svg{width:16px}.field input{font-size:15px}.row{grid-template-columns:1fr}}
+@media(max-width:360px){.wrap{width:92%}.bar{gap:4px}.logo img{width:30px}.field svg{width:16px}.field input{font-size:15px}.row{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 .leadtext{font-size:17px;margin:0 0 16px}
 @media(max-width:700px){.leadtext{display:none}}
@@ -308,3 +313,7 @@ textarea{height:57px}
  #occasions button{padding:8px 3px;font-size:14px}
 }
 #chosenAngle{color:var(--jam);font-size:13px}
+@media(max-width:500px){
+ .logo span{white-space:normal;max-width:6.4em;line-height:1.04}
+ .logo{font-size:clamp(16px,4.7vw,21px)}
+}
