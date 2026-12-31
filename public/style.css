@@ -146,11 +146,58 @@ dialog::backdrop{background:#3d1725a1}
 .close{z-index:2;position:absolute;right:10px;top:10px;background:white;border-radius:50%;width:42px;height:42px;font:30px/1 Arial}
 dialog h3{margin:6px 26px 16px 0}
 dialog p{margin:10px 0 16px}
-#photo{padding:0;text-align:center}
-#picture{display:block;width:100%;height:min(53dvh,520px);object-fit:contain;background:#f5e2e0}
-#photo>div:last-child{padding:20px 16px 28px}
+#photo{padding:0;text-align:center;box-shadow:0 20px 85px #38192544}
+#photo .close{color:var(--jam);box-shadow:0 2px 9px #72243b19}
+#frame{position:relative;overflow:hidden}
+#closeup,.signature,#picture{display:none}
+.original #picture{display:block;width:100%;height:min(53dvh,520px);object-fit:contain;background:#f5e2e0}
+.photoInfo{padding:20px 16px 28px}
 #photo h3{margin:0}
 #photo p{font-size:15px}
+#photo.design[open]{display:grid;width:min(970px,94%);grid-template-columns:55% 45%;text-align:left;align-items:center}
+.design .photoSide{align-self:stretch;display:grid;align-content:center;padding:24px 24px 14px;background-color:#ffe6ea;background-image:linear-gradient(90deg,#ffbac31f 50%,transparent 50%),linear-gradient(0deg,#ffbac31f 50%,transparent 50%);background-size:50px 50px}
+.design #frame{width:min(100%,65dvh);aspect-ratio:1;margin:auto;overflow:visible}
+.design #picture{border-radius:16px;position:absolute;inset:0;height:100%;background:transparent}
+.design #frame:not(.original) #closeup{display:grid}
+.design .photoInfo{padding:54px clamp(25px,3vw,48px) 42px;min-width:0}
+.design .signature{display:flex;align-items:center;gap:8px;font:600 27px/1 Caveat;color:var(--jam);margin:0 0 16px}
+.signature svg{width:37px;height:36px}
+#photo.design h3{font-size:clamp(35px,3.55vw,52px);text-wrap:balance}
+#photo.design p{margin:16px 0 22px;color:#73535a;font-size:16px}
+#photoTools:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;margin-top:12px}
+#expand{min-height:44px;font-size:14px;color:var(--jam);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#photoTools:has(#angles[hidden]){justify-content:center}
+#angles{padding:0;gap:12px;color:var(--jam);font-size:14px;font-weight:600}
+#angles[hidden]{display:none}
+#angleBack svg{transform:rotate(180deg)}
+#customPhrase:not([hidden]){display:block;font-size:14px;font-weight:600;margin-bottom:20px}
+#customText{display:block;width:100%;border-radius:14px;background:#fff;border:1px solid #d6b7bb;padding:12px 14px;font:400 16px Golos;margin-top:6px}
+.design #choosePhoto{width:100%;padding-inline:12px}
+@media(max-width:780px){
+ #photo.design[open]{width:min(94%,455px);display:block;text-align:center}
+ .design .photoSide{padding:17px 16px 10px}
+ .design #frame{width:min(98%,42dvh)}
+ #photoTools:not([hidden]){margin-top:5px}
+ .design .photoInfo{padding:16px 20px 24px}
+ .design .signature{display:none}
+ #photo.design h3{font-size:clamp(26px,7vw,33px)}
+ #photo.design p{margin:8px auto 14px;font-size:14px}
+ #customPhrase:not([hidden]){text-align:left;margin-bottom:15px}
+ #customText{padding:10px 12px}
+ #angles{gap:7px}
+}
+@media(max-width:360px){
+ .design .photoSide{padding-inline:9px}
+ #angles{gap:4px}
+ #expand{font-size:13px}
+}
+@media(max-width:780px) and (max-height:740px){
+ .design #frame{width:min(100%,36dvh)}
+ .design .photoSide{padding-block:10px 5px}
+ .design .photoInfo{padding:12px 14px 18px}
+ #photo.design p{margin:6px auto 10px;line-height:1.35}
+ #customPhrase:not([hidden]){margin-bottom:10px}
+}
 .notice,#error{background:var(--pink);padding:12px 14px;border-radius:14px;font-size:14px}
 #error a{text-decoration:underline}
 form label{display:block;min-width:0;font:500 14px/1.45 Golos;margin:10px 0 0}
@@ -248,10 +295,6 @@ textarea{height:57px}
 .field{gap:10px;padding-right:9px}
 #clear{width:37px;height:40px;color:var(--jam);font:26px/1 Golos;border-radius:20px}
 #clear:hover{background:#ffedf1}
-#frame{position:relative;background:#f8e3e3;overflow:hidden}
-#frame.tight{width:min(100%,54dvh);aspect-ratio:1;margin:auto}
-.tight #picture{position:absolute;height:auto;display:block}
-#expand{position:absolute;bottom:10px;right:10px;background:var(--paper);padding:10px 16px;color:var(--jam);border-radius:25px;font-size:14px;font-weight:600;box-shadow:0 2px 6px #43142130}
 @media(max-width:700px){.field{gap:6px;padding-right:4px}#clear{width:34px}}
 #spread[data-group="2"] #zoom{aspect-ratio:1.18}
 #zoom[data-file=inside] img{object-position:24% center}
@@ -259,13 +302,9 @@ textarea{height:57px}
 #occasions button{border:1px solid #c57d90;border-radius:26px;padding:10px 21px;color:#812641;font-weight:500;min-height:44px}
 #occasions button[aria-pressed=true]{background:var(--jam);border-color:var(--jam);color:white}
 #occasions button:hover{border-color:var(--jam)}
-.tile[hidden],#angles[hidden]{display:none}
-#angles{width:min(230px,90%);margin:auto;color:var(--jam);font-weight:500}
-#angleBack svg{transform:rotate(180deg)}
-#angles:not([hidden])+div{padding-top:10px}
+.tile[hidden]{display:none}
 @media(max-width:600px){
  #occasions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
  #occasions button{padding:8px 3px;font-size:14px}
 }
-#frame:has(+ #angles:not([hidden])){width:min(100%,54dvh);aspect-ratio:1;margin:auto}
-#frame:not(.tight):has(+ #angles:not([hidden])) #picture{position:absolute;height:100%}
+#chosenAngle{color:var(--jam);font-size:13px}

@@ -8,8 +8,8 @@
 <meta name="description" content="Примерьте надпись на бенто, выберите начинку и уточните дату у Любови Миловановой. Санкт-Петербург, посёлок Песочный.">
 <link rel="icon" href="cake.svg" type="image/svg+xml">
 <link rel="preload" href="images/roses.webp" as="image">
-<link rel="stylesheet" href="style.css?v=3">
-<script defer src="app.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script defer src="app.js?v=4"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -98,13 +98,21 @@
 </div></footer>
 </main>
 <dialog id="photo" aria-labelledby="pictureTitle"><button class="close" aria-label="Закрыть фото">×</button>
-<div id="frame"><img id="picture" alt=""><button id="expand">Всё фото</button></div>
+<div class="photoSide">
+<div id="frame"><div class="tray" role="img" id="closeup"></div><img id="picture" alt=""></div>
+<div id="photoTools" hidden>
+<button id="expand">Всё фото</button>
 <div class="flip" id="angles" hidden>
 <button id="angleBack" aria-label="Предыдущий ракурс"><svg class="icon"><use href="#arrow"/></svg></button>
 <span id="angleCount" aria-live="polite"></span>
 <button id="angleNext" aria-label="Следующий ракурс"><svg class="icon"><use href="#arrow"/></svg></button>
 </div>
-<div><h3 id="pictureTitle"></h3><p id="pictureCaption"></p><button class="cta" id="choosePhoto">Хочу такое оформление</button></div></dialog>
+</div></div>
+<div class="photoInfo">
+<div class="signature"><svg aria-hidden="true"><use href="#hearts"/></svg>Бенто · 500 г</div>
+<h3 id="pictureTitle"></h3><p id="pictureCaption"></p>
+<label id="customPhrase" hidden>Надпись для заказа<input id="customText" maxlength="32" autocomplete="off" placeholder="Можно оставить без надписи"></label>
+<button class="cta" id="choosePhoto">Выбрать оформление</button></div></dialog>
 <dialog id="request" aria-label="Заявка на бенто">
 <button class="close" aria-label="Закрыть заявку">×</button>
 <form id="lead">
@@ -112,7 +120,7 @@
 <p class="notice">Демо-заявку получит только Леонтий. Для заказа напишите Любови в ВК.</p>
 <label>Начинка<select id="taste"></select></label>
 <div id="summary"></div>
-<div class="lookRow"><label for="look">Оформление</label><button type="button" class="textlink" id="browse">Выбрать по фото</button></div><select id="look"></select>
+<div class="lookRow"><label for="look">Оформление</label><button type="button" class="textlink" id="browse">Выбрать по фото</button></div><select id="look"></select><small id="chosenAngle" hidden></small>
 <label id="note">Надпись на торте<input id="message" maxlength="32" placeholder="По желанию"></label>
 <div class="row"><label>Дата<input type="date" id="date" required></label><label>Получение<select id="method"><option>Самовывоз</option><option>Яндекс Такси</option></select></label></div>
 <div class="row"><label>Ваше имя<input id="client" autocomplete="name" maxlength="48" required></label>

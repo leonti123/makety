@@ -166,13 +166,19 @@ function showPrice(){
  for(const n of special?[standard]:[rose,...works.map(w=>w[1]),confirm])look.add(new Option(n,n));
  look.disabled=special;
  look.value=special?standard:preferred;
+ updateAngle();
  $('browse').hidden=special;
  $('selected').hidden=!f;
  $('chosen').textContent=f?taste.value+' · '+f.price:'';
  $('designHelp').textContent=special?'У праздничного бенто своя форма. Чтобы выбрать другой декор, сначала смените начинку.':'Выберите оформление по фото. Надпись можно заменить на свою.';
  for(const b of document.querySelectorAll('.flavor'))b.classList.toggle('picked',b.dataset.flavor===taste.value);
 }
-look.onchange=()=>{preferred=look.value};
+function updateAngle(){
+ const work=works.find(w=>w[1]===look.value);
+ $('chosenAngle').hidden=!work?.[7];
+ $('chosenAngle').textContent=work?.[7]?'Фото '+(chosenAngle+1)+' из '+(work[7].length+1):'';
+}
+look.onchange=()=>{preferred=look.value;chosenAngle=0;updateAngle()};
 taste.onchange=showPrice;
 function openForm(flavor){
  $('date').min=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).format(new Date());
@@ -187,51 +193,83 @@ $('browse').onclick=()=>{
  $('works').scrollIntoView();
  $('gallery').querySelector('.tile:not([hidden])').focus({preventScroll:true});
 };
-function openPicture(file,title,caption,action,cb){
- const photo=works.find(w=>w[0]===file);
- const photos=[file,...(photo?.[7]||[])];
- let current=0;
- const frame=$('frame'),expand=$('expand');
+// Кадрирование дополнительных ракурсов в той же системе координат, что и у витрины.
+const angles={
+ 'goose-side':[640,'1 197 427 427',1.04,'M76 332C78 270 140 218 217 218C291 218 358 268 358 332Q356 362 332 421Q303 478 240 489L243 496 245 509 237 508 228 523Q211 534 191 527L176 521Q175 550 166 562L157 592 149 602 148 617 141 607 137 598 125 592 126 570 133 542 134 520Q113 533 98 529L79 524 69 516 60 495 72 486 90 481 112 479Q99 458 99 428L105 427Q80 362 76 332Z'],
+ 'beads-top':[640,'42 170 408 408',1.09,'M56 389C56 288 141 209 245 209C350 209 433 289 433 388C433 482 347 557 245 557C139 557 56 484 56 389Z'],
+ 'beads-fruit':[640,'47 205 412 412',1.08,'M99 344C99 274 165 220 246 220C327 220 395 279 393 343Q390 385 355 425Q375 447 358 474L380 481 392 489 405 494 392 512Q374 533 337 515Q346 531 350 555L354 579 363 602 354 609 331 590Q308 579 295 545Q278 565 265 575L242 581 223 570Q232 545 251 520L236 515 223 492Q173 486 142 449Q99 388 99 344Z'],
+ 'lilac-box':[640,'74 266 303 303',1.18,'M85 400C85 334 150 278 226 278C303 278 365 332 365 400C364 483 306 558 225 558C142 558 86 484 85 400Z'],
+ 'fir-side':[853,'109 262 276 276',1.09,'M120 384C120 327 178 278 248 278C318 278 374 323 374 382L351 467C318 542 181 548 145 472Z'],
+ 'jubilee-side':[640,'86 140 288 288',1.14,'M96 276C96 208 156 152 228 152C301 152 363 210 363 277C363 354 302 420 231 420C156 420 96 352 96 276Z'],
+ 'jubilee-turn':[640,'71 128 322 322',1.1,'M83 281C83 206 151 142 230 142C317 142 381 205 381 279C381 358 312 432 232 432C149 432 83 362 83 281Z'],
+ 'jubilee-wide':[640,'84 174 288 288',1.13,'M94 315C94 248 156 190 226 190C301 190 360 245 360 311C358 387 298 454 226 454C154 454 94 389 94 315Z']
+};
+function plate(file,[h,view,brightness,path],id){
+ return `<svg viewBox="0 0 800 800" aria-hidden="true" class="paper"><circle cx="400" cy="400" r="355" fill="#fffcf3"/><use href="#laceRing"/><circle cx="400" cy="400" r="329" fill="url(#shade)" stroke-dasharray="5 9" stroke="#dcadb2" stroke-width="3"/></svg>
+ <svg class="sample" viewBox="${view}" aria-hidden="true"><clipPath id="${id}"><path d="${path}" clip-rule="evenodd"/></clipPath><image width="480" height="${h}" style="filter:brightness(${brightness}) saturate(1.09)" href="images/${file}.webp" clip-path="url(#${id})"/></svg>`;
+}
+let chosenAngle=0;
+$('customText').onfocus=()=>{if($('customText').value===$('phrase').defaultValue)$('customText').select()};
+function openPicture(file,title,caption,action,cb,work){
+ const photos=[file,...(work?.[7]||[])];
+ const popup=$('photo'),frame=$('frame'),expand=$('expand');
+ let current=0,original=!work;
+ popup.classList.toggle('design',!!work);
  $('angles').hidden=photos.length===1;
+ $('photoTools').hidden=!work;
+ $('customPhrase').hidden=!work||festive();
+ $('customText').value=$('phrase').value;
+ function display(){
+  frame.classList.toggle('original',original);
+  expand.textContent=original?'Крупный план':'Всё фото';
+  expand.setAttribute('aria-pressed',original);
+ }
  function showAngle(index){
   current=(index+photos.length)%photos.length;
-  const canZoom=!!photo&&current===0;
-  expand.hidden=!canZoom;
-  focusCake(canZoom);
-  $('picture').src='images/'+photos[current]+'.webp';
+  const src=photos[current];
+  $('picture').src='images/'+src+'.webp';
   $('picture').alt=title;
-  $('angleCount').textContent='Фото '+(current+1)+' из '+photos.length;
+  $('closeup').innerHTML=work?plate(src,current?angles[src]:work.slice(3),'detailCut'):'';
+  $('closeup').setAttribute('aria-label',title);
+  $('angleCount').textContent=(current+1)+' из '+photos.length;
+  display();
  }
+ expand.onclick=()=>{original=!original;display()};
  $('angleBack').onclick=()=>showAngle(current-1);
  $('angleNext').onclick=()=>showAngle(current+1);
- function focusCake(crop){
-  frame.classList.toggle('tight',crop);
-  expand.textContent=crop?'Всё фото':'Приблизить';
-  expand.onclick=()=>focusCake(!crop);
-  if(!crop){$('picture').removeAttribute('style');return}
-  const [x,y,w]=photo[4].split(' ').map(Number);
-  const side=Math.min(480,w*1.14);
-  const left=Math.max(0,Math.min(480-side,x+(w-side)/2));
-  $('picture').style.cssText='width:'+48000/side+'%;left:'+(-100*left/side)+'%;top:'+(-100*(y+(w-side)/2)/side)+'%;filter:brightness('+photo[5]+')';
- }
- showAngle(0);
- $('pictureTitle').textContent=title;$('pictureCaption').textContent=caption;
+ popup.onkeydown=e=>{
+  if(photos.length<2||e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight')showAngle(current+1);
+  if(e.key==='ArrowLeft')showAngle(current-1);
+ };
+ showAngle(work&&title===preferred?chosenAngle:0);
+ $('pictureTitle').textContent=title;
+ $('pictureCaption').textContent=caption;
  $('choosePhoto').textContent=action;
- $('choosePhoto').onclick=()=>{$('photo').close();cb()};
- $('photo').showModal();$('photo').scrollTop=0;
+ $('choosePhoto').onclick=()=>{
+  if(work&&!festive()){
+   $('phrase').value=$('customText').value;
+   preview();
+   chosenAngle=current;
+  }
+  popup.close();
+  cb();
+ };
+ popup.showModal();
+ popup.scrollTop=0;
 }
-works.forEach(([file,title,flavor,h,view,brightness,path],i)=>{
+works.forEach((work,i)=>{
+ const [file,title,flavor]=work;
  const b=document.createElement('button');b.className='tile';
- b.innerHTML=`<span class="tray"><svg viewBox="0 0 800 800" aria-hidden="true" class="paper"><circle cx="400" cy="400" r="355" fill="#fffcf3"/><use href="#laceRing"/><circle cx="400" cy="400" r="329" fill="url(#shade)" stroke-dasharray="5 9" stroke="#dcadb2" stroke-width="3"/></svg>
- <svg class="sample" viewBox="${view}" aria-hidden="true"><clipPath id="cut${i}"><path d="${path}" clip-rule="evenodd"/></clipPath><image width="480" height="${h}" style="filter:brightness(${brightness}) saturate(1.09)" href="images/${file}.webp" clip-path="url(#cut${i})"/></svg></span>
+ b.innerHTML=`<span class="tray">${plate(file,work.slice(3),'cut'+i)}</span>
  <span class="tileName">${title}</span>`;
  b.onclick=()=>{
   const text=(flavor?'На фото бенто «'+flavor+'». ':'')+(file==='party-set'?'Капкейки заказываются отдельно. ':'');
   const help=festive()?'У выбранного праздничного бенто своя форма. Для этого декора выберите другую начинку.':taste.value!==confirm?'Ваш выбор «'+taste.value+'» сохранится.':'Детали и стоимость декора согласуем.';
-  openPicture(file,title,text+help,festive()?'Вернуться к заявке':'Хочу такое оформление',()=>{
+  openPicture(file,title,text+help,festive()?'Вернуться к заявке':'Выбрать оформление',()=>{
    if(!festive())preferred=title;
    openForm(taste.value===confirm?flavor:undefined);
-  });
+  },work);
  };
  $('gallery').append(b);
 });
@@ -263,7 +301,7 @@ $('lead').onsubmit=async e=>{
  if($('send').disabled)return;
  $('send').disabled=true;$('send').textContent='Отправляю…';$('error').hidden=true;
  const flavor=$('taste').value,txt=clean($('message').value);
- const details=['Макет milovanova-chef','Бенто 500 г',flavor,flavors.get(flavor)?.price||'Цена по запросу','Оформление: '+$('look').value,txt?'Надпись: '+txt+' ('+ink+')':'Без надписи',$('date').value.split('-').reverse().join('.'),$('method').value].join(', ');
+ const details=['Макет milovanova-chef','Бенто 500 г',flavor,flavors.get(flavor)?.price||'Цена по запросу','Оформление: '+look.value+($('chosenAngle').hidden?'':' ('+$('chosenAngle').textContent+')'),txt?'Надпись: '+txt+' ('+ink+')':'Без надписи',$('date').value.split('-').reverse().join('.'),$('method').value].join(', ');
  const data={site:location.hostname,name:clean($('client').value),phone:clean($('tel').value),details,comment:clean($('comment').value),website:$('lead').elements.website.value};
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
  try{
@@ -281,6 +319,6 @@ $('request').addEventListener('close',()=>{
  if(!$('success').hidden){
   $('lead').reset();$('lead').hidden=false;$('success').hidden=true;
   $('send').disabled=false;$('send').textContent='Отправить заявку';
-  preferred=rose;taste.value=confirm;showPrice();$('phrase').value=$('phrase').defaultValue;$('colors').firstElementChild.click();
+  preferred=rose;chosenAngle=0;taste.value=confirm;showPrice();$('phrase').value=$('phrase').defaultValue;$('colors').firstElementChild.click();
  }
 });
