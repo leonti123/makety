@@ -255,3 +255,17 @@ textarea{height:57px}
 @media(max-width:700px){.field{gap:6px;padding-right:4px}#clear{width:34px}}
 #spread[data-group="2"] #zoom{aspect-ratio:1.18}
 #zoom[data-file=inside] img{object-position:24% center}
+#occasions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+#occasions button{border:1px solid #c57d90;border-radius:26px;padding:10px 21px;color:#812641;font-weight:500;min-height:44px}
+#occasions button[aria-pressed=true]{background:var(--jam);border-color:var(--jam);color:white}
+#occasions button:hover{border-color:var(--jam)}
+.tile[hidden],#angles[hidden]{display:none}
+#angles{width:min(230px,90%);margin:auto;color:var(--jam);font-weight:500}
+#angleBack svg{transform:rotate(180deg)}
+#angles:not([hidden])+div{padding-top:10px}
+@media(max-width:600px){
+ #occasions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+ #occasions button{padding:8px 3px;font-size:14px}
+}
+#frame:has(+ #angles:not([hidden])){width:min(100%,54dvh);aspect-ratio:1;margin:auto}
+#frame:not(.tight):has(+ #angles:not([hidden])) #picture{position:absolute;height:100%}

@@ -8,8 +8,8 @@
 <meta name="description" content="Примерьте надпись на бенто, выберите начинку и уточните дату у Любови Миловановой. Санкт-Петербург, посёлок Песочный.">
 <link rel="icon" href="cake.svg" type="image/svg+xml">
 <link rel="preload" href="images/roses.webp" as="image">
-<link rel="stylesheet" href="style.css?v=2">
-<script defer src="app.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="app.js?v=3"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -76,6 +76,7 @@
 <section id="works" class="section"><div class="wrap">
 <div class="title"><h2>Как украсим?</h2><p id="designHelp">Выберите оформление по фото. Надпись можно заменить на свою.</p></div>
 <div id="selected" hidden><span id="chosen"></span><button id="resume">К заявке <svg class="icon"><use href="#arrow"/></svg></button></div>
+<div id="occasions" role="group" aria-label="Оформление по поводу"></div>
 <div id="gallery"></div></div></section>
 <section class="wrap section about" id="about">
 <img src="images/love.webp" alt="Кондитер Любовь Милованова" width="720" height="720">
@@ -97,7 +98,13 @@
 </div></footer>
 </main>
 <dialog id="photo" aria-labelledby="pictureTitle"><button class="close" aria-label="Закрыть фото">×</button>
-<div id="frame"><img id="picture" alt=""><button id="expand">Всё фото</button></div><div><h3 id="pictureTitle"></h3><p id="pictureCaption"></p><button class="cta" id="choosePhoto">Хочу такое оформление</button></div></dialog>
+<div id="frame"><img id="picture" alt=""><button id="expand">Всё фото</button></div>
+<div class="flip" id="angles" hidden>
+<button id="angleBack" aria-label="Предыдущий ракурс"><svg class="icon"><use href="#arrow"/></svg></button>
+<span id="angleCount" aria-live="polite"></span>
+<button id="angleNext" aria-label="Следующий ракурс"><svg class="icon"><use href="#arrow"/></svg></button>
+</div>
+<div><h3 id="pictureTitle"></h3><p id="pictureCaption"></p><button class="cta" id="choosePhoto">Хочу такое оформление</button></div></dialog>
 <dialog id="request" aria-label="Заявка на бенто">
 <button class="close" aria-label="Закрыть заявку">×</button>
 <form id="lead">

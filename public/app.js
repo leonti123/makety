@@ -73,6 +73,18 @@ const groups=[
  ['Другие вкусы','Цену уточню','','',['Три шоколада','Матча, манго и мандарин','Чизкейк','Черничный йогурт','Манго и матча','Матча и мандарин'].map(s=>[s,''])]
 ];
 const works=[
+ ['goose','Гусь с бокалом','',640,'62 209 278 278',1.04,'M71 347C73 279 133 220 202 219C270 219 329 280 329 346C328 415 271 476 200 476C129 476 72 415 71 347Z',['goose-side']],
+ ['beads','Серебряные бусины','',640,'65 175 375 375',1.11,'M77 336C79 259 158 199 251 199C348 199 432 256 430 339Q429 374 395 448C346 549 179 560 125 452Q80 390 77 336Z',['beads-top','beads-fruit']],
+ ['ribbons','Чёрные банты','',640,'-2 118 480 480',1.02,'M0 400L45 348 59 342 47 301Q47 289 60 292Q73 251 111 235Q107 217 123 219L148 225 173 222Q179 166 202 175Q228 184 194 216L214 209 232 212 261 207 286 214 303 222 319 228 352 242Q322 190 350 209Q358 220 361 249Q404 235 414 310L463 375 468 397 401 343 395 370 404 392 399 422 401 438 391 446 383 465 369 486 355 483 348 503 327 508 317 518 303 515 284 532 279 525 261 534 226 536 194 532 194 525 176 531 155 517 136 503 122 501 109 520 106 473 93 460 87 445 70 420 67 402 68 372 89 352Z M180 215Q182 159 210 187Z M65 290Q72 262 111 238L93 264 83 293Z M361 251Q399 236 402 308L393 294 394 280 363 269Z M65 300L84 333 70 326Z M110 355L144 353 153 369Z M321 415L328 398 342 392Z M368 366L390 330 404 326Z M341 209Q353 204 353 241Z'],
+ ['lilac','Сиреневое сердце','',640,'62 233 340 340',1.17,'M73 401C74 315 145 246 230 246C317 246 383 316 382 401C382 489 316 556 230 557C145 557 75 488 73 401Z',['lilac-box']],
+ ['fir','Новогодняя ёлка','',640,'15 86 452 452',1.02,'M27 303C28 206 124 120 241 120C361 120 455 194 455 281C452 403 363 508 245 508C130 510 27 403 27 303Z',['fir-side']],
+ ['jubilee','С юбилеем','',640,'61 151 338 338',1.15,'M72 317C72 232 141 164 230 164C316 164 387 235 388 319C389 405 316 475 229 475C142 475 73 404 72 317Z',['jubilee-side','jubilee-turn','jubilee-wide']],
+ ['fins','Маска и ласты','',640,'79 242 272 272',1.02,'M89 365C89 302 145 255 214 255C284 255 340 305 340 366L333 414C311 526 123 531 98 418Z'],
+ ['my-love','My love','',640,'72 222 304 304',1.08,'M84 359C84 285 146 232 222 232C298 232 363 288 363 361C361 435 302 516 223 516C144 516 87 444 84 359Z'],
+ ['daughter','Для дочки','',640,'108 220 262 262',1.01,'M117 343C117 278 169 229 239 229C306 229 360 275 360 332Q360 370 328 421C293 485 176 490 146 417Q117 365 117 343Z'],
+ ['names','Два имени','',640,'123 226 248 248',1.09,'M131 336C131 280 184 235 245 235C306 235 362 280 362 333C359 406 319 472 247 472C182 472 132 413 131 336Z'],
+ ['script','Алые завитки','',640,'75 173 298 298',1,'M84 309C84 240 147 184 222 184C300 184 365 235 364 309Q361 358 318 419C269 472 176 477 128 410Q85 360 84 309Z'],
+ ['mama','Для мамы','',640,'114 178 244 244',1.2,'M124 293C124 235 173 188 235 188C296 188 348 235 348 290C348 352 299 414 235 414C171 414 126 354 124 293Z'],
  ['mountains','Горы и сердечки','Молочный ломтик',640,'76 131 353 353',1.01,'M86 305C84 213 155 141 244 142C347 143 415 213 419 307C421 397 344 476 254 475C159 470 89 399 86 305Z'],
  ['bow','Алые бантики','Манго и матча',720,'112 291 264 264',1.14,'M157 422L145 419 132 420 126 415 135 392Q125 362 150 383L156 399 157 374 168 356 178 354 192 341 202 336 184 335 192 322 203 322 227 330Q239 304 261 309L247 329 283 332 304 344 328 364 314 345Q299 319 330 328L333 365 359 379 354 386 364 407 360 426 360 465 353 477 354 434 346 410 345 426Q352 475 323 499L311 504 289 481 310 508 319 511Q268 545 202 517L188 531 184 542 182 526 192 514 169 494 168 466 166 491 148 519 159 480 158 447 152 441 147 420Z M135 398L147 412 137 414Z M311 337Q331 322 329 360Z'],
  ['kitty','Два котика','',640,'125 317 204 204',1.31,'M139 408C139 357 182 323 228 323C277 322 315 356 316 408L311 452C302 499 266 520 227 517C185 516 154 489 149 453Z'],
@@ -173,13 +185,25 @@ $('order').onclick=$('resume').onclick=()=>openForm();
 $('browse').onclick=()=>{
  $('request').close();
  $('works').scrollIntoView();
- $('gallery').firstElementChild.focus({preventScroll:true});
+ $('gallery').querySelector('.tile:not([hidden])').focus({preventScroll:true});
 };
 function openPicture(file,title,caption,action,cb){
  const photo=works.find(w=>w[0]===file);
- const zoomable=!!photo;
+ const photos=[file,...(photo?.[7]||[])];
+ let current=0;
  const frame=$('frame'),expand=$('expand');
- expand.hidden=!zoomable;
+ $('angles').hidden=photos.length===1;
+ function showAngle(index){
+  current=(index+photos.length)%photos.length;
+  const canZoom=!!photo&&current===0;
+  expand.hidden=!canZoom;
+  focusCake(canZoom);
+  $('picture').src='images/'+photos[current]+'.webp';
+  $('picture').alt=title;
+  $('angleCount').textContent='Фото '+(current+1)+' из '+photos.length;
+ }
+ $('angleBack').onclick=()=>showAngle(current-1);
+ $('angleNext').onclick=()=>showAngle(current+1);
  function focusCake(crop){
   frame.classList.toggle('tight',crop);
   expand.textContent=crop?'Всё фото':'Приблизить';
@@ -190,8 +214,7 @@ function openPicture(file,title,caption,action,cb){
   const left=Math.max(0,Math.min(480-side,x+(w-side)/2));
   $('picture').style.cssText='width:'+48000/side+'%;left:'+(-100*left/side)+'%;top:'+(-100*(y+(w-side)/2)/side)+'%;filter:brightness('+photo[5]+')';
  }
- focusCake(zoomable);
- $('picture').src='images/'+file+'.webp';$('picture').alt=title;
+ showAngle(0);
  $('pictureTitle').textContent=title;$('pictureCaption').textContent=caption;
  $('choosePhoto').textContent=action;
  $('choosePhoto').onclick=()=>{$('photo').close();cb()};
@@ -212,6 +235,22 @@ works.forEach(([file,title,flavor,h,view,brightness,path],i)=>{
  };
  $('gallery').append(b);
 });
+const occasions={
+ 'Все':null,
+ 'День рождения':['goose','beads','ribbons','jubilee','fins','my-love','daughter','script','mama','bow','pearl'],
+ 'Для двоих':['lilac','my-love','names','mountains','kitty','heart'],
+ 'Новый год':['fir','dragon']
+};
+for(const [label,files] of Object.entries(occasions)){
+ const button=document.createElement('button');
+ button.textContent=label;
+ button.setAttribute('aria-pressed',!files);
+ button.onclick=()=>{
+  for(const item of $('occasions').children)item.setAttribute('aria-pressed',item===button);
+  [...$('gallery').children].forEach((tile,i)=>tile.hidden=!!files&&!files.includes(works[i][0]));
+ };
+ $('occasions').append(button);
+}
 for(const d of document.querySelectorAll('dialog')){
  d.querySelector('.close').onclick=()=>d.close();
  d.onclick=e=>{
