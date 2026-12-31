@@ -1,10 +1,6 @@
 'use strict';
-const $=id=>document.getElementById(id);
-const clean=s=>s.trim().replace(/\s+/g,' ');
-const url='https://script.google.com/macros/s/AKfycby3_mdaCfx-Kv0MWD1RiwXnmTO47GtAS9zrH0WZsPcyeEGYHIRrXQjAU_EtMCfIypOW/exec';
 const paints={'Вишнёвый':'#a32144','Шоколадный':'#4c2929','Черничный':'#604285','Зелёный':'#326345'};
 let ink=Object.keys(paints)[0];
-$('laceRing').innerHTML=Array.from({length:36},(_,i)=>'<use href="#lace" transform="rotate('+10*i+' 400 400)"/>').join('');
 const ctx=document.createElement('canvas').getContext('2d');
 function preview(){
  const value=clean($('phrase').value);
@@ -52,10 +48,6 @@ $('clear').onclick=()=>{$('phrase').value='';preview();$('phrase').focus()};
 $('message').oninput=()=>{$('phrase').value=$('message').value;preview()};
 preview();
 document.fonts.ready.then(preview);
-function menu(show){$('menu').setAttribute('aria-expanded',show);$('links').classList.toggle('open',show)}
-$('menu').onclick=()=>menu(!$('links').classList.contains('open'));
-document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 const groups=[
  ['Классические','2 100 ₽','milk','Диаметр 12 см, высота 5 см',[
  ['Молочный ломтик','Влажные шоколадные коржи и нежный молочный крем.'],
@@ -204,10 +196,6 @@ const angles={
  'jubilee-turn':[640,'71 128 322 322',1.1,'M83 281C83 206 151 142 230 142C317 142 381 205 381 279C381 358 312 432 232 432C149 432 83 362 83 281Z'],
  'jubilee-wide':[640,'84 174 288 288',1.13,'M94 315C94 248 156 190 226 190C301 190 360 245 360 311C358 387 298 454 226 454C154 454 94 389 94 315Z']
 };
-function plate(file,[h,view,brightness,path],id){
- return `<svg viewBox="0 0 800 800" aria-hidden="true" class="paper"><circle cx="400" cy="400" r="355" fill="#fffcf3"/><use href="#laceRing"/><circle cx="400" cy="400" r="329" fill="url(#shade)" stroke-dasharray="5 9" stroke="#dcadb2" stroke-width="3"/></svg>
- <svg class="sample" viewBox="${view}" aria-hidden="true"><clipPath id="${id}"><path d="${path}" clip-rule="evenodd"/></clipPath><image width="480" height="${h}" style="filter:brightness(${brightness}) saturate(1.09)" href="images/${file}.webp" clip-path="url(#${id})"/></svg>`;
-}
 let chosenAngle=0;
 $('customText').onfocus=()=>{if($('customText').value===$('phrase').defaultValue)$('customText').select()};
 function openPicture(file,title,caption,action,cb,work){
@@ -289,36 +277,9 @@ for(const [label,files] of Object.entries(occasions)){
  };
  $('occasions').append(button);
 }
-for(const d of document.querySelectorAll('dialog')){
- d.querySelector('.close').onclick=()=>d.close();
- d.onclick=e=>{
- if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom||e.clientY<r.top)d.close()}};
-}
-$('client').oninput=()=>$('client').setCustomValidity(/\p{L}/u.test($('client').value)?'':'Укажите имя');
-$('tel').oninput=()=>$('tel').setCustomValidity(/^[+\d ().-]+$/.test($('tel').value)&&/^(?:7|8)?\d{10}$/.test($('tel').value.replace(/\D/g,''))?'':'Введите номер телефона с кодом города или оператора');
-$('lead').onsubmit=async e=>{
- e.preventDefault();
- if($('send').disabled)return;
- $('send').disabled=true;$('send').textContent='Отправляю…';$('error').hidden=true;
+bindOrder(()=>{
  const flavor=$('taste').value,txt=clean($('message').value);
- const details=['Макет milovanova-chef','Бенто 500 г',flavor,flavors.get(flavor)?.price||'Цена по запросу','Оформление: '+look.value+($('chosenAngle').hidden?'':' ('+$('chosenAngle').textContent+')'),txt?'Надпись: '+txt+' ('+ink+')':'Без надписи',$('date').value.split('-').reverse().join('.'),$('method').value].join(', ');
- const data={site:location.hostname,name:clean($('client').value),phone:clean($('tel').value),details,comment:clean($('comment').value),website:$('lead').elements.website.value};
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);
- try{
-  const res=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data),signal:controller.signal});
-  if(!res.ok||!(await res.json()).ok)throw Error();
-  $('lead').hidden=true;$('success').hidden=false;
-  if(!$('request').open)$('request').showModal();
-  $('request').scrollTop=0;
- }catch{
-  $('error').hidden=false;$('send').disabled=false;$('send').textContent='Повторить отправку';
-  $('error').scrollIntoView({block:'nearest'});
- }finally{clearTimeout(timer)}
-};
-$('request').addEventListener('close',()=>{
- if(!$('success').hidden){
-  $('lead').reset();$('lead').hidden=false;$('success').hidden=true;
-  $('send').disabled=false;$('send').textContent='Отправить заявку';
+ return ['Бенто 500 г',flavor,flavors.get(flavor)?.price||'Цена по запросу','Оформление: '+look.value+($('chosenAngle').hidden?'':' ('+$('chosenAngle').textContent+')'),txt?'Надпись: '+txt+' ('+ink+')':'Без надписи'];
+},()=>{
   preferred=rose;chosenAngle=0;taste.value=confirm;showPrice();$('phrase').value=$('phrase').defaultValue;$('colors').firstElementChild.click();
- }
 });

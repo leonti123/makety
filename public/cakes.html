@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Большие торты на заказ в Песочном | Любовь Милованова</title>
+<meta name="description" content="Праздничные торты Любови Миловановой. Выберите оформление и укажите число гостей. Санкт-Петербург, посёлок Песочный.">
+<link rel="icon" href="cake.svg" type="image/svg+xml">
+<link rel="preload" href="images/choux.webp" as="image">
+<link rel="stylesheet" href="style.css?v=6">
+<script defer src="common.js?v=6"></script>
+<script defer src="cakes.js?v=6"></script>
+</head>
+<body class="big">
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<g id="lace"><circle cx="400" cy="48" r="39" fill="#fffcf3"/><path d="M390 43Q399 10 410 43L400 58Z" fill="#f3cbd1"/><circle cx="379" cy="54" r="5" fill="#f3cbd1"/></g>
+<radialGradient id="shade"><stop stop-color="#eadad0"/><stop offset="1" stop-color="#fffdf7"/></radialGradient>
+<g id="laceRing"></g>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="m3 21 5-1 13-13a3.5 3.5 0 0 0-5-5L3 15Z M13 5l5 5M3 15l5 5"/></symbol>
+<symbol id="hearts" viewBox="0 0 95 92"><path d="M42 35C39 0 18 2 20 17Q21 27 42 35C43 29 59 9 50 6Q41 4 42 35M58 60C57 48 73 37 81 42C94 52 65 58 58 60C55 59 43 40 56 40Q64 41 58 60M24 79C24 56 5 54 8 65Q9 73 24 79C30 76 41 62 34 61Q27 60 24 79" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+</svg>
+<div class="demo">Демо-макет · Тестовые заявки получает Леонтий</div>
+<header><div class="wrap bar">
+<a class="logo" href="./?v=6"><img src="cake.svg" width="56" height="56" alt=""><span>Любовь Милованова</span></a>
+<nav id="links"><a class="other" href="./?v=6">Бенто 500 г</a><a href="#collection">Торты</a><a href="#about">Обо мне</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+<div class="messengers"><a aria-label="Написать в ВК" class="vk" target="_blank" rel="noopener" href="https://vk.ru/im?sel=-55208040"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 5h4c.4 4.5 2.2 7 4 7.7V5h3.8v4.4c1.9-.3 4-2.7 4.6-4.4h3.9c-.5 2.8-3.1 5.7-5 6.7 2 .8 5 3.3 6 7.3h-4.1c-.8-2.5-2.7-4.8-5.4-5.2V19C5.7 19 2.2 13.4 2 5"/></svg><span>Написать в ВК</span></a>
+<a class="max" aria-label="Написать в MAX" target="_blank" rel="noopener" href="https://max.ru/u/f9LHodD0cOIMtjH6qT-PdEFWKWTUvo28NM9s1pDRNcpoH5soynVLeGtKQSQ"><span>Написать в </span>MAX</a></div>
+<button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap stage">
+<div class="intro"><div class="where"><svg class="icon"><use href="#pin"/></svg> Санкт-Петербург, п. Песочный</div>
+<h1>Торты на заказ <span>к вашему празднику</span></h1></div>
+<div class="display">
+<svg class="hearts" aria-hidden="true"><use href="#hearts"/></svg>
+<button class="tray" id="featured" aria-label="Рассмотреть торт"></button>
+<div class="stamp"><small>на фото</small><span id="weight"></span></div>
+</div>
+<div class="choice">
+<div class="chooser">
+<button id="back" aria-label="Предыдущий торт"><svg class="icon"><use href="#arrow"/></svg></button>
+<h2 id="cakeTitle" aria-live="polite"></h2>
+<button id="forward" aria-label="Следующий торт"><svg class="icon"><use href="#arrow"/></svg></button>
+</div>
+<p id="description"></p>
+<button class="cta" id="ask">Обсудить этот торт <svg class="icon"><use href="#arrow"/></svg></button>
+<a class="moreCakes" href="#collection">Смотреть все торты <svg class="icon"><use href="#arrow"/></svg></a>
+</div></div></section>
+<section class="section" id="collection"><div class="wrap">
+<div class="title"><h2>Торты для большой компании</h2><p>На фото готовые заказы. Вес подберу по числу гостей, цену уточню после выбора начинки и декора.</p></div>
+<div id="allCakes"></div>
+<a class="moreCakes" href="./?v=6">Перейти к бенто 500 г <svg class="icon"><use href="#arrow"/></svg></a>
+</div></section>
+<section class="wrap section about" id="about">
+<img src="images/love.webp" alt="Кондитер Любовь Милованова" width="720" height="720">
+<div><h2>Я Любовь Милованова</h2>
+<p>Больше 15 лет пеку торты на заказ в Песочном. Для большого праздника подберу начинку и вес по числу гостей. Обсудим, как украсить торт и что на нём написать.</p>
+<p>Для двоих можно выбрать <a class="textlink" href="./?v=6">бенто 500 г со своей надписью</a>.</p>
+<a class="textlink" target="_blank" rel="noopener" href="https://vk.ru/milovanova_chef">Мои работы ВКонтакте ↗</a></div>
+</section>
+<section class="wrap section" id="reviews"><div class="title"><h2>Отзывы о моих тортах</h2><a class="textlink" href="https://vk.ru/topic-55208040_28393523" target="_blank" rel="noopener">Все отзывы в ВК ↗</a></div>
+<div class="reviews">
+<blockquote>Торт прекрасный. Очень вкусный, большое спасибо<cite>Алина</cite></blockquote>
+<blockquote>Дети были в восторге. А именинник невероятно горд:)<cite>Екатерина</cite></blockquote>
+<blockquote>Очень вкусный тортик, начинка красный бархат просто великолепна<cite>Ирина о Красном бархате</cite></blockquote>
+</div></section>
+<footer id="contacts"><div class="wrap">
+<div><h2>Как забрать торт</h2><p>Самовывоз по договорённости или доставка на Яндекс Такси до вашего адреса.</p>
+<address>Санкт-Петербург, п. Песочный, ул.&nbsp;Садовая,&nbsp;85</address>
+<div class="maps"><a class="textlink" target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=Санкт-Петербург%2C%20посёлок%20Песочный%2C%20Садовая%20улица%2C%2085">Яндекс Карты ↗</a>
+<a class="textlink" target="_blank" rel="noopener" href="https://2gis.ru/spb/geo/70030076174358171">2ГИС ↗</a></div></div>
+<div><a class="phone" href="tel:+79657668792">+7 (965) 766-87-92</a><button class="cta" id="order">Уточнить дату</button></div>
+</div></footer>
+</main>
+<dialog id="photo" class="design" aria-labelledby="pictureTitle">
+<button class="close" aria-label="Закрыть фото">×</button>
+<div class="photoSide"><div id="frame"><div class="tray" id="closeup"></div><img id="picture" alt=""></div>
+<div id="photoTools"><button id="expand" aria-pressed="false">Всё фото</button>
+<div id="angles" class="flip"><button id="angleBack" aria-label="Предыдущий торт"><svg class="icon"><use href="#arrow"/></svg></button><span id="position"></span><button id="angleNext" aria-label="Следующий торт"><svg class="icon"><use href="#arrow"/></svg></button></div></div>
+</div>
+<div class="photoInfo"><div class="signature"><svg aria-hidden="true"><use href="#hearts"/></svg>Торт на заказ</div>
+<h3 id="pictureTitle"></h3><p id="pictureCaption"></p>
+<button id="choosePhoto" class="cta">Обсудить этот торт</button></div></dialog>
+<dialog id="request" aria-label="Заявка на торт">
+<button class="close" aria-label="Закрыть заявку">×</button>
+<form id="lead">
+<h3>Торт к празднику</h3>
+<p class="notice">Демо-заявку получит только Леонтий. Для заказа напишите Любови в ВК или MAX.</p>
+<div class="orderCake"><div id="previewCake" class="tray"></div><div><strong id="orderTitle"></strong><button class="textlink" type="button" id="changeCake">Выбрать другой торт</button></div></div>
+<label>Сколько гостей?<input type="number" min="1" step="1" id="guests" placeholder="Например, 12" inputmode="numeric"></label>
+<label>Надпись на торте<input id="message" maxlength="80" placeholder="По желанию"></label>
+<div class="row"><label>Дата<input type="date" id="date" required></label><label>Получение<select id="method"><option>Самовывоз</option><option>Яндекс Такси</option></select></label></div>
+<div class="row"><label>Ваше имя<input id="client" autocomplete="name" maxlength="48" required></label>
+<label>Телефон<input id="tel" type="tel" autocomplete="tel" placeholder="+7 999 123-45-67" maxlength="23" required></label></div>
+<label>Пожелания<textarea id="comment" rows="2" maxlength="350" placeholder="Начинка, вес, декор, время или адрес доставки"></textarea></label>
+<input name="website" hidden autocomplete="off" tabindex="-1">
+<p id="error" role="alert" hidden>Не удалось подтвердить отправку. Напишите в ВК, MAX или позвоните по номеру <a href="tel:+79657668792">+7 (965) 766-87-92</a>.</p>
+<button class="cta" id="send">Отправить заявку</button>
+</form>
+<div id="success" role="status" hidden><h3>Спасибо, заявка принята!</h3><p>Тестовая заявка отправлена Леонтию. Дата не забронирована.</p></div>
+</dialog>
+</body></html>
