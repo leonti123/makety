@@ -2,14 +2,13 @@
 const $=id=>document.getElementById(id);
 const clean=s=>s.trim().replace(/\s+/g,' ');
 const url='https://script.google.com/macros/s/AKfycby3_mdaCfx-Kv0MWD1RiwXnmTO47GtAS9zrH0WZsPcyeEGYHIRrXQjAU_EtMCfIypOW/exec';
-$('laceRing').innerHTML=Array.from({length:36},(_,i)=>'<use href="#lace" transform="rotate('+10*i+' 400 400)"/>').join('');
 function menu(show){$('menu').setAttribute('aria-expanded',show);$('links').classList.toggle('open',show)}
 $('menu').onclick=()=>menu(!$('links').classList.contains('open'));
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
-function plate(file,[h,view,brightness,path],id){
- return `<svg viewBox="0 0 800 800" aria-hidden="true" class="paper"><circle cx="400" cy="400" r="355" fill="#fffcf3"/><use href="#laceRing"/><circle cx="400" cy="400" r="329" fill="url(#shade)" stroke-dasharray="5 9" stroke="#dcadb2" stroke-width="3"/></svg>
- <svg class="sample" viewBox="${view}" aria-hidden="true"><clipPath id="${id}"><path d="${path}" clip-rule="evenodd"/></clipPath><image width="480" height="${h}" style="filter:brightness(${brightness}) saturate(1.09)" href="images/${file}.webp" clip-path="url(#${id})"/></svg>`;
+function plate(file,[h,view,brightness,path],id,base){
+ const board=base==='own'?'':'<span class="paper" style="--rise:'+(base??6)+'%"></span>';
+ return board+`<svg class="sample" viewBox="${view}" aria-hidden="true"><clipPath id="${id}"><path d="${path}" clip-rule="evenodd"/></clipPath><image width="480" height="${h}" style="filter:brightness(${brightness}) saturate(1.06)" href="images/${file}.webp" clip-path="url(#${id})"/></svg>`;
 }
 for(const d of document.querySelectorAll('dialog')){
  d.querySelector('.close').onclick=()=>d.close();
