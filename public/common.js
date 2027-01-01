@@ -10,7 +10,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 const boards={
  'market-berry':[85,53,14],'market-chocolate':[89,76,7],
  108:[86,55,5,-2.5],133:[73,37,5,0],131:[90,56],30:[94,27],81:[72,39,5,-2],
- 56:[86,48],20:[87,63],26:[70,24,5],77:[74,39,8],88:[87,47],82:[86,55],
+ 56:[86,48],20:[87,63],26:[70,24,5],77:[74,39,8],88:[95,49,3,1],140:[90,80,5],66:[56,23,5,-1],143:[98,61,8],144:[90,56,4,0],82:[86,55],
  38:[84,67,5],32:[91,60,8],105:[89,52,9],111:[71,38,5],115:[90,60],135:[85,59,5,-3],129:[86,50],
  47:[82,49],48:[79,39,5,2],78:[71,37,5],136:[83,47],95:[86,53],141:[88,58],
  128:[80,48],18:[82,28,5],24:[77,42,5,-2]
@@ -23,7 +23,7 @@ const daylight={
  95:[1.09,1,1.05],89:[1.1,.98,1.04],135:[1.1,1.05,1.05],18:[1.1,1.04,1.04]
 };
 // Карточка и её ракурсы используют один источник. В списке подменяем только видимые миниатюры.
-const detailed=new Set('fir fir-side jubilee-turn jubilee jubilee-wide jubilee-side lilac-box lilac beads-top beads-fruit beads fins script my-love daughter names goose goose-side mama mountains kitty bow passport heart pearl dragon party-set'.split(' '));
+const detailed=new Set('fir fir-side jubilee-turn jubilee jubilee-wide jubilee-side lilac-box lilac beads-top beads-fruit beads fins script my-love daughter names goose goose-side mama mountains kitty bow passport heart pearl dragon'.split(' '));
 function detailFile(file){return detailed.has(file)?'detail/'+file:file}
 function enhanceGallery(gallery){
  const near=new Set(),pending=new WeakSet();
