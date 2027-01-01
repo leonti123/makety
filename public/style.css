@@ -528,3 +528,21 @@ footer{border-top:1px solid #f3e7e5}
 
 #showCut:not([hidden]){display:block;color:var(--jam);font:600 15px Golos;min-height:44px;margin:-12px auto 10px;text-decoration:underline;text-underline-offset:4px}
 @media(min-width:781px){#showCut:not([hidden]){margin:-16px auto 16px 0}}
+
+@media(min-width:921px){#allCakes.compareNapoleons{max-width:870px;grid-template-columns:repeat(3,1fr);margin-inline:auto}}
+#photo.design .photoInfo{grid-template-columns:minmax(0,1fr);container-type:inline-size}
+#photo.design h3.longWord{font-size:min(11.5cqi,43px)}
+#photo.design h3{overflow-wrap:anywhere}
+#variants:not([hidden]){display:flex;gap:8px;max-width:350px;margin:14px auto 10px 0}
+#variants button{display:grid;justify-items:center;align-content:center;flex:1;min-width:0;padding:5px 2px 8px;gap:3px;color:var(--jam);font:600 14px Golos;border:1px solid #e6cdc9;background:white;border-radius:16px}
+#variants button[aria-pressed=true]{border-color:var(--jam);box-shadow:inset 0 0 0 1px var(--jam)}
+#variants .tray{width:72px;max-width:100%}
+#variants .tray .paper{box-shadow:0 2px 4px #69382520}
+#occasions button{padding-inline:16px}
+@media(max-width:780px){
+ #variants:not([hidden]){margin:8px auto}
+ #variants .tray{width:52px}
+ #variants button{font-size:13px;padding:3px 1px 5px}
+ .design:has(#variants:not([hidden])) #frame{width:min(97%,35dvh)}
+}
+@media(max-height:700px) and (max-width:780px){.design:has(#variants:not([hidden])) #frame{width:min(97%,29dvh)}}
