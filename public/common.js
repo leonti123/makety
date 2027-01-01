@@ -7,6 +7,7 @@ $('menu').onclick=()=>menu(!$('links').classList.contains('open'));
 document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 function plate(file,[h,view,brightness,path],id,base){
+ if(file.startsWith("work-")&&/^(cake|cut)[0-9]+$/.test(id))file="preview/"+file;
  const board=base==='own'?'':'<span class="paper" style="--rise:'+(base??6)+'%"></span>';
  return board+`<svg class="sample" viewBox="${view}" aria-hidden="true"><clipPath id="${id}"><path d="${path}" clip-rule="evenodd"/></clipPath><image width="480" height="${h}" style="filter:brightness(${brightness}) saturate(1.06)" href="images/${file}.webp" clip-path="url(#${id})"/></svg>`;
 }
