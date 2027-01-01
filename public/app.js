@@ -282,6 +282,7 @@ for(const [label,files] of Object.entries(occasions)){
  };
  $('occasions').append(button);
 }
+setupGallery('gallery');
 bindOrder(()=>{
  const flavor=$('taste').value,txt=clean($('message').value);
  return ['Бенто 500 г',flavor,flavors.get(flavor)?.price||'Цена по запросу','Оформление: '+look.value+($('chosenAngle').hidden?'':' ('+$('chosenAngle').textContent+')'),txt?'Надпись: '+txt+' ('+ink+')':'Без надписи'];

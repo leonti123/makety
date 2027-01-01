@@ -8,9 +8,9 @@
 <meta name="description" content="Праздничные торты Любови Миловановой. Выберите оформление и укажите число гостей. Санкт-Петербург, посёлок Песочный.">
 <link rel="icon" href="cake.svg" type="image/svg+xml">
 <link rel="preload" href="images/work-108.webp" as="image">
-<link rel="stylesheet" href="style.css?v=9">
-<script defer src="common.js?v=9"></script>
-<script defer src="cakes.js?v=9"></script>
+<link rel="stylesheet" href="style.css?v=10">
+<script defer src="common.js?v=10"></script>
+<script defer src="cakes.js?v=10"></script>
 </head>
 <body class="big">
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -21,8 +21,8 @@
 </svg>
 <div class="demo">Демо-макет · Тестовые заявки получает Леонтий</div>
 <header><div class="wrap bar">
-<a class="logo" href="./?v=9"><img src="cake.svg" width="56" height="56" alt=""><span>Любовь Милованова</span></a>
-<nav id="links"><a class="other" href="./?v=9">Бенто 500 г</a><a href="#prices">Цены</a><a href="#collection">Торты</a><a href="#about">Обо мне</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+<a class="logo" href="./?v=10"><img src="cake.svg" width="56" height="56" alt=""><span>Любовь Милованова</span></a>
+<nav id="links"><a class="other" href="./?v=10">Бенто 500 г</a><a href="#prices">Цены</a><a href="#collection">Торты</a><a href="#about">Обо мне</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
 <div class="messengers"><a aria-label="Написать в ВК" class="vk" target="_blank" rel="noopener" href="https://vk.ru/im?sel=-55208040"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 5h4c.4 4.5 2.2 7 4 7.7V5h3.8v4.4c1.9-.3 4-2.7 4.6-4.4h3.9c-.5 2.8-3.1 5.7-5 6.7 2 .8 5 3.3 6 7.3h-4.1c-.8-2.5-2.7-4.8-5.4-5.2V19C5.7 19 2.2 13.4 2 5"/></svg><span>Написать в ВК</span></a>
 <a class="max" aria-label="Написать в MAX" target="_blank" rel="noopener" href="https://max.ru/u/f9LHodD0cOIMtjH6qT-PdEFWKWTUvo28NM9s1pDRNcpoH5soynVLeGtKQSQ"><span>Написать в </span>MAX</a></div>
 <button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
@@ -37,15 +37,16 @@
 
 </div>
 <div class="choice">
-<div class="chooser">
-<button id="back" aria-label="Предыдущий торт"><svg class="icon"><use href="#arrow"/></svg></button>
-<h2 id="cakeTitle" aria-live="polite"></h2>
-<button id="forward" aria-label="Следующий торт"><svg class="icon"><use href="#arrow"/></svg></button>
+<div class="chooser"><button id="back" aria-label="Предыдущий торт"><svg class="icon"><use href="#arrow"/></svg></button>
+
+<h2 id="cakeTitle" aria-live="polite"></h2><button id="forward" aria-label="Следующий торт"><svg class="icon"><use href="#arrow"/></svg></button>
+
 </div>
 <p id="description"></p>
+<div class="quickLooks" id="quickLooks" role="group" aria-label="Примеры оформления"></div>
 <button class="cta" id="ask">Уточнить стоимость <svg class="icon"><use href="#arrow"/></svg></button>
-<a class="moreCakes" href="#prices">Посмотреть цены <svg class="icon"><use href="#arrow"/></svg></a>
-</div></div></section>
+<div class="jump"><a class="moreCakes" href="#collection">Все торты</a><a class="moreCakes" href="#prices">Посмотреть цены <svg class="icon"><use href="#arrow"/></svg></a>
+</div></div></div></section>
 <section id="prices" class="wrap section">
 <div class="title"><h2>Сколько стоит торт?</h2><p>Два варианта из моего меню. Стоимость других тортов уточню по вашему заказу.</p></div>
 <div class="priceBook">
@@ -72,16 +73,24 @@
 </div>
 </section>
 <section class="section" id="collection"><div class="wrap">
-<div class="title"><h2>Оформление тортов</h2><p>Выберите торт и укажите число гостей. Я подберу вес и уточню стоимость с учётом начинки и декора.</p></div>
+<div class="title"><h2>Оформление тортов</h2><p>Выберите оформление и укажите число гостей. Я подберу вес торта и уточню стоимость.</p></div>
+<div class="galleryTools">
+ <label><select id="groupPicker" aria-label="Показать оформления"></select><svg viewBox="0 0 16 10" aria-hidden="true"><path d="m2 2 6 6 6-6"/></svg></label>
+ <div role="group" aria-label="Размер фотографий">
+  <button id="normalSize" aria-label="Два в ряд" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+  <button id="largeSize" aria-label="Один в ряд" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/></svg></button>
+ </div>
+</div>
+
 <div id="occasions" role="group" aria-label="Подборка тортов"></div>
 <div id="allCakes"></div>
-<a class="moreCakes" href="./?v=9">Перейти к бенто 500 г <svg class="icon"><use href="#arrow"/></svg></a>
+<a class="moreCakes" href="./?v=10">Перейти к бенто 500 г <svg class="icon"><use href="#arrow"/></svg></a>
 </div></section>
 <section class="wrap section about" id="about">
 <img src="images/lyubov.webp" alt="Кондитер Любовь Милованова" width="720" height="720">
 <div><h2>Я Любовь Милованова</h2>
 <p>Больше 15 лет пеку торты на заказ в Песочном. Для большого праздника подберу начинку и вес по числу гостей. Обсудим, как украсить торт и что на нём написать.</p>
-<p>Для двоих можно выбрать <a class="textlink" href="./?v=9">бенто 500 г со своей надписью</a>.</p>
+<p>Для двоих можно выбрать <a class="textlink" href="./?v=10">бенто 500 г со своей надписью</a>.</p>
 <a class="textlink" target="_blank" rel="noopener" href="https://vk.ru/milovanova_chef">Мои работы ВКонтакте ↗</a></div>
 </section>
 <section class="wrap section" id="reviews"><div class="title"><h2>Отзывы о моих тортах</h2><a class="textlink" href="https://vk.ru/topic-55208040_28393523" target="_blank" rel="noopener">Все отзывы в ВК ↗</a></div>
