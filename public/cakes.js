@@ -138,6 +138,7 @@ $('order').onclick=()=>orderCake(currentOrder);
 const otherViews={'work-74':'peony-cut','work-154':'chess-side','work-68':'half-cut','work-144':'medovik-cut','work-86':'cheesecake-side','work-133':'yogurt-front'};
 $('showCut').onclick=()=>full(false,$('showCut').getAttribute('aria-pressed')!=='true');
 function full(on,cut=false){
+ if(!$('movie').hidden)stopFilm();
  const [file,name]=cakes[detail];
  const side=!['work-144','work-68','work-74'].includes(file);
  $('showCut').hidden=!otherViews[file];
@@ -162,7 +163,7 @@ function stopFilm(){
 for(const button of films.children)button.onclick=()=>{
  stopFilm();
  if(button.value==='photo')return full(false);
- resetMagnifier();
+ full(false);
  $('frame').hidden=true;
  $('photoTools').hidden=true;
  const player=document.createElement('iframe');
@@ -170,7 +171,11 @@ for(const button of films.children)button.onclick=()=>{
  player.title='Графские развалины. '+button.textContent;
  player.allowFullscreen=true;
  player.allow='fullscreen; picture-in-picture';
- $('movie').append(player);
+ const status=document.createElement('span');
+ status.textContent='Загружаю видео ВК…';
+ status.setAttribute('role','status');
+ player.addEventListener('load',()=>status.remove(),{once:true});
+ $('movie').append(status,player);
  $('movie').hidden=false;
  for(const b of films.children)b.setAttribute('aria-pressed',b===button);
 };

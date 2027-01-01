@@ -570,3 +570,6 @@ footer{border-top:1px solid #f3e7e5}
  #classes div{display:flex;flex-direction:column}
  #classes img:nth-child(2){max-width:70%}
 }
+
+#movie{position:relative;background:#21181a;border-radius:16px}
+#movie [role=status]{position:absolute;background:#fff9f3;border-radius:24px;padding:8px 14px;top:15%;z-index:1;font-size:14px;pointer-events:none;color:var(--jam)}
