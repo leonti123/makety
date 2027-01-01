@@ -10,21 +10,66 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 const boards={
  'market-berry':[85,53,14],'market-chocolate':[89,76,7],
  108:[86,55,5,-2.5],133:[73,37,5,0],131:[90,56],30:[94,27],81:[72,39,5,-2],
- 56:[86,48],20:[84,61],26:[70,24,5],77:[75,39,6],88:[87,47],82:[86,55],
- 105:[90,53,6],111:[71,38,5],115:[90,60],135:[85,59,5,-3],129:[86,50],
+ 56:[86,48],20:[87,63],26:[70,24,5],77:[74,39,8],88:[87,47],82:[86,55],
+ 38:[84,67,5],32:[91,60,8],105:[89,52,9],111:[71,38,5],115:[90,60],135:[85,59,5,-3],129:[86,50],
  47:[82,49],48:[79,39,5,2],78:[71,37,5],136:[83,47],95:[86,53],141:[88,58],
  128:[80,48],18:[82,28,5],24:[77,42,5,-2]
 };
 // Коррекция экспозиции, насыщенности и контраста при показе работ из разных съёмок.
 const daylight={
- 108:[1.1,1.05,1.025],30:[1.045,1,1.02],50:[1,1.03,1.05],52:[1.01,1.12,1.14],
- 20:[1.09,.94,1.04],26:[1.105,1,1.03],82:[1.1,1.02,1.07],93:[1.03,.96,1.02],
+ 108:[1.1,1.05,1.025],30:[1.01,.94,1.01],50:[1.025,.9,1.02],52:[1.01,1.12,1.14],
+ 20:[1.1,.94,1.1],22:[1.14,.98,1.06],24:[1.02,.92,1.03],47:[1.03,.96,1.03],16:[1.01,.81,.975],86:[1.09,1,1.03],38:[1.01,.95,1.01],26:[1.11,1,1.08],82:[1.1,1.02,1.07],93:[1.03,.96,1.02],
  125:[1.09,.98],115:[1.14,1.03,1.04],129:[1.12,1.09,1.09],111:[1.12,1.06,1.05],
  95:[1.09,1,1.05],89:[1.1,.98,1.04],135:[1.1,1.05,1.05],18:[1.1,1.04,1.04]
 };
+// Карточка и её ракурсы используют один источник. В списке подменяем только видимые миниатюры.
+const detailed=new Set('fir fir-side jubilee-turn jubilee jubilee-wide jubilee-side lilac-box lilac beads-top beads-fruit beads fins script my-love daughter names goose goose-side mama mountains kitty bow passport heart pearl dragon party-set'.split(' '));
+function detailFile(file){return detailed.has(file)?'detail/'+file:file}
+function enhanceGallery(gallery){
+ const near=new Set(),pending=new WeakSet();
+ function sharpen(tile){
+  const pic=tile.querySelector('image');
+  if(!pic||pending.has(pic))return;
+  const href=pic.getAttribute('href');
+  const file=href.split('/').pop().slice(0,-5);
+  const target='images/'+detailFile(file)+'.webp';
+  if(href===target)return;
+  const svg=pic.ownerSVGElement;
+  const pixels=svg.getBoundingClientRect().width*window.devicePixelRatio;
+  const available=(href.includes('/preview/')?440:1080)*svg.viewBox.baseVal.width/480;
+  if(!gallery.classList.contains('large')&&pixels<available*.96)return;
+  pending.add(pic);
+  const img=new Image();
+  img.src=target;
+  img.decode().then(()=>pic.setAttribute('href',target)).catch(()=>{}).finally(()=>pending.delete(pic));
+ }
+ const observer=new IntersectionObserver(entries=>{
+  for(const {isIntersecting,target} of entries){
+   if(isIntersecting){near.add(target);sharpen(target)}
+   else near.delete(target);
+  }
+ },{rootMargin:'160px 0px'});
+ for(const tile of gallery.children)observer.observe(tile);
+ new ResizeObserver(()=>near.forEach(sharpen)).observe(gallery);
+}
+// Показываем уже загруженный кадр из сетки, пока браузер читает полное фото.
+function previewUntilReady(container){
+ const image=container.querySelector('image');
+ if(!image)return;
+ const full=image.getAttribute('href');
+ const preview=full.replace('images/detail/','images/').replace('images/work-','images/preview/work-');
+ if(preview===full)return;
+ const placeholder=image.cloneNode();
+ placeholder.setAttribute('href',preview);
+ image.after(placeholder);
+ image.addEventListener('load',()=>placeholder.remove(),{once:true});
+ image.addEventListener('error',()=>image.remove(),{once:true});
+}
+
 function plate(file,[h,view,brightness,path],id,base){
  const n=file.startsWith('work-')?Number(file.slice(5)):0;
  if(n&&/^(cake(?:Quick)?|cut)\d+$/.test(id))file="preview/"+file;
+ if(id==='detailCut')file=detailFile(file);
  const [w,t,b=4,x=0]=boards[n||file]||[91,92-2*(base??6)];
  const [light=brightness,sat=1.05,contrast=1.01]=daylight[n]||[];
  const board=base==='own'?'':'<span class="paper" style="width:'+w+'%;height:'+t+'%;bottom:'+b+'%;left:'+((100-w)/2+x)+'%"></span>';
@@ -70,6 +115,7 @@ $('request').addEventListener('close',()=>{
 function setupGallery(id){
  const gallery=$(id), picker=$('groupPicker'), tabs=[...$('occasions').children];
  const grid=[...gallery.children];
+ enhanceGallery(gallery);
  const mobile=matchMedia('(max-width:700px)');
  const bar=picker.closest('.galleryTools');
  const first=()=>grid.find(t=>!t.hidden);
@@ -106,3 +152,48 @@ function setupGallery(id){
  $('normalSize').onclick=()=>resize(false);
  $('largeSize').onclick=()=>resize(true);
 }
+
+// Увеличение фрагмента фотографии. При смене ракурса снова показываем весь кадр.
+function photoViewer(){
+ const frame=$('frame'),dialog=$('photo'),button=$('magnify');
+ let active=false,drag=null,x=50,y=50;
+ const clamp=n=>Math.min(100,Math.max(0,n));
+ function move(a,b){
+  x=clamp(a);y=clamp(b);
+  frame.style.setProperty('--origin',x+'% '+y+'%');
+ }
+ function zoom(on,a=50,b=50){
+  active=on;drag=null;
+  move(a,b);
+  frame.classList.toggle('magnified',on);
+  button.setAttribute('aria-pressed',on);
+  button.setAttribute('aria-label',on?'Уменьшить фото':'Увеличить фото');
+ }
+ button.onclick=()=>zoom(!active);
+ frame.onpointerdown=e=>{
+  if(!dialog.classList.contains('design')||e.target.closest('button')||e.button!==0||!e.isPrimary)return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:x,b:y};
+  frame.setPointerCapture(e.pointerId);
+ };
+ frame.onpointermove=e=>{
+  if(!active||drag?.id!==e.pointerId)return;
+  move(drag.a-(e.clientX-drag.x)*100/frame.clientWidth,drag.b-(e.clientY-drag.y)*100/frame.clientHeight);
+ };
+ frame.onpointercancel=()=>{drag=null};
+ frame.onpointerup=e=>{
+  if(drag?.id!==e.pointerId)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y,rect=frame.getBoundingClientRect();
+  drag=null;
+  if(Math.hypot(dx,dy)<8)zoom(!active,100*(e.clientX-rect.left)/rect.width,100*(e.clientY-rect.top)/rect.height);
+  else if(!active&&!$('angles').hidden&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)$(dx<0?'angleNext':'angleBack').click();
+ };
+ frame.addEventListener('keydown',e=>{
+  if(!active)return;
+  const step={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,-15],ArrowDown:[0,15]}[e.key];
+  if(step){e.preventDefault();e.stopPropagation();move(x+step[0],y+step[1])}
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();zoom(false)}
+ });
+ dialog.addEventListener('close',()=>zoom(false));
+ return ()=>zoom(false);
+}
+const resetMagnifier=photoViewer();

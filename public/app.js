@@ -213,6 +213,7 @@ function openPicture(file,title,caption,action,cb,work){
  $('customPhrase').hidden=!work||festive();
  $('customText').value=$('phrase').value;
  function display(){
+  resetMagnifier();
   frame.classList.toggle('original',original);
   expand.textContent=original?'Крупный план':'Всё фото';
   expand.setAttribute('aria-pressed',original);
@@ -220,9 +221,10 @@ function openPicture(file,title,caption,action,cb,work){
  function showAngle(index){
   current=(index+photos.length)%photos.length;
   const src=photos[current];
-  $('picture').src='images/'+src+'.webp';
+  $('picture').src='images/'+detailFile(src)+'.webp';
   $('picture').alt=title;
   $('closeup').innerHTML=work?plate(src,current?angles[src]:work.slice(3),'detailCut'):'';
+  if(work)previewUntilReady($('closeup'));
   $('closeup').setAttribute('aria-label',title);
   $('angleCount').textContent=(current+1)+' из '+photos.length;
   display();
