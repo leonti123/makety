@@ -611,3 +611,34 @@ footer{border-top:1px solid #f3e7e5}
  #chocPrice p{display:none}
  #chocPrice .field{margin-bottom:10px}
 }
+
+.moreFlavors p{font-size:15px;margin:-4px 0 15px;color:#73535a}
+#kindRow[hidden],#expand[hidden],#pickedDesign[hidden],#costNote[hidden]{display:none}
+#selection:not([hidden]){display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;margin-bottom:16px;background:#ffedef;border-radius:20px}
+#selection small,#designTitle:not([hidden]),#costNote{display:block}
+#selection small,#costNote{font-size:13px;color:#764052;margin-top:3px}
+#selection button{white-space:nowrap;padding-block:6px}
+#designTitle:not([hidden]){font:23px/1.1 Yeseva;letter-spacing:-.03em;margin:4px 0 12px}
+#browseDesigns{display:block;margin:10px auto 0;padding:7px 0;font-size:15px}
+.orderLinks{display:flex;justify-content:space-evenly;flex-wrap:wrap;gap:0 12px;margin:6px 0 12px}
+.orderLinks button{padding:8px 0;font-size:14px}
+.orderCake strong{overflow-wrap:anywhere}
+@media(max-width:700px){
+ #selection:not([hidden]){padding:11px 14px;font-size:14px;margin-bottom:6px}
+ #selection small,#costNote{font-size:12px}
+ #designTitle:not([hidden]){font-size:19px;margin:0 0 5px}
+ #browseDesigns{margin-top:5px;font-size:14px}
+ #optionsCake:has(#pickedDesign:not([hidden])) button{padding-inline:3px;font-size:clamp(11px,3.2vw,15px)}
+ .orderLinks button{font-size:13px}
+ .orderLinks{margin:3px 0 6px}
+ #prices:has(#designTitle:not([hidden])) #dish{width:min(61%,194px)}
+}
+
+#useSample{font-size:13px;padding-block:5px;text-align:left}
+@media(max-width:700px){
+ #lead:has(#kindRow:not([hidden])) label{margin-top:5px}
+ #lead:has(#kindRow:not([hidden])) #summary{margin-bottom:4px}
+ #lead:has(#kindRow:not([hidden])) #send{margin-top:10px}
+ #selection:not([hidden]){margin-bottom:12px}
+ #useSample{font-size:12px}
+}

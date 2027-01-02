@@ -109,7 +109,8 @@ const festive=()=>selectedKind()===2;
 function bentoPrice(){
  const group=groups[selectedKind()];
  if(!group)return 'Вид и цену уточнить';
- return (customKind()&&selectedKind()!==3?group[0]+' · ':'')+group[1];
+ if(customKind())return selectedKind()===3?'от 1 800 ₽, по согласованию':group[0]+' · цену уточню';
+ return group[1];
 }
 $('kind').onchange=showPrice;
 taste.add(new Option(confirm,confirm));
@@ -145,7 +146,7 @@ $('zoom').onclick=()=>{
 groups.forEach(([kind,price,,,items],g)=>{
  const a=g===3?$('extra'):document.createElement('div');
  if(g!==3){
-  $('kind').add(new Option(kind+' · '+price,g));
+  $('kind').add(new Option(kind,g));
   const button=document.createElement('button');
   button.innerHTML='<span>'+kind+'</span><b>'+price+'</b>';
   button.onclick=()=>showCategory(g);
@@ -169,7 +170,7 @@ showCategory(0);
 function showPrice(){
  const f=flavors.get(taste.value),special=festive();
  $('kindRow').hidden=!customKind();
- $('summary').textContent=bentoPrice()+' · 500 г. '+(customKind()?'Проверю, подходит ли начинка для выбранного оформления.':special?'Фигурный бенто. Возможность надписи уточню отдельно.':'Декор и доставку согласуем отдельно.');
+ $('summary').textContent=customKind()?'Возможность заказа и цену уточню.':bentoPrice()+' · 500 г. '+(special?'Фигурный бенто. Возможность надписи уточню отдельно.':'Декор и доставку согласуем отдельно.');
  look.replaceChildren();
  for(const n of special?[standard]:[rose,...works.map(w=>w[1]),confirm])look.add(new Option(n,n));
  look.disabled=special;
@@ -187,10 +188,10 @@ function updateAngle(){
  $('chosenAngle').textContent=work?.[7]?'Фото '+(chosenAngle+1)+' из '+(work[7].length+1):'';
 }
 look.onchange=()=>{preferred=look.value;chosenAngle=0;updateAngle()};
-taste.onchange=showPrice;
+taste.onchange=()=>{$('kind').value='';showPrice()};
 function openForm(flavor){
  $('date').min=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).format(new Date());
- if(flavor) taste.value=flavor;
+ if(flavor&&flavor!==taste.value){$('kind').value='';taste.value=flavor}
  $('message').value=$('phrase').value;
  showPrice();
  $('request').showModal();$('request').scrollTop=0;

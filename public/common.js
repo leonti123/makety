@@ -8,6 +8,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#menu'))menu(false)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 // Размер и положение подложки в процентах от кадра. Высоким тортам нужна узкая подложка.
 const boards={
+ 'air-side':[95,48,0],'napoleon-side':[94,63,3],'cheesecake-side':[96,82,3],'yogurt-front':[76,30,4],
  156:[95,59,9],157:[95,73,4],158:[95,59,8],159:[94,70,2],
  'market-berry':[85,53,14],'market-chocolate':[89,76,7],
  108:[86,55,5,-2.5],133:[73,37,5,0],131:[90,56],30:[94,27],81:[72,39,5,-2],

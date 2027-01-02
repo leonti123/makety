@@ -138,6 +138,13 @@ $('featured').onclick=()=>showDetail(featured);
 $('ask').onclick=()=>orderCake(featured);
 $('order').onclick=()=>orderCake(currentOrder);
 const otherViews={'work-88':'air-side','work-151':'napoleon-side','work-74':'peony-cut','work-154':'chess-side','work-68':'half-cut','work-144':'medovik-cut','work-86':'cheesecake-side','work-133':'yogurt-front'};
+// Дополнительные ракурсы в том же масштабе, что и карточки. Полный кадр доступен по кнопке.
+const sideFrames={
+ 'air-side':[640,'-37 74 524 524',1.02,'M60 353L58 310Q54 284 76 274L78 250Q40 218 51 171Q61 146 84 152Q87 139 116 147L143 147Q154 136 199 142L205 133L220 134L236 149L299 152L318 106L323 108L311 151L337 152L336 142L342 144L343 152Q397 177 332 181L303 181L282 191L302 211L289 220L295 242L311 224L324 207L325 236L337 254L369 271L381 257L382 273Q402 293 399 333L394 370L410 381L408 398L428 420L415 434L421 445L404 474L424 512L394 518L373 510L353 535L321 551L305 559L281 566L267 556L237 579L204 596L174 591L171 577L150 567L159 550L128 542L116 531L89 532L50 517L42 481L56 469L27 460L12 430L41 418L55 415L54 397L28 386Z'],
+ 'napoleon-side':[640,'-1 167 468 468',1.07,'M63 374L67 343L50 296L78 307L99 272L114 245L122 233L146 219L172 220L182 232Q176 207 203 209Q222 196 240 214L278 209L292 217L324 217L362 209L349 242L381 272L366 272L395 312L411 350Q412 428 359 494L352 504L365 527L351 552Q346 591 322 581L316 570Q299 593 278 551L276 542Q206 560 136 515Q75 472 63 374Z'],
+ 'cheesecake-side':[853,'34 262 370 370',1.17,'M60 424L68 409L81 378L91 357Q97 322 126 326Q116 306 162 310Q151 284 192 291L211 300Q222 289 243 300L283 311Q306 303 312 324Q347 322 354 345L354 365Q379 406 372 445L359 499C338 586 224 627 139 575Q104 551 85 491L76 484L80 456Q58 452 66 431Z'],
+ 'yogurt-front':[720,'-104 77 667 667',1.05,'M34 612Q36 565 77 571L70 439L60 393L89 410L76 375Q35 400 36 357L54 337Q49 293 80 298L49 243L70 231L85 220L97 251L83 270L77 265L98 310L129 330L112 319L113 306L140 308L138 301L111 296L110 252L144 252L140 239L165 244L155 209L175 184Q169 141 204 146Q237 156 218 190L231 178L242 126L249 167L266 157L273 161Q275 131 302 134Q342 155 297 187L295 210L336 202L345 159L373 197L425 176L407 211L402 235L373 229L353 282L382 281L364 317L344 317L343 345Q381 343 391 381L409 373L422 403L403 437L394 466L422 457L402 480L417 525L417 581L378 601L378 638L342 627L311 650L192 662L166 649L156 671L112 653L100 638Q35 664 34 612Z']
+};
 $('showCut').onclick=()=>full(false,$('showCut').getAttribute('aria-pressed')!=='true');
 function full(on,cut=false){
  if(!$('movie').hidden)stopFilm();
@@ -146,9 +153,17 @@ function full(on,cut=false){
  $('showCut').hidden=!otherViews[file];
  $('showCut').setAttribute('aria-pressed',cut);
  $('showCut').textContent=side?(cut?'Первый ракурс':'Другой ракурс'):(cut?'Показать торт':'Показать разрез');
- $('picture').src='images/'+(cut?otherViews[file]:file)+'.webp';
+ const source=cut?otherViews[file]:file;
+ const frame=sideFrames[source];
+ if(frame)$('closeup').innerHTML=plate(source,frame,'detailCut');
+ else if(!cut){
+  renderPlate($('closeup'),detail,'detailCut');
+  previewUntilReady($('closeup'));
+ }
+ $('picture').src='images/'+source+'.webp';
  $('picture').alt=name+(cut?(side?', другой ракурс':' в разрезе'):'');
- $('frame').classList.toggle('original',on||cut);
+ $('frame').classList.toggle('original',on||cut&&!frame);
+ $('expand').hidden=cut&&!frame;
  resetMagnifier();
 
  $('expand').setAttribute('aria-pressed',on);
@@ -221,14 +236,13 @@ function showDetail(i,group=cakes.map((_,n)=>n)){
  $('pictureTitle').classList.toggle('longWord',name.split(/[ -]/).some(s=>s.length>11));
  $('photo').querySelector('.signature').lastChild.textContent=isParty(i)?'Набор на заказ':cakes[i][0]==='work-58'?'Бенто на заказ':'Торт на заказ';
  $('pictureCaption').textContent=description;
+ $('choosePhoto').textContent=calculated&&largeCake(i)?'Выбрать оформление':'Уточнить стоимость';
  $('position').textContent=(active.indexOf(detail)+1)+' из '+active.length;
- renderPlate($('closeup'),detail,'detailCut');
- previewUntilReady($('closeup'));
  full(false);
  if(!$('photo').open)$('photo').showModal();
  $('photo').scrollTop=0;
 }
-$('expand').onclick=()=>full($('expand').getAttribute('aria-pressed')!=='true');
+$('expand').onclick=()=>full($('expand').getAttribute('aria-pressed')!=='true',$('showCut').getAttribute('aria-pressed')==='true');
 let active=[];
 function stepPhoto(delta){
  const pos=(active.indexOf(detail)+delta+active.length)%active.length;
@@ -241,35 +255,82 @@ $('photo').onkeydown=e=>{
  if(e.key==='ArrowRight')stepPhoto(1);
 };
 $('choosePhoto').onclick=()=>{$('photo').close();orderCake(detail)};
+// Вес и начинка относятся к заказу, фото из каталога задаёт только оформление.
+const largeCake=i=>!isParty(i)&&cakes[i]?.[0]!=='work-58';
+const notes=new Map();
+const noteKey=i=>largeCake(i)?'cake':cakes[i][0];
+let calculated=false,design=-1;
+const designName=i=>cakes[i][1].replace(/ \d+(,\d+)? кг$/,'');
 function orderCake(i){
- const isMenu=i>=menuStart;
- if(chosen===menuStart+1&&i!==chosen)$('message').value=previousNote;
- if(i===menuStart+1){
-  if(chosen!==i)previousNote=$('message').value;
-  $('message').value=$('wish').value;
+ const isMenu=i>=menuStart,large=largeCake(i);
+ if(isMenu)calculated=true;
+ if(!isMenu)feature(i);
+ if(large&&!isMenu&&calculated){
+  design=i;
+  showMenu(2);
  }
  currentOrder=chosen=i;
- if(!isMenu)feature(i);
- $('orderTitle').textContent=isMenu?specials[i-menuStart][1]:cakes[i][1];
- $('orderCost').hidden=!isMenu&&!example(i);
- $('orderCost').textContent=isMenu?quote():example(i);
- $('lead').querySelector('h3').textContent=isParty(i)?'Набор к празднику':'Торт к празднику';
- $('request').setAttribute('aria-label',isParty(i)?'Заявка на набор':'Заявка на торт');
- $('changeCake').textContent=isParty(i)||isMenu?'Изменить выбор':'Выбрать другой торт';
+ const priced=large&&calculated;
+ $('message').value=notes.get(noteKey(i))??(i===menuStart+1?$('wish').value:'');
+ $('orderTitle').textContent=isMenu?specials[i-menuStart][1]:priced?designName(i):cakes[i][1];
+ $('orderCost').hidden=!priced&&!example(i);
+ $('orderCost').textContent=priced?quote():example(i);
+ $('costNote').hidden=!priced;
+ $('useSample').hidden=!priced||isMenu;
+ $('editQuote').hidden=!large;
+ $('editQuote').textContent=priced?'Начинка и вес':'Рассчитать стоимость';
+ $('lead').querySelector('h3').textContent=isParty(i)?'Набор к празднику':large?'Торт к празднику':'Бенто к празднику';
+ $('request').setAttribute('aria-label',isParty(i)?'Заявка на набор':large?'Заявка на торт':'Заявка на бенто');
+ $('changeCake').textContent=large?'Сменить оформление':'Изменить выбор';
  $('message').parentNode.firstChild.textContent=cakes[i]?.[0]==='work-155'?'Пожелание к набору':'Надпись на торте';
- $('message').maxLength=i===menuStart+1?48:80;
+ $('message').maxLength=large?48:80;
+ $('comment').placeholder=priced?'Декор, время или адрес доставки':'Ваши пожелания, время или адрес доставки';
  renderPlate($('previewCake'),i,'orderCut');
  $('date').min=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).format(new Date());
- $('request').showModal();
+ if(!$('request').open)$('request').showModal();
  $('request').scrollTop=0;
 }
+function toPrices(){
+ $('prices').scrollIntoView();
+ $('pricing').querySelector('summary').focus({preventScroll:true});
+}
+$('backToCalc').onclick=toPrices;
+$('useSample').onclick=()=>{
+ calculated=false;
+ design=-1;
+ showMenu(0);
+ orderCake(chosen);
+ $('editQuote').focus({preventScroll:true});
+};
+$('editQuote').onclick=()=>{
+ $('request').close();
+ if(chosen<menuStart){
+  design=chosen;
+  // Подставляем параметры образца только для первого расчёта с известным рецептом.
+  if(!calculated){
+   const initial={
+    'work-88':['Три шоколада',2],'work-156':['Профитрольный торт',2],
+    'work-86':['Чизкейк',1.5],'work-93':['Морковный торт',1],
+    'work-145':['Шоколадный с малиной',2]
+   }[cakes[design][0]];
+   if(initial){
+    filling=fillings.findIndex(([name])=>name===initial[0]);
+    halfKilos=2*initial[1];
+   }
+  }
+ }
+ updateMenu(chosen<menuStart?2:chosen-menuStart);
+ toPrices();
+};
+function browseDesigns(){
+ if(!$('allCakes').querySelector('.tile:not([hidden])')||[...$('allCakes').children].every((t,i)=>t.hidden||!largeCake(i)))filterCakes('Все');
+ $('collection').scrollIntoView();
+ $('groupPicker').focus({preventScroll:true});
+}
+$('browseDesigns').onclick=()=>{updateMenu();browseDesigns()};
 $('changeCake').onclick=()=>{
  $('request').close();
- if(chosen>=menuStart){
-  $('prices').scrollIntoView();
-  $(special?'cocoa':'fruit').focus({preventScroll:true});
-  return;
- }
+ if(chosen>=menuStart){browseDesigns();return}
  if($('allCakes').children[chosen].hidden||$('allCakes').querySelectorAll('.tile:not([hidden])').length===1)filterCakes('Все');
  const tile=$('allCakes').children[chosen];
  tile.scrollIntoView({block:'center'});
@@ -316,16 +377,13 @@ if(location.hash==='#devichnik'){
  }
 }
 }
-linkedGallery();
-window.addEventListener('hashchange',linkedGallery);
-let previousNote='';
 $('message').oninput=()=>{
- if(chosen!==menuStart+1)return;
+ notes.set(noteKey(chosen),$('message').value);
+ if(!largeCake(chosen))return;
  $('wish').value=$('message').value;
- showMenu(1);
- renderPlate($('previewCake'),chosen,'orderCut');
+ showMenu(special);
+ if(chosen===menuStart+1)renderPlate($('previewCake'),chosen,'orderCut');
 };
-// Карточки ВК 1094682 и 13952815. У других оформлений индивидуальная цена.
 const specials=[
  ['market-berry','С ягодами',null,null,344,'61 -10 380 380',1.04,'M96 167L92 138Q97 107 124 105Q131 71 154 78L157 69L178 72L185 59L207 59L225 55Q242 41 251 57L288 53L305 44L309 56L315 38L329 59L344 47Q366 37 359 67Q379 59 378 84Q398 77 395 101Q413 111 409 134L404 153L410 172L403 188L407 233Q393 295 247 303Q113 308 97 231Z'],
  ['market-chocolate','С надписью',null,null,853,'33 286 406 406',1.04,'M51 474C51 385 131 315 233 308C334 307 422 387 420 476C417 578 330 657 232 659C141 658 51 589 51 474Z']
@@ -359,8 +417,7 @@ fillings.forEach(([name,price],i)=>{
  button.innerHTML='<span>'+name+'</span><b>'+money(price)+'</b>';
  button.onclick=()=>{
   filling=i;
-  currentOrder=menuStart+special;
-  showMenu(special);
+  updateMenu();
   $('pricing').open=false;
   $('pricing').querySelector('summary').focus({preventScroll:true});
   $('prices').scrollIntoView({block:'start'});
@@ -396,12 +453,31 @@ function inscription(el,str){
   text.append(t);
  });
 }
+function menuCake(){
+ return special===2?design:menuStart+special;
+}
+function updateMenu(index=special){
+ calculated=true;
+ showMenu(index);
+ currentOrder=menuCake();
+}
 function showMenu(index){
  special=index;
- $('berryPrice').hidden=!!index;
- $('chocPrice').hidden=!index;
- $('fruit').setAttribute('aria-pressed',!index);
- $('cocoa').setAttribute('aria-pressed',!!index);
+ const gallery=index===2;
+ $('pickedDesign').hidden=design<0;
+ $('designTitle').hidden=!gallery;
+ $('designTitle').textContent=gallery?designName(design):'';
+ $('berryPrice').hidden=index!==0;
+ $('chocPrice').hidden=index===0;
+ $('chocPrice').querySelector('p').hidden=gallery;
+ const wish=notes.get('cake')??(index===1?$('wish').defaultValue:'');
+ if($('wish').value!==wish)$('wish').value=wish;
+ ['fruit','cocoa','pickedDesign'].forEach((id,n)=>$(id).setAttribute('aria-pressed',n===index));
+ $('selection').hidden=!calculated;
+ $('collection').querySelector('.title p').textContent=calculated?'Выберите оформление для своего торта. Начинка, вес и надпись сохранятся.':'Выберите оформление и укажите число гостей. Я подберу вес торта и уточню стоимость.';
+ $('chosenFilling').textContent=fillings[filling][0]+' · '+mass();
+ $('chosenDetails').textContent=total()+' без декора и доставки';
+ $('browseDesigns').textContent=gallery?'Сменить оформление':'Выбрать оформление из каталога';
  $('kg').textContent=mass();
  $('less').disabled=halfKilos<=2;
  $('fillingName').textContent=fillings[filling][0];
@@ -409,27 +485,35 @@ function showMenu(index){
  [...$('priceList').children].forEach((el,i)=>el.setAttribute('aria-pressed',i===filling));
  $('rate').textContent=mass()+' × '+rate();
  $('sum').textContent=total();
- renderPlate($('dish'),menuStart+index,'priceCut');
- $('dish').setAttribute('aria-label',specials[index][1]+(index?' '+clean($('wish').value):''));
+ renderPlate($('dish'),menuCake(),'priceCut');
+ $('dish').setAttribute('aria-label',gallery?designName(design):specials[index][1]+(index?' '+clean($('wish').value):''));
 }
-$('cocoa').onclick=()=>{currentOrder=menuStart+1;showMenu(1)};
-$('fruit').onclick=()=>{currentOrder=menuStart;showMenu(0)};
-$('less').onclick=()=>{currentOrder=menuStart+special;halfKilos=Math.max(2,halfKilos-1);showMenu(special)};
-$('plus').onclick=()=>{currentOrder=menuStart+special;halfKilos++;showMenu(special)};
+$('cocoa').onclick=()=>updateMenu(1);
+$('fruit').onclick=()=>updateMenu(0);
+$('pickedDesign').onclick=()=>updateMenu(2);
+$('less').onclick=()=>{halfKilos=Math.max(2,halfKilos-1);updateMenu()};
+$('plus').onclick=()=>{halfKilos++;updateMenu()};
 $('wish').onfocus=()=>{if($('wish').value===$('wish').defaultValue)$('wish').select()};
-$('wish').oninput=()=>{currentOrder=menuStart+1;showMenu(1)};
-$('fromMenu').onclick=()=>orderCake(menuStart+special);
+$('wish').oninput=()=>{notes.set('cake',$('wish').value);updateMenu()};
+$('fromMenu').onclick=()=>{updateMenu();orderCake(menuCake())};
 document.fonts.ready.then(()=>showMenu(special));
 showMenu(0);
 
 bindOrder(()=>{
- const [,name]=cakes[chosen]||specials[chosen-menuStart],guests=$('guests').value,txt=clean($('message').value);
- return [...(isParty(chosen)?[name]:[cakes[chosen]?.[0]==='work-58'?'Бенто':'Большой торт',name]),chosen>=menuStart?quote():'Раздел: '+cakes[chosen][2],guests?'Гостей: '+guests:'Число гостей уточнить',chosen>=menuStart?'Подтвердить итоговую сумму':example(chosen)?(sets[0].includes(chosen)?example(chosen):cakes[chosen][3]).replace(/\.$/,''):'Вес и цену согласовать',cakes[chosen]?.[0]==='work-155'?(txt?'К набору: '+txt:''):(txt?'Надпись: '+txt:'Без надписи')];
+ const [,title]=cakes[chosen]||specials[chosen-menuStart],guests=$('guests').value,txt=clean($('message').value);
+ const name=calculated&&chosen<menuStart&&largeCake(chosen)?designName(chosen):title;
+ if(calculated&&largeCake(chosen)){
+  return ['Большой торт','Оформление: '+name+(chosen<menuStart&&name!==title?' (образец «'+title+'»)':''),quote(),guests?'Гостей: '+guests:'Число гостей уточнить',txt?'Надпись: '+txt:'Без надписи','Уточнить декор, доставку и итог'];
+ }
+ return [...(isParty(chosen)?[name]:[cakes[chosen]?.[0]==='work-58'?'Бенто':'Большой торт',name]),'Раздел: '+cakes[chosen][2],guests?'Гостей: '+guests:'Число гостей уточнить',example(chosen)?(sets[0].includes(chosen)?example(chosen):cakes[chosen][3]).replace(/\.$/,''):'Вес и цену согласовать',cakes[chosen]?.[0]==='work-155'?(txt?'К набору: '+txt:''):(txt?'Надпись: '+txt:'Без надписи')];
 },()=>{
  chosen=featured;
- previousNote='';
+ notes.clear();calculated=false;design=-1;
  currentOrder=featured;
  $('wish').value=$('wish').defaultValue;
  filling=0;halfKilos=4;
  showMenu(0);
 });
+
+linkedGallery();
+window.addEventListener('hashchange',linkedGallery);
