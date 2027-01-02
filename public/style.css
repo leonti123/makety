@@ -582,6 +582,7 @@ footer{border-top:1px solid #f3e7e5}
 #pricing summary::-webkit-details-marker{display:none}
 #pricing summary span,#priceList span{flex:1}
 #pricing summary small{display:block;font:600 14px Golos;margin-bottom:4px}
+#pricing[open] .whenClosed,#pricing:not([open]) .whenOpen{display:none}
 #pricing summary strong{font:400 clamp(22px,2.1vw,30px)/1.13 Yeseva;letter-spacing:-.03em;color:var(--ink)}
 #pricing b{white-space:nowrap;font-weight:600}
 #pricing summary:after{content:'';flex:none;width:10px;height:10px;transform:rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0;margin:0 5px 5px}
@@ -604,7 +605,7 @@ footer{border-top:1px solid #f3e7e5}
 
 @media(max-width:700px){
  #prices{padding-top:26px}
- #prices h2{font-size:clamp(26px,8.6vw,42px)}
+ #prices h2{font-size:clamp(24px,7.45vw,42px)}
  #prices .title{margin-bottom:13px}
  #pricing summary{padding-block:10px}
  #priceList button{padding-block:11px;min-height:44px}
