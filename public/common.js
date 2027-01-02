@@ -70,7 +70,7 @@ function previewUntilReady(container){
 
 function plate(file,[h,view,brightness,path],id,base){
  const n=file.startsWith('work-')?Number(file.slice(5)):0;
- if(n&&/^(cake(?:Quick)?|cut)\d+$/.test(id))file="preview/"+file;
+ if(n&&(id==='orderCut'||/^(cake(?:Quick)?|cut)\d+$/.test(id)))file="preview/"+file;
  if(id==='detailCut')file=detailFile(file);
  const [w,t,b=4,x=0]=boards[n||file]||[91,92-2*(base??6)];
  const [light=brightness,sat=1.05,contrast=1.01]=daylight[n]||[];

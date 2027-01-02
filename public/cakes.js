@@ -104,6 +104,7 @@ const isParty=i=>cakes[i]?.[2]==='Наборы';
 function renderPlate(el,i,id){
  const [file,,,,...frame]=cakes[i]||specials[i-cakes.length];
  el.innerHTML=plate(file,frame,id,file==='market-berry'?15:frame[4]);
+ if(id==='priceCut'&&cakes[i])previewUntilReady(el);
  if(file==='market-chocolate')inscription(el,el===$('dish')?$('wish').value:$('message').value);
 }
 for(const i of [0,2,4,8,11]){
